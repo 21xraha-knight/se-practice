@@ -191,3 +191,24 @@ describe('F1: the reason code and canBook never disagree', () => {
     }
   });
 });
+
+describe('Findings from the agentic review, fixed in Task 7', () => {
+  test('V1 F2: the example answer of SYSTEM_INSTRUCTION ("is not available") is accepted', () => {
+    const input: ExplainInput = {
+      roomLabel: 'Room B-204',
+      start: '09:30',
+      end: '10:00',
+      isAvailable: false,
+      reasonCode: 'too_long',
+    };
+    const text =
+      'Room B-204 is not available from 09:30 to 10:00 because the request is longer than the 120-minute limit. Try a shorter booking.';
+    expect(validateExplanation({ explanation: text }, input).ok).toBe(true);
+  });
+
+  test('V1 F2: a positive answer under an unavailable decision is still rejected', () => {
+    const input = inputFor(request(630, 690));
+    expect(validateExplanation({ explanation: 'Room A-101 is available for that slot.' }, input).ok).toBe(false);
+  });
+
+});

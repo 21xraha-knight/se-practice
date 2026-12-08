@@ -195,6 +195,12 @@ const POSITIVE_MARKERS: RegExp[] = [
   /\byou can book\b/i,
 ];
 
+/**
+ * Fix for V1: "is not available" contains the positive marker "available", so a negated
+ * phrase is turned into the single word "unavailable" before the markers are tested.
+ */
+const NEGATED_POSITIVE = /(?:\bnot|\bnever|\bno longer|n[’']t)\s+(?:currently\s+|yet\s+)?(?:available|bookable|free)\b/gi;
+
 function countSentences(text: string): number {
   return text
     .split(/[.!?]+/)
@@ -246,8 +252,10 @@ export function validateExplanation(candidate: unknown, input: ExplainInput): Va
   if (text.length > MAX_EXPLANATION_CHARS) return { ok: false, reason: 'too_long' };
   if (countSentences(text) > MAX_SENTENCES) return { ok: false, reason: 'too_many_sentences' };
 
-  const negative = NEGATIVE_MARKERS.some((re) => re.test(text));
-  const positive = POSITIVE_MARKERS.some((re) => re.test(text));
+  // V1: neutralise negated positives first, so "is not available" counts only as negative.
+  const neutralised = text.replace(NEGATED_POSITIVE, 'unavailable');
+  const negative = NEGATIVE_MARKERS.some((re) => re.test(neutralised));
+  const positive = POSITIVE_MARKERS.some((re) => re.test(neutralised));
   if (input.isAvailable && (negative || !positive)) {
     return { ok: false, reason: 'contradicts_status' };
   }
