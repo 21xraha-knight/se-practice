@@ -25,3 +25,13 @@ test('finding 2: seats must be digits only, 1 to 4', () => {
     assert.equal(reserve(fresh(), { eventId: 'E1', studentId: 'ABC', seats }).reason, 'accepted');
   }
 });
+
+test('finding 3: inherited property names are not events', () => {
+  for (const eventId of ['constructor', '__proto__', 'toString', 'hasOwnProperty', 'E9', '']) {
+    const s = fresh();
+    const r = reserve(s, { eventId, studentId: 'ABC', seats: '1' });
+    assert.equal(r.reason, 'invalid_event', eventId);
+    assert.equal(s.reservations.length, 0);
+    assert.deepEqual(s.remaining, { E1: 10, E2: 4, E3: 3 });
+  }
+});

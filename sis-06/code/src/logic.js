@@ -10,7 +10,7 @@ export function createStore(events) {
 export function reserve(store, raw) {
   const checked = validateRequest(raw, store.events);
   if (!checked.ok) {
-    return { accepted: false, reason: checked.reason, remaining: store.remaining[raw.eventId] ?? null };
+    return { accepted: false, reason: checked.reason, remaining: Object.hasOwn(store.remaining, raw.eventId) ? store.remaining[raw.eventId] : null };
   }
   const { eventId, studentId, seats } = checked.value;
   const already = store.reservations.some((r) => r.eventId === eventId && r.studentId === studentId);

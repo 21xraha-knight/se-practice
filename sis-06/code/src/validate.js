@@ -3,7 +3,8 @@
 import { MIN_SEATS, MAX_SEATS } from './events.js';
 
 export function validateRequest(raw, events) {
-  if (!events[raw.eventId]) {
+  // own keys only: events['constructor'] and events['__proto__'] are truthy on a plain object
+  if (typeof raw.eventId !== 'string' || !Object.hasOwn(events, raw.eventId)) {
     return { ok: false, reason: 'invalid_event' };
   }
   const studentId = String(raw.studentId ?? '').trim();
