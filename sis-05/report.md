@@ -16,7 +16,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Project (name, and what it does in one line) | Smart Campus Room Availability Checker: a one-page checker that answers Available or Unavailable, with a reason code and a sentence, for one fictional room |
 | Language and stack | TypeScript, React 18, Vite 5, Vitest 3.2.4, Node v22.23.5 |
 | Where it comes from (my own / Smart Campus / other: say what) | my own Smart Campus project, the state it had at the end of Week 12, copied in unchanged; everything written in this report is new work for SIS 05 |
-| Baseline commit — the project brought in unchanged (§3 of the README) | 3de0631 |
+| Baseline commit — the project brought in unchanged (§3 of the README) | bb7729c |
 | Assistant (tool) | Claude Code: one read-only session for the risk review, and this session for the rest |
 | Exact model (with its version, or `not displayed`) | claude-sonnet-5-5 (Claude Sonnet 5.5) for the read-only review; claude-opus-5 (Claude Opus 5) for the writing and the changes |
 | Where I ran the commands (my computer / Codespace / Bolt terminal / …) | a cloud Linux container, not my own computer |

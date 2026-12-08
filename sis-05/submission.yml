@@ -26,7 +26,7 @@ project:                        # exactly as in report.md section 1
   name: "Smart Campus Room Availability Checker"  # the project's name
   language: typescript  # its main language, e.g. python, typescript, java, go
   origin: smart-campus  # own | smart-campus | other
-  baseline_commit: 3de0631  # the commit that brought the project in unchanged
+  baseline_commit: bb7729c  # the commit that brought the project in unchanged
 
 counts:                         # the checker prints these under --json "measured"
   findings: 8  # complete rows in report.md 5.2
@@ -45,7 +45,7 @@ checker:                        # from your LAST run of python tests/check_sis.p
   pass: 23
   fail: 0
   error: 0
-  commit: 3568f3d  # the commit the checker was run at
+  commit: 5f879e9  # the commit the checker was run at
                                 # (normally the commit just before you commit this file — that is fine)
   known_fails: []               # every check still FAIL or ERROR, as in report.md 11.4, e.g. [P6]
 
