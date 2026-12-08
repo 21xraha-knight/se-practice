@@ -35,12 +35,12 @@ checker:
   pass: 22
   fail: 0
   error: 0
-  commit: 8f82c81
+  commit: 3af0890
   known_fails: []
 
 review_findings:
   - "finding 1: code/src/logic.js:16 accepted S100 then s100 as two reservations; the regression test failed before the fix and passes after - confirmed"
-  - "finding 2: code/src/validate.js:13 accepted 1e0, 0x2 and ' 2 ' as seats although T3/T4 passed; confirmed by running seven inputs, fixed in 286cb69"
+  - "finding 2: code/src/validate.js:13 accepted 1e0, 0x2 and ' 2 ' as seats although T3/T4 passed; confirmed by running seven inputs, fixed in 74e9216"
   - "finding 4: the reviewer said an unknown event is rejected with Object.prototype as remaining; I ran it and the request was accepted, so the claim is unsupported (root cause is finding 3)"
   - "T1-T8 pass on both versions, so the eight cases alone did not separate them; the defects were found by the review, not by the suite"
 

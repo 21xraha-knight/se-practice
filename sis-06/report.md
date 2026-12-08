@@ -15,7 +15,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | --- | --- |
 | Application (name, and what it does in one line) | SeatDesk: a small page where a student reserves seats for a fictional student-club event |
 | The feature (one line) | Reserve 1 to 4 seats for an event: validate the request, refuse duplicates and over-capacity requests, show the seats left |
-| Starting version (`new`, or the commit hash of the unchanged starting version) | new (commit 6a474d0 is the empty starting point) |
+| Starting version (`new`, or the commit hash of the unchanged starting version) | new (commit 14a9d26 is the empty starting point) |
 | Code-based stack (language, framework) | JavaScript (ES modules), no framework, no dependencies; Node's built-in test runner; plain HTML page |
 | Low-code platform and plan | LibreOffice Calc spreadsheet with formulas (saved as .xlsx, also opens in Google Sheets); free, no account |
 | Assistant (tool) | Claude Code for the implementation; a separate chat with no tools for the read-only review |
@@ -102,7 +102,7 @@ python3 -m http.server 8080
 
 | # | Kind | What | Why |
 | --- | --- | --- | --- |
-| 1 | decision | I chose a seat reservation with three inputs and one ordered rule list, and wrote the eight cases before building anything (commit bbf4b7c) | the rules must be expressible with spreadsheet formulas too, and cases written after the code tend to test what was built |
+| 1 | decision | I chose a seat reservation with three inputs and one ordered rule list, and wrote the eight cases before building anything (commit a52b01b) | the rules must be expressible with spreadsheet formulas too, and cases written after the code tend to test what was built |
 | 2 | prompt | I asked the assistant to implement the contract of 2.3 as plain ES modules with validation, logic and view in three files, no dependencies, plus a page that shows the result as text | to get the three-part structure the task asks for and to keep the software supply chain empty |
 | 3 | decision | The seats left live in memory only: no localStorage, no file, no server | keeps the scope small and avoids storing anything about students, even invented ones |
 | 4 | prompt | I sent the code, the contract and the five areas to a separate chat with no tools and told it not to change anything | an independent read-only review of code the assistant itself wrote the first version of |
@@ -200,7 +200,7 @@ How you made sure the assistant made no automatic changes, and what it was given
 
 <!-- Write below this line -->
 
-I opened a separate chat with no tools at all, so it could not read, run or change anything in the repository; it was given only the pasted text of seven files (five sources, the HTML page and the test file) at commit c8644fd, the contract in one paragraph and the five areas. The prompt says it may not modify, create, delete or run anything. `git status --short` for `code/` was empty before I sent it, and the first change in `code/` afterwards was the regression test file that I wrote myself, after the answer arrived.
+I opened a separate chat with no tools at all, so it could not read, run or change anything in the repository; it was given only the pasted text of seven files (five sources, the HTML page and the test file) at commit 37c6ce6, the contract in one paragraph and the five areas. The prompt says it may not modify, create, delete or run anything. `git status --short` for `code/` was empty before I sent it, and the first change in `code/` afterwards was the regression test file that I wrote myself, after the answer arrived.
 
 What you sent, exactly:
 
@@ -214,7 +214,7 @@ The project is "SeatDesk", a small web page where a student reserves 1 to 4 seat
 Review it across these five areas: correctness, security, maintainability, testing and failure handling. For each finding give: the area, the file and line, what is wrong, how someone could reproduce it, and a severity. Give your honest list; if you are unsure about something, say it is uncertain. Do not pad the list.
 
 The files (line numbers added) follow.
-[seven files pasted whole with line numbers, as they were at commit c8644fd: code/src/events.js, validate.js, logic.js, view.js, main.js, code/index.html and code/test/cases.test.mjs]
+[seven files pasted whole with line numbers, as they were at commit 37c6ce6: code/src/events.js, validate.js, logic.js, view.js, main.js, code/index.html and code/test/cases.test.mjs]
 ```
 
 The answer, pasted unedited:
@@ -331,9 +331,9 @@ evidence names a file in `code/` or a test case (T1…).
 
 | # | Finding (short) | Area | What I opened or ran | Label | Evidence or why not |
 | --- | --- | --- | --- | --- | --- |
-| 1 | The duplicate check compares student IDs with case, so `S100` then `s100` both get seats | correctness | I opened `code/src/logic.js:16` and ran both requests on a fresh store | confirmed | `code/src/logic.js:16`: `["accepted","accepted"]` for `S100` then `s100`; fixed in commit 0850713, test `finding 1` in `code/test/regression.test.mjs` |
-| 2 | `Number(raw.seats)` accepts text that is not digits only | correctness | I opened `code/src/validate.js:13` and ran seven inputs on fresh stores | confirmed | `code/src/validate.js:13`: `" 2 "`, `"1e0"`, `"0x2"`, `"+2"`, `"2.0"`, `"2\n"` and `"02"` were all `accepted`; fixed in commit 286cb69, test `finding 2` |
-| 3 | `events[raw.eventId]` is truthy for `constructor` and `__proto__`, so a request for a non-existent event is accepted and the store is corrupted | security | I opened `code/src/validate.js:6` and called `reserve` with `eventId: 'constructor'` | confirmed | `code/src/validate.js:6`: `accepted`, one reservation recorded, remaining for that key `NaN` (JSON `null`); fixed in commit 349ba0b, test `finding 3` |
+| 1 | The duplicate check compares student IDs with case, so `S100` then `s100` both get seats | correctness | I opened `code/src/logic.js:16` and ran both requests on a fresh store | confirmed | `code/src/logic.js:16`: `["accepted","accepted"]` for `S100` then `s100`; fixed in commit 81ca91f, test `finding 1` in `code/test/regression.test.mjs` |
+| 2 | `Number(raw.seats)` accepts text that is not digits only | correctness | I opened `code/src/validate.js:13` and ran seven inputs on fresh stores | confirmed | `code/src/validate.js:13`: `" 2 "`, `"1e0"`, `"0x2"`, `"+2"`, `"2.0"`, `"2\n"` and `"02"` were all `accepted`; fixed in commit 74e9216, test `finding 2` |
+| 3 | `events[raw.eventId]` is truthy for `constructor` and `__proto__`, so a request for a non-existent event is accepted and the store is corrupted | security | I opened `code/src/validate.js:6` and called `reserve` with `eventId: 'constructor'` | confirmed | `code/src/validate.js:6`: `accepted`, one reservation recorded, remaining for that key `NaN` (JSON `null`); fixed in commit dc53416, test `finding 3` |
 | 4 | For an unknown event the rejection returns `Object.prototype` as `remaining` | correctness | I ran `reserve` with `__proto__` | unsupported | the claim does not match what I saw: the request was not rejected at all, it was `accepted` (same root cause as 3), and with the fix it is `invalid_event` with `remaining` null |
 | 5 | Tests share one store and depend on the order, so one test run alone fails | testing | I ran `node --test --test-name-pattern="T3" test/cases.test.mjs` | confirmed | `code/test/cases.test.mjs:8`: T3 alone fails, `expected: 8` `actual: 10`; not fixed, kept as a limitation because section 5 defines the cases as one sequence |
 | 6 | All rules are enforced in the browser only, so anyone can call `reserve` from the console | security | I read `code/src/main.js` and `code/src/logic.js`; there is no server | plausible | true by design for a client-side demo, but I did not open the console and exploit it, so I cannot call it reproduced |
@@ -374,7 +374,7 @@ node --test test/*.test.mjs after this fix: tests 9, pass 9, fail 0 (T1-T8 still
 
 **Finding:** #3
 
-**What I changed, and why:** the event check now uses `Object.hasOwn(events, id)` and requires a string, so `constructor`, `__proto__` and similar names are `invalid_event`; the rejection branch of `reserve` reads `remaining` the same safe way. Finding 2 (seats parsed with a digits-only pattern, commit 286cb69) was fixed between the two; its diff is in git and its test is `finding 2`.
+**What I changed, and why:** the event check now uses `Object.hasOwn(events, id)` and requires a string, so `constructor`, `__proto__` and similar names are `invalid_event`; the rejection branch of `reserve` reads `remaining` the same safe way. Finding 2 (seats parsed with a digits-only pattern, commit 74e9216) was fixed between the two; its diff is in git and its test is `finding 2`.
 
 The diff (`git diff`), or `not feasible` and why:
 
@@ -527,7 +527,7 @@ For this feature I would keep the code-based version. Both versions passed all e
 | | |
 | --- | --- |
 | Confirmed defects | five confirmed: findings 1 (case-sensitive duplicates), 2 (seats parsed with `Number`), 3 (`constructor` accepted as an event), 5 (tests share one store), 7 (the 1-to-4 text repeated) |
-| Fixes | findings 1, 2 and 3 fixed in commits 0850713, 286cb69 and 349ba0b, each with a regression test that failed before; findings 5 and 7 left as they are |
+| Fixes | findings 1, 2 and 3 fixed in commits 81ca91f, 74e9216 and dc53416, each with a regression test that failed before; findings 5 and 7 left as they are |
 | Remaining limitations | seats left are kept in memory and reset on reload; there is no server, no login and no cancel; the tests of section 5 depend on running in order; the DOM layer has no test of its own |
 | Residual security risks | finding 6, plausible: anyone can call `reserve` from the browser console, so the rules would have to run on a server for real use; a shared spreadsheet with edit rights could be altered; the spreadsheet was not opened in Google Sheets |
 
@@ -573,7 +573,7 @@ At least **two** complete exchanges.
 | Prompt (summary) | build the contract of section 2.3 as plain ES modules: validation, logic and view in three files, no dependencies, a page, a runner for the eight cases, and a spreadsheet with formulas for the same rules |
 | Output I used | `code/src/*.js`, `code/index.html`, `code/test/cases.test.mjs`, `code/run-cases.mjs`, `lowcode/seatdesk.xlsx` and the formulas in it |
 | Problems I found in it | the first `node --test test/` command failed on Node 22 (it treated the folder as a module); the result box stayed hidden until I set `hidden = false`; later the review found `Number()` parsing, a case-sensitive duplicate check and the `events[id]` lookup, all defects in this output |
-| Changes I made | the test command became `node --test test/*.test.mjs`; `box.hidden = false` was added; the three defects were fixed in commits 0850713, 286cb69 and 349ba0b with regression tests |
+| Changes I made | the test command became `node --test test/*.test.mjs`; `box.hidden = false` was added; the three defects were fixed in commits 81ca91f, 74e9216 and dc53416 with regression tests |
 | Verification sources | the eight cases of section 5 run on both versions, `node --test` (11 tests), the Playwright run on the real page, `lowcode/requests.csv` recalculated by LibreOffice |
 
 ### 11.2 Exchange 2
