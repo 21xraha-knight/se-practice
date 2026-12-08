@@ -23,7 +23,7 @@ assistant:
 
 project:
   starting_point: week-12  # week-12 | week-11 | new
-  baseline_commit: f4e3857  # the commit of Part 1: git rev-parse --short HEAD after the baseline commit
+  baseline_commit: 4a4a773  # the commit of Part 1: git rev-parse --short HEAD after the baseline commit
   language: ts  # ts | js | py | other
 
 workflow:
@@ -46,7 +46,7 @@ checker:
   pass: 14
   fail: 7
   error: 0
-  commit: 77a5a86  # the commit you ran the checker at: git rev-parse --short HEAD
+  commit: 927d620  # the commit you ran the checker at: git rev-parse --short HEAD
                        # (normally the commit just before you commit this file — that is fine)
   known_fails: [A1, E1, E3, L1, L6, L7, L8]      # every check ID that is still FAIL or ERROR, explained in lab-report.md 9.5, e.g. [E3]
 
@@ -57,7 +57,7 @@ review_findings:
   # Worth everything: "C2: my first fix used >= 120, so 120 minutes became too_long - the reviewer caught it"
   - "C3: the message now names 121, the 120-minute limit and what to do; the reason code stays too_long and C1-C7 are unchanged before and after"
   - "C2 (120 minutes) is pinned by its own test, so a future edit cannot move the limit while rewording the message"
-  - "The AI test reviewer was right that 'split it into two bookings' is false for a 500-minute request - confirmed by running it, fixed in commit 2460b07"
+  - "The AI test reviewer was right that 'split it into two bookings' is false for a 500-minute request - confirmed by running it, fixed in commit 0da6bfb"
   - "The AI security reviewer's 'Infinity minutes' finding is unsupported: 120.5, Infinity, 1e21 and NaN all return invalid_time, which I ran"
   - "Gate 5 of the merge checklist is no: nobody but me has approved the PR, so the decision is NO MERGE"
 

@@ -15,7 +15,7 @@ Write GitHub's real issue and pull request numbers (`#4`, not "Issue 1") whereve
 | | |
 | --- | --- |
 | Starting point (`week-12`, `week-11` or `new`) | week-12 |
-| Baseline commit — Part 1, step 5 | f4e3857 |
+| Baseline commit — Part 1, step 5 | 4a4a773 |
 | Stack (language, framework, test runner) | TypeScript + React 18 on Vite 5, tested with Vitest 3.2.4 (Node v22.23.5) |
 | Test command | `cd week-13/app && npm test` (which runs `vitest run`) |
 | My GitHub username | 21xraha-knight |
@@ -94,7 +94,7 @@ issue sits in.]
 | | |
 | --- | --- |
 | Branch name | `fix/duration-feedback` |
-| Created from | `week-13`, at the baseline commit f4e3857 |
+| Created from | `week-13`, at the baseline commit 4a4a773 |
 
 ### 4.2 Its commits
 
@@ -102,9 +102,9 @@ One row per commit on the branch. The message is the one you wrote, copied.
 
 | Commit (short hash) | Message | Issue |
 | --- | --- | --- |
-| 89d1ec8 | Explain the 120-minute limit and what to do instead (#2) | #2 |
-| 4b82903 | Pin the 121-minute message with a regression test (#3) | #3 |
-| 2460b07 | Answer the AI test review: honest advice for very long requests and a tighter assertion (#2, #3) | #2 and #3 |
+| 5acce30 | Explain the 120-minute limit and what to do instead (#2) | #2 |
+| 09f9aec | Pin the 121-minute message with a regression test (#3) | #3 |
+| 0da6bfb | Answer the AI test review: honest advice for very long requests and a tighter assertion (#2, #3) | #2 and #3 |
 
 ### 4.3 The changed files
 
@@ -167,7 +167,7 @@ The test command and its **real** output on the branch:
 <!-- What evidence/before.png and evidence/after.png show. Write below this line -->
 
 Both are the running page at 1100x820 with the same request: current time 09:00, start 11:30,
-duration 121, room not blocked. `before.png` is the baseline commit f4e3857 and shows the red NOT
+duration 121, room not blocked. `before.png` is the baseline commit 4a4a773 and shows the red NOT
 AVAILABLE card with the old sentence ("…shorten the duration and check again."), the reason code
 `too_long` and the slot 11:30–13:31. `after.png` is the same request on `fix/duration-feedback`
 after the review: the card, the reason code and the slot are identical, and only the sentence has
@@ -433,7 +433,7 @@ The answer, unedited:
 | Issue is clear and linked to the PR | yes | #2 and #3 have current behaviour, expected behaviour and acceptance criteria (§3.1); #3 says "Related to #2"; both numbers are in the PR's Problem heading and in all three commit messages |
 | Diff is focused; no secrets or unrelated changes | yes | `evidence/fix.diff` is 49 lines over two files, both under `app/src/availability/`: one sentence in `messages.ts` and one `describe` block in the test file. No key, no `.env`, no dependency change, no booking rule |
 | Required tests pass and evidence is visible | yes | `npm test` on the branch: 85 passed (82 at the baseline), pasted in §5.2; C1-C7 run on both sides in §5.1 with identical reason codes; `before.png` and `after.png` in `evidence/` |
-| Reviewer questions are answered | no | there are no reviewer questions yet: the pull request has not been reviewed by a person. The AI review's findings were answered in commit 2460b07, but that is not a human reviewer. [STUDENT: fill in: once your classmate has commented and you have answered every comment, change this to yes and link the answers.] |
+| Reviewer questions are answered | no | there are no reviewer questions yet: the pull request has not been reviewed by a person. The AI review's findings were answered in commit 0da6bfb, but that is not a human reviewer. [STUDENT: fill in: once your classmate has commented and you have answered every comment, change this to yes and link the answers.] |
 | Human reviewer approves before merge | no | no classmate has reviewed the PR yet, so nobody but me has approved anything. I cannot approve my own pull request, and I will not try |
 
 **Decision:** NO MERGE
@@ -446,14 +446,14 @@ The answer, unedited:
 `git log --oneline --graph -n 12` on `week-13`, after the decision:
 
 ```text
-* 772d217 week-13: refreshed diff and after screenshot following the AI review
-* e2e2f5b week-13: evidence - before and after screenshots and the diff
-* f4e3857 week-13: baseline with README and .gitignore
+* 2470c98 week-13: refreshed diff and after screenshot following the AI review
+* 9273678 week-13: evidence - before and after screenshots and the diff
+* 4a4a773 week-13: baseline with README and .gitignore
 * 63eae40 repo root placeholder (stand-in for main)
 
 (The fix branch is not in this graph yet, because the merge waits for the review: gate 5 of §9.3.
 `git log --oneline fix/duration-feedback -n 4` shows its three commits on top of the baseline:
-2460b07, 4b82903, 89d1ec8, f4e3857.)
+0da6bfb, 09f9aec, 5acce30, 4a4a773.)
 ```
 
 ### 9.4 The evidence trace
@@ -461,8 +461,8 @@ The answer, unedited:
 | | |
 | --- | --- |
 | Issue IDs | #2 (improve the message) and #3 (the regression test), linked by "Related to #2" |
-| Branch | `fix/duration-feedback`, cut from `week-13` at f4e3857 |
-| Commit IDs | 89d1ec8 (#2, the message), 4b82903 (#3, the regression test), 2460b07 (#2 and #3, the fixes after the AI review) |
+| Branch | `fix/duration-feedback`, cut from `week-13` at 4a4a773 |
+| Commit IDs | 5acce30 (#2, the message), 09f9aec (#3, the regression test), 0da6bfb (#2 and #3, the fixes after the AI review) |
 | Pull request | `fix/duration-feedback → week-13`, open, with Problem, Changed files, Test evidence and Risks (§6) — [STUDENT: fill in: its URL] |
 | Reviewer | [STUDENT: fill in: your classmate's username — the review is still outstanding, which is why §9.3 says NO MERGE] |
 | Test result | 82 tests at the baseline, 85 on the branch, all green; C1-C7 identical reason codes before and after, only C3's message changed |
