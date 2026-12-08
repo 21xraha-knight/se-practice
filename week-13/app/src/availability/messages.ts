@@ -27,8 +27,9 @@ export function messageFor(decision: AvailabilityDecision, roomName: string = RO
       );
     case 'too_long':
       return (
-        `${decision.durationMinutes} minutes is longer than a single booking may be. ` +
-        `The limit is ${MAX_DURATION_MINUTES} minutes — shorten the duration and check again.`
+        `${decision.durationMinutes} minutes is longer than the ${MAX_DURATION_MINUTES}-minute ` +
+        `limit for one booking. Choose ${MAX_DURATION_MINUTES} minutes or less, or split it into ` +
+        'two bookings.'
       );
     case 'room_blocked':
       return `${roomName} is blocked and cannot be booked, so ${slot} is not available.`;
