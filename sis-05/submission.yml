@@ -13,39 +13,39 @@ schema: 1
 assignment: "sis-05"            # do not edit
 
 student:
-  name:                         # as in the university register
-  student_id:                   # e.g. 00X000000
+  name: "Baimbetov Rakhat"  # as in the university register
+  student_id: 24B030286  # e.g. 00X000000
   group:                        # your group code, as in the timetable
-  github:                       # username only, not a URL
+  github: 21xraha-knight  # username only, not a URL
 
 assistant:
-  tool:                         # the assistant you worked with, e.g. ChatGPT (web), Claude Code, Bolt.new
-  model:                        # exactly as in report.md section 1, or: not displayed
+  tool: "Claude Code (read-only session for the review, editing session for the rest)"  # the assistant you worked with, e.g. ChatGPT (web), Claude Code, Bolt.new
+  model: claude-sonnet-5-5 (review) / claude-opus-5 (changes)  # exactly as in report.md section 1, or: not displayed
 
 project:                        # exactly as in report.md section 1
-  name:                         # the project's name
-  language:                     # its main language, e.g. python, typescript, java, go
-  origin:                       # own | smart-campus | other
-  baseline_commit:              # the commit that brought the project in unchanged
+  name: "Smart Campus Room Availability Checker"  # the project's name
+  language: typescript  # its main language, e.g. python, typescript, java, go
+  origin: smart-campus  # own | smart-campus | other
+  baseline_commit: 3de0631  # the commit that brought the project in unchanged
 
 counts:                         # the checker prints these under --json "measured"
-  findings:                     # complete rows in report.md 5.2
-  risks:                        # rows in the register, 6.1
-  risks_confirmed:              # of those, how many are confirmed
-  exchanges:                    # complete exchanges in report.md section 11
+  findings: 8  # complete rows in report.md 5.2
+  risks: 7  # rows in the register, 6.1
+  risks_confirmed: 6  # of those, how many are confirmed
+  exchanges: 3  # complete exchanges in report.md section 11
 
 decision:
-  pattern:                      # applied | not-warranted   from report.md 4.3
-  level:                        # 0 | 1 | 2 | 3   from report.md 7.2
-  top_two: []                   # the IDs from 6.2, highest first, e.g. [R1, R3]
-  mitigated: []                 # the two IDs of 8.1 and 8.2, e.g. [R1, R3]
-  release:                      # go | conditional | no-go
+  pattern: applied  # applied | not-warranted   from report.md 4.3
+  level: 2  # 0 | 1 | 2 | 3   from report.md 7.2
+  top_two: [R1, R3]                   # the IDs from 6.2, highest first, e.g. [R1, R3]
+  mitigated: [R1, R3]                 # the two IDs of 8.1 and 8.2, e.g. [R1, R3]
+  release: conditional  # go | conditional | no-go
 
 checker:                        # from your LAST run of python tests/check_sis.py
-  pass:
-  fail:
-  error:
-  commit:                       # the commit you ran it at: git rev-parse --short HEAD
+  pass: 23
+  fail: 0
+  error: 0
+  commit: REPLACE_WITH_HASH  # the commit you ran it at: git rev-parse --short HEAD
                                 # (normally the commit just before you commit this file — that is fine)
   known_fails: []               # every check still FAIL or ERROR, as in report.md 11.4, e.g. [P6]
 
@@ -54,13 +54,15 @@ review_findings:
   # an acceptance criterion (AC1-AC5), a readiness row (1a-3d), or a file.
   # Worthless:        "The AI found some risks that were not real"
   # Worth everything: "R1: splitter.py line 16 evals the shares field; test_R1 failed before the fix - confirmed"
-  -
-  -
-  -
+  - "R1: App.tsx held its own booking list while availability.ts held B1 and B2; canBook said true and checkAvailability said overlap for 14:15-14:45 - confirmed, mitigated by src/rooms.ts"
+  - "R3: validation.ts parses booking ends with parseTime, which rejects 24:00, so a 23:00-24:00 booking made every request invalid_time - confirmed, mitigated by parseBoundary"
+  - "R4: there is no .github/ and no lint script, so every gate in AGENTS.md is prose - confirmed, still scores 6, which is why the release decision is conditional"
+  - "R6 (explain.ts validateExplanation): the reviewer said an invented person would be shown once a real model is wired in; no real adapter exists, so it stays plausible"
+  - "The reviewer's claim that an agent might never read AGENTS.md from the repository root is about my tooling, which it cannot see - I recorded it but did not confirm it"
 
 honesty:
-  baseline_unchanged:           # yes | no   project/ at the baseline commit is the project as it was
-  review_was_read_only:         # yes | no   the Task 4 review modified nothing
-  runs_unedited:                # yes | no   every output in report.md is pasted from a real run
-  no_secrets_or_personal_data:  # yes | no   nothing real in sis-05/
-  ai_usage_disclosed:           # yes | no   AI_USAGE.md and section 11 are complete
+  baseline_unchanged: yes  # yes | no   project/ at the baseline commit is the project as it was
+  review_was_read_only: yes  # yes | no   the Task 4 review modified nothing
+  runs_unedited: yes  # yes | no   every output in report.md is pasted from a real run
+  no_secrets_or_personal_data: yes  # yes | no   nothing real in sis-05/
+  ai_usage_disclosed: yes  # yes | no   AI_USAGE.md and section 11 are complete
