@@ -233,9 +233,17 @@ describe('C3: the 121-minute message (issue #3)', () => {
     const result = describeAvailability(request({ durationMinutes: 121 }));
     expect(result.reasonCode).toBe('too_long');
     expect(result.isAvailable).toBe(false);
-    expect(result.message).toContain('120');
-    expect(result.message).toContain('121');
-    expect(result.message.toLowerCase()).toMatch(/choose|split/);
+    expect(result.message).toContain('121 minutes');
+    expect(result.message).toContain('120-minute limit');
+    expect(result.message).toContain('120 minutes or less');
+    expect(result.message.toLowerCase()).toContain('split');
+  });
+
+  it('C3: a much longer request gets advice that is still true', () => {
+    const result = describeAvailability(request({ durationMinutes: 500 }));
+    expect(result.reasonCode).toBe('too_long');
+    expect(result.message).toContain('shorter bookings');
+    expect(result.message).not.toContain('two bookings');
   });
 
   it('C2: exactly 120 minutes is still available, so the message change did not move the limit', () => {
