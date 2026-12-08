@@ -1,0 +1,188 @@
+.ac {
+  --ac-border: #d7dce5;
+  --ac-ink: #1b2430;
+  --ac-muted: #5b6676;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  color: var(--ac-ink);
+  text-align: left;
+}
+
+.ac *,
+.ac *::before,
+.ac *::after {
+  box-sizing: inherit;
+}
+
+.ac__header h2 {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
+}
+
+.ac__sub,
+.ac__hint {
+  margin: 0;
+  color: var(--ac-muted);
+  font-size: 0.875rem;
+}
+
+.ac__grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: 1.25rem;
+}
+
+.ac__form,
+.ac__result,
+.ac__bookings {
+  border: 1px solid var(--ac-border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  background: #fff;
+}
+
+.ac__side {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.ac__field {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+}
+
+.ac__field--inline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ac__field label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.ac__field input[type='time'],
+.ac__field input[type='text'] {
+  width: 100%;
+  min-height: 2.75rem; /* comfortable touch target */
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--ac-border);
+  border-radius: 0.5rem;
+  font: inherit;
+  font-size: 1rem; /* keeps iOS from zooming on focus */
+}
+
+.ac__field input[type='checkbox'] {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.ac__submit {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #1f4ed8;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ac__submit:focus-visible,
+.ac__field input:focus-visible {
+  outline: 3px solid #1f4ed8;
+  outline-offset: 2px;
+}
+
+.ac__result--yes {
+  border-color: #1f7a4d;
+  background: #f1faf4;
+}
+
+.ac__result--no {
+  border-color: #a4303f;
+  background: #fdf3f4;
+}
+
+.ac__badge {
+  margin: 0 0 0.4rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.8rem;
+}
+
+.ac__message {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.ac__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin: 0.9rem 0 0;
+}
+
+.ac__meta dt {
+  color: var(--ac-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ac__meta dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.ac__bookings h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+}
+
+.ac__bookings ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.ac__bookings li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: baseline;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--ac-border);
+  border-radius: 0.5rem;
+}
+
+.ac__bookingId {
+  font-weight: 700;
+}
+
+.ac__bookingTime {
+  font-variant-numeric: tabular-nums;
+}
+
+.ac__bookingLabel {
+  color: var(--ac-muted);
+  font-size: 0.875rem;
+}
+
+/* Phone width: one column, nothing clipped, no horizontal scrolling. */
+@media (max-width: 640px) {
+  .ac__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
