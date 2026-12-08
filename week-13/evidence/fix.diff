@@ -1,8 +1,8 @@
 diff --git a/week-13/app/src/availability/availability.test.ts b/week-13/app/src/availability/availability.test.ts
-index 95848d2..7bf1bcb 100644
+index 95848d2..69ad565 100644
 --- a/week-13/app/src/availability/availability.test.ts
 +++ b/week-13/app/src/availability/availability.test.ts
-@@ -227,3 +227,20 @@ describe('helpers and codes', () => {
+@@ -227,3 +227,28 @@ describe('helpers and codes', () => {
      }
    });
  });
@@ -12,9 +12,17 @@ index 95848d2..7bf1bcb 100644
 +    const result = describeAvailability(request({ durationMinutes: 121 }));
 +    expect(result.reasonCode).toBe('too_long');
 +    expect(result.isAvailable).toBe(false);
-+    expect(result.message).toContain('120');
-+    expect(result.message).toContain('121');
-+    expect(result.message.toLowerCase()).toMatch(/choose|split/);
++    expect(result.message).toContain('121 minutes');
++    expect(result.message).toContain('120-minute limit');
++    expect(result.message).toContain('120 minutes or less');
++    expect(result.message.toLowerCase()).toContain('split');
++  });
++
++  it('C3: a much longer request gets advice that is still true', () => {
++    const result = describeAvailability(request({ durationMinutes: 500 }));
++    expect(result.reasonCode).toBe('too_long');
++    expect(result.message).toContain('shorter bookings');
++    expect(result.message).not.toContain('two bookings');
 +  });
 +
 +  it('C2: exactly 120 minutes is still available, so the message change did not move the limit', () => {
@@ -24,7 +32,7 @@ index 95848d2..7bf1bcb 100644
 +  });
 +});
 diff --git a/week-13/app/src/availability/messages.ts b/week-13/app/src/availability/messages.ts
-index b438a9d..1000590 100644
+index b438a9d..60763e9 100644
 --- a/week-13/app/src/availability/messages.ts
 +++ b/week-13/app/src/availability/messages.ts
 @@ -27,8 +27,9 @@ export function messageFor(decision: AvailabilityDecision, roomName: string = RO
@@ -35,7 +43,7 @@ index b438a9d..1000590 100644
 -        `The limit is ${MAX_DURATION_MINUTES} minutes — shorten the duration and check again.`
 +        `${decision.durationMinutes} minutes is longer than the ${MAX_DURATION_MINUTES}-minute ` +
 +        `limit for one booking. Choose ${MAX_DURATION_MINUTES} minutes or less, or split it into ` +
-+        'two bookings.'
++        'shorter bookings.'
        );
      case 'room_blocked':
        return `${roomName} is blocked and cannot be booked, so ${slot} is not available.`;
