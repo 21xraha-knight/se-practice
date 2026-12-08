@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import AvailabilityChecker from './components/AvailabilityChecker';
 import { canBook, availabilityReason, type ReasonCode } from './booking';
 import { explainAvailability, createMockAdapter, type ExplainResult } from './explain';
 
@@ -96,6 +97,11 @@ export default function App() {
   return (
     <main className="page">
       <h1>Smart Campus Room Availability</h1>
+
+      {/* Week 12 contract: start + duration, B1 and B2, the six reason codes. */}
+      <AvailabilityChecker />
+
+      <h2>Week 11 checker (start and end), kept so its tests still run</h2>
       <div className="row">
         <label>Room
           <select value={roomId} onChange={e => setRoomId(e.target.value)}>
