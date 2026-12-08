@@ -1,0 +1,13 @@
+# dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# local environment: never commit a real key, token or password
+.env
+.env.*
+!.env.example
+
+# editor and OS noise
+.DS_Store
+.vscode/
