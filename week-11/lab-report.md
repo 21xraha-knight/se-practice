@@ -18,7 +18,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Assistant I reviewed with (tool) | Claude Code, a separate read-only session that could only read files |
 | Its exact model (with its version, or `not displayed`) | claude-sonnet-5-5 (Claude Sonnet 5.5), a different model from the builder |
 | Starting point (`week-10` or `week-08`) | neither of the two, in fact **week-07**: I did not do Weeks 08-10, so the project comes from my week-07 folder (the same Smart Campus checker, canBook and its 28 tests). I did not want to declare week-08 falsely. |
-| Baseline commit — the checkpoint of Part 0 | bf070a6 |
+| Baseline commit — the checkpoint of Part 0 | 632283f |
 | Where I ran the tests (Bolt terminal / my computer / Codespace) | a cloud Linux container (Node v22.23.5), not my own computer |
 | Vitest version (the `RUN  v…` line of a run) | 3.2.4 |
 
@@ -356,7 +356,7 @@ Where it ran, how you made sure it could not edit, and what you gave it (the dif
 It ran as a separate Claude Code session (claude-sonnet-5-5) started in read-only mode: it was given
 read tools only and was told it must not modify, create or delete any file and must run no command
 that writes. I checked `git status` afterwards and it showed no change. I gave it the **diff**
-(`git diff bf070a6 -- app`, 881 lines, the whole change), the week-11 README, the note that this
+(`git diff 632283f -- app`, 881 lines, the whole change), the week-11 README, the note that this
 project has **no `AGENTS.md`** (it did not come from Week 10), the criteria F1-F5 and AC1-AC6, the
 contract, and the two test files.
 
