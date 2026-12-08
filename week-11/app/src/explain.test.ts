@@ -6,6 +6,7 @@ import {
   createMockAdapter,
   mockAdapter,
   validateExplanation,
+  fallbackExplanation,
   type ExplainAdapter,
   type ExplainInput,
 } from './explain';
@@ -174,7 +175,7 @@ describe('F1: the reason code and canBook never disagree', () => {
     }
   });
 
-  test('the fallback text itself passes the output check for all six codes', () => {
+  test('V3 F2: the fallback text itself passes the output check for all six codes', () => {
     const codes: Array<[BookingRequest, boolean]> = [
       [request(660, 720), true],
       [request(750, 720), false],
@@ -186,9 +187,16 @@ describe('F1: the reason code and canBook never disagree', () => {
     for (const [r, expected] of codes) {
       const input = inputFor(r);
       expect(input.isAvailable).toBe(expected);
-      const text = validateExplanation({ explanation: 'placeholder' }, input);
-      expect(text.ok).toBe(false); // 'placeholder' says nothing about the status
+      expect(validateExplanation({ explanation: fallbackExplanation(input) }, input).ok).toBe(true);
     }
+  });
+
+  test('V3 F2: a room label that collides with the markers is dropped from the fallback', async () => {
+    const input = inputFor(request(630, 690), 'Available Study Pod');
+    expect(validateExplanation({ explanation: fallbackExplanation(input, true) }, input).ok).toBe(false);
+    const result = await explainAvailability(input, throwingAdapter, 500);
+    expect(result.source).toBe('fallback');
+    expect(validateExplanation({ explanation: result.explanation }, input).ok).toBe(true);
   });
 });
 
