@@ -14,5 +14,5 @@ export function validateRequest(raw, events) {
   if (!Number.isInteger(seats) || seats < MIN_SEATS || seats > MAX_SEATS) {
     return { ok: false, reason: 'invalid_seats' };
   }
-  return { ok: true, value: { eventId: raw.eventId, studentId, seats } };
+  return { ok: true, value: { eventId: raw.eventId, studentId: studentId.toUpperCase(), seats } };
 }
