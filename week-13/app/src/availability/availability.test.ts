@@ -227,3 +227,20 @@ describe('helpers and codes', () => {
     }
   });
 });
+
+describe('C3: the 121-minute message (issue #3)', () => {
+  it('C3: 121 minutes is too_long and the message names the 120-minute limit', () => {
+    const result = describeAvailability(request({ durationMinutes: 121 }));
+    expect(result.reasonCode).toBe('too_long');
+    expect(result.isAvailable).toBe(false);
+    expect(result.message).toContain('120');
+    expect(result.message).toContain('121');
+    expect(result.message.toLowerCase()).toMatch(/choose|split/);
+  });
+
+  it('C2: exactly 120 minutes is still available, so the message change did not move the limit', () => {
+    const result = describeAvailability(request({ durationMinutes: 120 }));
+    expect(result.reasonCode).toBe('available');
+    expect(result.isAvailable).toBe(true);
+  });
+});
