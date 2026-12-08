@@ -1,3 +1,5 @@
+import { reasonForMinutes } from './availability/legacyAdapter';
+
 export type Interval = { start: number; end: number };
 
 export type BookingRequest = {
@@ -38,21 +40,15 @@ export function isReasonCode(value: unknown): value is ReasonCode {
  * The order of the checks is the order the original canBook used, so
  * canBook's behaviour is unchanged.
  */
-export function availabilityReason({
-  start,
-  end,
-  now,
-  blocked,
-  bookings,
-}: BookingRequest): ReasonCode {
-  if (!(0 <= start && start < end && end <= MINUTES_IN_DAY)) return 'invalid_time';
-  if (!(start > now)) return 'past_time';
-  if (end - start > MAX_BOOKING_MINUTES) return 'too_long';
-  if (blocked) return 'room_blocked';
-  for (const b of bookings) {
-    if (start < b.end && end > b.start) return 'overlap';
-  }
-  return 'available';
+/**
+ * Deterministic, single source of truth. Returns exactly one code.
+ * Since the pattern decision of Task 3 the rules themselves live in
+ * src/availability/availability.ts; this function adapts the minute-based
+ * request to that module (src/availability/legacyAdapter.ts) and its answer
+ * is unchanged, which the 28 tests of booking.test.ts check.
+ */
+export function availabilityReason(request: BookingRequest): ReasonCode {
+  return reasonForMinutes(request);
 }
 
 // true = Available, false = Unavailable. Minutes after midnight (600 = 10:00, 1440 = 24:00).
