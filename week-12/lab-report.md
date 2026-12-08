@@ -14,7 +14,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | | |
 | --- | --- |
 | Starting point (`week-11`, `week-10`, `week-08` or `new`) | week-11 |
-| Baseline commit — Part 1, step 5 | 5cd2cd7 |
+| Baseline commit — Part 1, step 5 | 26710b6 |
 | Code-based stack (language, framework, test runner) | TypeScript + React 18 on Vite 5 (the Week 11 app, copied into `week-12/app/`), tested with Vitest 3.2.4, Node v22.23.5 |
 | Low-code builder | LibreOffice Calc (free software, no account); the build is saved as `.xlsx`, the format Google Sheets and Excel open unchanged |
 | Assistant (tool) | Claude Code (a fresh chat with no tools for the two deck prompts; this session for the rest) |
@@ -29,7 +29,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Current version (commit hash) | 5cd2cd7 (`week-12: baseline frozen`) |
+| Current version (commit hash) | 26710b6 (`week-12: baseline frozen`) |
 | The availability function (file and name) | `app/src/booking.ts`: `canBook` and `availabilityReason` (Week 11's start + end contract) |
 | The booking data the page holds now | one room, Room A-101, with a single booking 10:00-11:00; Room B-204 with none. B2 14:00-15:00 does not exist yet. |
 | The behaviour I expect, in one sentence | the page takes a current time, a start and an **end**, and prints Available or Unavailable with the reason code, plus the Week 11 explanation panel. |

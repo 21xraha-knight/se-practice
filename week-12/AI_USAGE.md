@@ -15,7 +15,7 @@ including anything an AI tool produced.
 The assistant had no tools, so it changed nothing directly: every file was created after I had read
 the proposal, and I rejected two of the second answer's suggestions (§4.4).
 
-**The contract and T1–T8's expected results were committed before either build:** yes — commit `8993dcd`, `week-12: contract and test inputs before implementation`, is before `69c7259` (code build) and `559b593` (low-code build).
+**The contract and T1–T8's expected results were committed before either build:** yes — commit `cd990c4`, `week-12: contract and test inputs before implementation`, is before `5add741` (code build) and `80385c5` (low-code build).
 
 **No booking rule was changed to make one build pass:** yes (no rule was changed; both builds implement README §3.3 as written)
 
