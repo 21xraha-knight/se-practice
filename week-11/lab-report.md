@@ -719,7 +719,8 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| none | the last run of `python tests/check_feature.py` reported 27 PASS, 0 FAIL, 0 ERROR |
+| none | `python tests/check_feature.py` reports 27 PASS, 0 FAIL, 0 ERROR, so `known_fails` is empty |
+| D7 (the `submission.yml` validator, not the checker) | `project.starting_point` only accepts `week-10` or `week-08`. My project comes from **week-07**, because I did not do Weeks 08-10, and I would rather fail this one shape check than declare a starting point I did not use. Everything else in the validator passes (14 of 15). |
 
 ---
 
