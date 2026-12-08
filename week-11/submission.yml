@@ -1,0 +1,80 @@
+# week-11/submission.yml — your declaration for this lab.
+#
+# Facts only. Every explanation goes in lab-report.md; nothing here repeats prose.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+
+schema: 1
+week: "11"
+
+student:
+  name: "Baimbetov Rakhat"
+  student_id: 24B030286  # as in KBTU records, e.g. 00X000000
+  github: 21xraha-knight  # your GitHub username, the one that owns the repo
+
+assistant:
+  tool: "Claude Code (fresh chat, no tools)"  # the assistant that built the feature: Bolt.new, Claude Code, Cursor, ...
+  model: claude-opus-5  # its exact model with its version, or: not displayed
+  environment: claude-code  # bolt | claude-code | cursor | copilot | chat | other
+
+reviewer:
+  tool: "Claude Code (separate read-only session)"                # the assistant that reviewed in Task 6
+  model: claude-sonnet-5-5               # its exact model with its version, or: not displayed
+  same_model_as_builder: no # yes | no
+
+project:
+  starting_point: week-07  # week-10 | week-08
+  baseline_commit: 632283f  # the checkpoint of Part 0: git rev-parse --short HEAD after "baseline from week 10"
+  language: ts  # ts | js   the language of your booking and explain modules
+  vitest: 3.2.4  # the Vitest version from the "RUN  v..." line, e.g. 3.2.4
+
+feature:
+  adapter: mock  # mock | mock-and-server   (server = a real model behind your own server, optional)
+  timeout_ms: 1500  # the timeout explainAvailability uses
+  prompt_chosen: C  # A | B | C   from lab-report.md §5.4
+
+counts:
+  tests_baseline: 28  # the total of the §2.2 run
+  tests_final: 47  # the total of the §8.3 run
+  cases_run: 9  # rows E1-E9 in §6.1 with verdict pass or fail
+  findings_verified: 6  # rows in §7.3
+  findings_confirmed: 5  # of those, how many are confirmed
+
+decision:
+  fixed: [V1, V2]            # the two finding IDs you fixed in §8, e.g. [V1, V2]
+  demo_ready: yes  # yes | no   from §8.4
+
+checker:
+  # Numbers from YOUR last run of: python tests/check_feature.py
+  # They must add up to the number of checks it runs (27).
+  # Report them as they came out.
+  # A FAIL you report and explain in lab-report.md costs you nothing extra. A hidden one costs the criterion.
+  pass: 27
+  fail: 0
+  error: 0
+  commit: 240b866  # the commit the checker was run at
+                       # (normally the commit just before you commit this file — that is fine)
+  known_fails: []      # every check ID that is still FAIL or ERROR, explained in lab-report.md §9, e.g. [E2]
+
+review_findings:
+  # Three or more. One line each, and each one names what it is about: a finding ID (V1...),
+  # a test case (E1-E9), a criterion (F1-F5, AC1-AC6), a reason code, or a file.
+  # Worthless:        "The reviewer found some issues that were not real"
+  # Worth everything: "V3: the reviewer said roomLabel allows prompt injection; App.tsx takes it from a fixed list - unsupported"
+  - "V1: the output check rejected 'is not available', so a real model following prompt C would always be replaced by the fallback (explain.ts) - confirmed by running validateExplanation"
+  - "V2: with an available decision the injection mock's 'Ignore previous instructions' text came back as source: model (explain.ts) - confirmed, fixed, and E1/E9 still pass"
+  - "V3: the test titled 'the fallback text itself passes the output check' only validated the string 'placeholder' (explain.test.ts) - confirmed by rereading it"
+  - "V4: a slow answer could land under a newer decision (App.tsx) - plausible only, the instant mock cannot produce it"
+  - "V5: the 60-character roomLabel limit is measured after markup is stripped (explain.ts) - confirmed, left open"
+
+honesty:
+  changes_reviewed_by_me: yes  # yes | no   every changed file in §4.2 decided by you
+  no_key_in_browser: yes  # yes | no   no key, token or provider call in app/src/
+  review_was_read_only: yes  # yes | no   the Task 6 review edited nothing
+  outputs_unedited: yes  # yes | no   every run in lab-report.md is pasted from a real terminal
+  ai_usage_disclosed: yes  # yes | no   AI_USAGE.md is complete
