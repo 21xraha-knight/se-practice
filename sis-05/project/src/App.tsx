@@ -2,14 +2,7 @@ import { useState } from 'react';
 import AvailabilityChecker from './components/AvailabilityChecker';
 import { canBook, availabilityReason, type ReasonCode } from './booking';
 import { explainAvailability, createMockAdapter, type ExplainResult } from './explain';
-
-type Interval = { start: number; end: number };
-type Room = { id: string; name: string; blocked: boolean; bookings: Interval[] };
-
-const ROOMS: Room[] = [
-  { id: 'a101', name: 'Room A-101', blocked: false, bookings: [{ start: 600, end: 660 }] },
-  { id: 'b204', name: 'Room B-204', blocked: false, bookings: [] },
-];
+import { ROOMS } from './rooms';
 
 const toMinutes = (value: string) => {
   const [h, m] = value.split(':').map(Number);
