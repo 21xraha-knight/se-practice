@@ -10,8 +10,12 @@ export function validateRequest(raw, events) {
   if (!/^[A-Za-z0-9]{3,12}$/.test(studentId)) {
     return { ok: false, reason: 'invalid_student' };
   }
+  // digits only, no sign, no leading zero, no spaces: the contract says the text is a whole number
+  if (typeof raw.seats !== 'string' || !/^[1-9][0-9]*$/.test(raw.seats)) {
+    return { ok: false, reason: 'invalid_seats' };
+  }
   const seats = Number(raw.seats);
-  if (!Number.isInteger(seats) || seats < MIN_SEATS || seats > MAX_SEATS) {
+  if (seats < MIN_SEATS || seats > MAX_SEATS) {
     return { ok: false, reason: 'invalid_seats' };
   }
   return { ok: true, value: { eventId: raw.eventId, studentId: studentId.toUpperCase(), seats } };
