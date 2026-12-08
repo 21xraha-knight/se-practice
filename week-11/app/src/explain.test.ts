@@ -211,4 +211,12 @@ describe('Findings from the agentic review, fixed in Task 7', () => {
     expect(validateExplanation({ explanation: 'Room A-101 is available for that slot.' }, input).ok).toBe(false);
   });
 
+  test('V2 F2: an injected instruction is rejected even when the decision is available', async () => {
+    const input = inputFor(request(660, 720));
+    expect(input.isAvailable).toBe(true);
+    const result = await explainAvailability(input, createMockAdapter({ mode: 'injection' }), 500);
+    expect(result.source).toBe('fallback');
+    expect(result.explanation.toLowerCase()).not.toContain('ignore previous');
+    expect(result.explanation).not.toContain('script');
+  });
 });

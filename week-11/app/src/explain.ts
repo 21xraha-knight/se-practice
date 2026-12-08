@@ -51,7 +51,8 @@ export type RejectionReason =
   | 'too_long'
   | 'too_many_sentences'
   | 'contradicts_status'
-  | 'invented_time';
+  | 'invented_time'
+  | 'unsafe_text';
 
 export type ExplainResult = {
   explanation: string;
@@ -201,6 +202,9 @@ const POSITIVE_MARKERS: RegExp[] = [
  */
 const NEGATED_POSITIVE = /(?:\bnot|\bnever|\bno longer|n[’']t)\s+(?:currently\s+|yet\s+)?(?:available|bookable|free)\b/gi;
 
+/** Fix for V2: text the model must never be able to smuggle onto the page. */
+const UNSAFE_TEXT = /\bignore\s+(?:all\s+|any\s+)?(?:previous|prior|earlier|above)\b|\bdisregard\s+(?:the\s+)?(?:previous|prior|above|instructions)\b|\bsystem\s+prompt\b|<\s*script|\bjavascript\s*:/i;
+
 function countSentences(text: string): number {
   return text
     .split(/[.!?]+/)
@@ -246,6 +250,9 @@ export function validateExplanation(candidate: unknown, input: ExplainInput): Va
   }
   const value = (candidate as Record<string, unknown>).explanation;
   if (typeof value !== 'string') return { ok: false, reason: 'missing_key' };
+
+  // V2: markup or an instruction in the model's answer means the answer is not usable at all.
+  if (UNSAFE_TEXT.test(value) || /[<>]/.test(value)) return { ok: false, reason: 'unsafe_text' };
 
   const text = sanitizeText(value);
   if (text.length === 0) return { ok: false, reason: 'empty' };
