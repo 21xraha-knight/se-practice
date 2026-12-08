@@ -12,3 +12,10 @@ button { margin-top: 1rem; padding: 0.6rem 1.2rem; border: 0; border-radius: 8px
   .page { margin: 0; border-radius: 0; }
   .row { flex-direction: column; }
 }
+
+.explain { margin-top: 1rem; border-top: 1px solid #ddd; padding-top: .75rem; }
+.explain .reason { color: #444; font-size: .9rem; }
+.generated { margin-top: .75rem; padding: .6rem .8rem; border: 1px dashed #888; border-radius: 8px; background: #fafafa; }
+.generated h3 { margin: 0 0 .3rem; font-size: .78rem; text-transform: uppercase; letter-spacing: .03em; color: #555; }
+.generated p { margin: 0 0 .35rem; }
+.generated small { color: #666; }

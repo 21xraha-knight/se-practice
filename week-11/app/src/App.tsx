@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { canBook } from './booking';
+import { canBook, availabilityReason, type ReasonCode } from './booking';
+import { explainAvailability, createMockAdapter, type ExplainResult } from './explain';
 
 type Interval = { start: number; end: number };
 type Room = { id: string; name: string; blocked: boolean; bookings: Interval[] };
@@ -15,6 +16,14 @@ const toMinutes = (value: string) => {
 };
 const fmt = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 
+type Decision = {
+  roomLabel: string;
+  start: string;
+  end: string;
+  isAvailable: boolean;
+  reasonCode: ReasonCode;
+};
+
 export default function App() {
   const [roomId, setRoomId] = useState('a101');
   const [now, setNow] = useState('09:00');
@@ -25,10 +34,19 @@ export default function App() {
   const [result, setResult] = useState<boolean | null>(null);
   const [error, setError] = useState('');
 
+  const [decision, setDecision] = useState<Decision | null>(null);
+  const [simulateFailure, setSimulateFailure] = useState(false);
+  const [explanation, setExplanation] = useState<ExplainResult | null>(null);
+  const [explainError, setExplainError] = useState('');
+  const [explaining, setExplaining] = useState(false);
+
   const room = ROOMS.find(r => r.id === roomId)!;
 
   function check() {
     setResult(null);
+    setDecision(null);
+    setExplanation(null);
+    setExplainError('');
     if (!start || !now || (!end && !endOfDay)) {
       setError('Fill in the current time, the start and the end.');
       return;
@@ -42,8 +60,37 @@ export default function App() {
       setError('');
     }
 
-    const ok = canBook({ start: s, end: e, now: n, blocked, bookings: room.bookings });
+    const request = { start: s, end: e, now: n, blocked, bookings: room.bookings };
+    // The deterministic checker alone decides the status shown below.
+    const ok = canBook(request);
     setResult(ok);
+    setDecision({
+      roomLabel: room.name,
+      start: fmt(s),
+      end: fmt(e),
+      isAvailable: ok,
+      reasonCode: availabilityReason(request),
+    });
+  }
+
+  async function explain() {
+    if (!decision) return;
+    setExplaining(true);
+    setExplainError('');
+    try {
+      // The adapter is a local mock: no key, no network, no provider SDK.
+      const outcome = await explainAvailability(
+        decision,
+        createMockAdapter({ mode: simulateFailure ? 'error' : 'ok' }),
+        1500,
+      );
+      setExplanation(outcome);
+    } catch {
+      setExplanation(null);
+      setExplainError('The explanation request was rejected: the decision above still stands.');
+    } finally {
+      setExplaining(false);
+    }
   }
 
   return (
@@ -65,6 +112,30 @@ export default function App() {
       {error && <p className="error">{error}</p>}
       {result !== null && (
         <p className={`result ${result ? 'available' : 'unavailable'}`}>{result ? 'Available' : 'Unavailable'}</p>
+      )}
+      {decision && (
+        <section className="explain">
+          <p className="reason">Reason code from the checker: <code>{decision.reasonCode}</code></p>
+          <label className="inline">
+            <input type="checkbox" checked={simulateFailure} onChange={e => setSimulateFailure(e.target.checked)} /> Simulate API failure
+          </label>
+          <button onClick={explain} disabled={explaining}>
+            {explaining ? 'Explaining…' : 'Explain availability'}
+          </button>
+          {explainError && <p className="error">{explainError}</p>}
+          {explanation && (
+            <article className="generated">
+              {/* F5: the generated text is labelled and kept apart from the status line above. */}
+              <h3>Generated explanation (mock model) — not a booking decision</h3>
+              <p>{explanation.explanation}</p>
+              <small>
+                {explanation.source === 'model'
+                  ? 'Source: mock adapter, checked against the rules.'
+                  : `Source: deterministic fallback (${explanation.rejectedBecause}).`}
+              </small>
+            </article>
+          )}
+        </section>
       )}
       <h2>Existing bookings</h2>
       <ul>{room.bookings.length ? room.bookings.map((b, i) => <li key={i}>{fmt(b.start)}–{fmt(b.end)}</li>) : <li>none</li>}</ul>
