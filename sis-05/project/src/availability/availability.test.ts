@@ -227,3 +227,27 @@ describe('helpers and codes', () => {
     }
   });
 });
+
+describe('R3: an existing booking that ends at midnight', () => {
+  it('R3: a booking 23:00-24:00 does not make every request invalid_time', () => {
+    const result = checkAvailability({
+      start: '11:30',
+      durationMinutes: 60,
+      roomBlocked: false,
+      now: DEFAULT_NOW,
+      bookings: [{ id: 'B3', label: 'late session', start: '23:00', end: '24:00' }],
+    });
+    expect(result.reasonCode).toBe('available');
+  });
+
+  it('R3: a request that overlaps a booking ending at 24:00 is still an overlap', () => {
+    const result = checkAvailability({
+      start: '23:30',
+      durationMinutes: 30,
+      roomBlocked: false,
+      now: DEFAULT_NOW,
+      bookings: [{ id: 'B3', label: 'late session', start: '23:00', end: '24:00' }],
+    });
+    expect(result.reasonCode).toBe('overlap');
+  });
+});

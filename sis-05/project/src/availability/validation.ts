@@ -6,7 +6,11 @@ export const MAX_DURATION_MINUTES = 120;
 /** Strict "HH:MM" on a 24-hour clock, 00:00 through 23:59. */
 const TIME_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
-/** "HH:MM" -> minutes since midnight, or null if it is not a valid time. */
+/**
+ * "HH:MM" -> minutes since midnight, or null if it is not a valid time.
+ * A booking may END at "24:00" (the edge of the day), which `parseTime` rejects because a
+ * request may not START there; `parseBoundary` is the variant used for stored bookings (R3).
+ */
 export function parseTime(value: unknown): number | null {
   if (typeof value !== 'string') return null;
   const match = TIME_PATTERN.exec(value.trim());
@@ -23,6 +27,12 @@ export function formatTime(minutes: number): string {
   const hh = String(Math.floor(minutes / 60)).padStart(2, '0');
   const mm = String(minutes % 60).padStart(2, '0');
   return `${hh}:${mm}`;
+}
+
+/** Like parseTime, but "24:00" is accepted: a stored booking may end at the edge of the day. */
+export function parseBoundary(value: unknown): number | null {
+  if (typeof value === 'string' && value.trim() === '24:00') return MINUTES_IN_DAY;
+  return parseTime(value);
 }
 
 export interface ParsedBooking {
@@ -73,7 +83,7 @@ export function validateRequest(request: AvailabilityRequest): ValidationOutcome
   const bookings: ParsedBooking[] = [];
   for (const booking of request.bookings) {
     const bookingStart = parseTime(booking.start);
-    const bookingEnd = parseTime(booking.end);
+    const bookingEnd = parseBoundary(booking.end);
     if (bookingStart === null || bookingEnd === null) {
       return { ok: false, problem: 'booking_not_a_time' };
     }
