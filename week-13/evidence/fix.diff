@@ -1,0 +1,41 @@
+diff --git a/week-13/app/src/availability/availability.test.ts b/week-13/app/src/availability/availability.test.ts
+index 95848d2..7bf1bcb 100644
+--- a/week-13/app/src/availability/availability.test.ts
++++ b/week-13/app/src/availability/availability.test.ts
+@@ -227,3 +227,20 @@ describe('helpers and codes', () => {
+     }
+   });
+ });
++
++describe('C3: the 121-minute message (issue #3)', () => {
++  it('C3: 121 minutes is too_long and the message names the 120-minute limit', () => {
++    const result = describeAvailability(request({ durationMinutes: 121 }));
++    expect(result.reasonCode).toBe('too_long');
++    expect(result.isAvailable).toBe(false);
++    expect(result.message).toContain('120');
++    expect(result.message).toContain('121');
++    expect(result.message.toLowerCase()).toMatch(/choose|split/);
++  });
++
++  it('C2: exactly 120 minutes is still available, so the message change did not move the limit', () => {
++    const result = describeAvailability(request({ durationMinutes: 120 }));
++    expect(result.reasonCode).toBe('available');
++    expect(result.isAvailable).toBe(true);
++  });
++});
+diff --git a/week-13/app/src/availability/messages.ts b/week-13/app/src/availability/messages.ts
+index b438a9d..1000590 100644
+--- a/week-13/app/src/availability/messages.ts
++++ b/week-13/app/src/availability/messages.ts
+@@ -27,8 +27,9 @@ export function messageFor(decision: AvailabilityDecision, roomName: string = RO
+       );
+     case 'too_long':
+       return (
+-        `${decision.durationMinutes} minutes is longer than a single booking may be. ` +
+-        `The limit is ${MAX_DURATION_MINUTES} minutes — shorten the duration and check again.`
++        `${decision.durationMinutes} minutes is longer than the ${MAX_DURATION_MINUTES}-minute ` +
++        `limit for one booking. Choose ${MAX_DURATION_MINUTES} minutes or less, or split it into ` +
++        'two bookings.'
+       );
+     case 'room_blocked':
+       return `${roomName} is blocked and cannot be booked, so ${slot} is not available.`;
