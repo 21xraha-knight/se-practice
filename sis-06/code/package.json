@@ -1,0 +1,12 @@
+{
+  "name": "seatdesk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SIS 06: seat reservation feature, code-based version (no dependencies)",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "cases": "node run-cases.mjs",
+    "start": "python3 -m http.server 8080"
+  }
+}

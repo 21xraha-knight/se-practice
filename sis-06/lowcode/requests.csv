@@ -1,0 +1,9 @@
+Case,eventId (input),studentId (input),"seats (input, text)",event ok,student ok,seats ok,duplicate,remaining before,reason,message (output),remaining after,studentId normalised,seats as number
+T1,E1,S100,2,TRUE,TRUE,TRUE,FALSE,10,accepted,Reserved 2 seats. 8 left.,8,S100,2
+T2,E2,S200,4,TRUE,TRUE,TRUE,FALSE,4,accepted,Reserved 4 seats. 0 left.,0,S200,4
+T3,E1,S101,0,TRUE,TRUE,FALSE,FALSE,8,invalid_seats,Choose 1 to 4 seats.,8,S101,0
+T4,E1,S102,abc,TRUE,TRUE,FALSE,FALSE,8,invalid_seats,Choose 1 to 4 seats.,8,S102,0
+T5,E1,,2,TRUE,FALSE,TRUE,FALSE,8,invalid_student,Student ID must be 3 to 12 letters or digits.,8,,2
+T6,E1,S100,2,TRUE,TRUE,TRUE,TRUE,8,duplicate,You already have a reservation for this event.,8,S100,2
+T7,E3,S300,4,TRUE,TRUE,TRUE,FALSE,3,full,Only 3 seats left for this event.,3,S300,4
+T8,E1,<script>alert(1)</script>,2,TRUE,FALSE,TRUE,FALSE,8,invalid_student,Student ID must be 3 to 12 letters or digits.,8,<SCRIPT>ALERT(1)</SCRIPT>,2

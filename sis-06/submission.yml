@@ -1,0 +1,54 @@
+# sis-06/submission.yml — your declaration for this SIS.
+schema: 1
+assignment: "sis-06"            # do not edit
+
+student:
+  name: "Baimbetov Rakhat"
+  student_id: 24B030286
+  group: "Monday 16:00 - 19:00"
+  github: 21xraha-knight
+
+assistant:
+  tool: "Claude Code (coding assistant) and a separate chat with no tools (review)"
+  model: claude-sonnet-5-5
+
+app:
+  name: "SeatDesk"
+  language: javascript
+  lowcode_platform: "LibreOffice Calc spreadsheet (also opens in Google Sheets)"
+  starting_version: new
+
+counts:
+  test_cases: 8
+  code_pass: 8
+  lowcode_pass: 8
+  findings: 8
+  findings_confirmed: 5
+  fixes: 2
+  exchanges: 2
+
+decision:
+  selected: code-based
+  release: ready-with-conditions
+
+checker:
+  pass: 22
+  fail: 0
+  error: 0
+  commit: 3af0890
+  known_fails: []
+
+review_findings:
+  - "finding 1: code/src/logic.js:16 accepted S100 then s100 as two reservations; the regression test failed before the fix and passes after - confirmed"
+  - "finding 2: code/src/validate.js:13 accepted 1e0, 0x2 and ' 2 ' as seats although T3/T4 passed; confirmed by running seven inputs, fixed in 74e9216"
+  - "finding 4: the reviewer said an unknown event is rejected with Object.prototype as remaining; I ran it and the request was accepted, so the claim is unsupported (root cause is finding 3)"
+  - "T1-T8 pass on both versions, so the eight cases alone did not separate them; the defects were found by the review, not by the suite"
+
+honesty:
+  tests_written_first: yes
+  review_was_read_only: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes
