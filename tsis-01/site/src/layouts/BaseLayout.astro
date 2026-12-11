@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { type Lang, type PageSlug, type Translation } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  t: Translation;
+  title: string;
+  description?: string;
+  current?: PageSlug | '';
+}
+
+const { lang, t, title, description = t.meta.homeDescription, current = '' } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.skipToContent}</a>
+    <SiteHeader lang={lang} t={t} current={current} />
+    <main class="page-main" id="main">
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+    <SiteFooter lang={lang} t={t} />
+  </body>
+</html>

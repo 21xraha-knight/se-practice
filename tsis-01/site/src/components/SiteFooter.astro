@@ -1,0 +1,120 @@
+---
+import { languages, pagePath, pageSlugs, type Lang, type PageSlug, type Translation } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  t: Translation;
+}
+
+const { lang, t } = Astro.props;
+
+const navLinks = pageSlugs.map((slug) => ({
+  href: pagePath(lang, slug as PageSlug),
+  label: t.nav[slug],
+}));
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <p class="footer-tagline">{t.footer.tagline}</p>
+      <a class="github-link" href="https://github.com/21xraha-knight" rel="me noopener">
+        {t.footer.github}
+      </a>
+    </div>
+
+    <nav aria-label={t.footer.nav}>
+      <h2 class="footer-heading">{t.footer.nav}</h2>
+      <ul>
+        {navLinks.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav aria-label={t.footer.langNav}>
+      <h2 class="footer-heading">{t.footer.langNav}</h2>
+      <ul>
+        {Object.entries(languages).map(([code, name]) => (
+          <li>
+            <a href={pagePath(code as Lang)} hreflang={code} lang={code}>{name}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container footer-base">
+    <p>© {new Date().getFullYear()} {t.meta.siteName}. {t.footer.rights}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background: rgba(9, 14, 26, 0.6);
+    padding-block: var(--space-5) var(--space-3);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: var(--space-4);
+  }
+
+  .footer-tagline {
+    color: var(--text-muted);
+    max-width: 34ch;
+    margin-bottom: var(--space-2);
+  }
+
+  .github-link {
+    color: var(--accent-strong);
+  }
+
+  .footer-heading {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: var(--space-2);
+  }
+
+  .site-footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .site-footer ul a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .site-footer ul a:hover {
+    color: var(--text);
+  }
+
+  .footer-base {
+    margin-top: var(--space-5);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-base p {
+    color: var(--text-faint);
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 699px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+  }
+</style>

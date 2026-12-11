@@ -1,0 +1,312 @@
+---
+import { languages, pagePath, type Lang, type PageSlug, type Translation } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  t: Translation;
+  current?: PageSlug | '';
+}
+
+const { lang, t, current = '' } = Astro.props;
+
+const links: { slug: PageSlug | ''; label: string }[] = [
+  { slug: '', label: t.nav.home },
+  { slug: 'about', label: t.nav.about },
+  { slug: 'education', label: t.nav.education },
+  { slug: 'projects', label: t.nav.projects },
+  { slug: 'contact', label: t.nav.contact },
+];
+
+const isHome = current === '' || current === 'about';
+const isActive = (slug: PageSlug | '') =>
+  slug === current || (slug === '' && current === 'about' && false);
+const activeState = (slug: PageSlug | '') =>
+  (slug === '' ? isHome && current === '' : slug === current) ? 'active' : '';
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={pagePath(lang)} aria-label={t.meta.siteName}>
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">{t.meta.siteName}</span>
+    </a>
+
+    <nav class="main-nav" aria-label={t.navAria}>
+      <ul>
+        {links.map((link) => (
+          <li>
+            <a
+              href={pagePath(lang, link.slug)}
+              aria-current={activeState(link.slug) ? 'page' : undefined}
+              class={activeState(link.slug)}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header-end">
+      <nav class="lang-nav" aria-label={t.langSwitchLabel}>
+        {Object.entries(languages).map(([code, name]) => {
+          const l = code as Lang;
+          return (
+            <a
+              href={pagePath(l, current)}
+              hreflang={l}
+              lang={l}
+              aria-label={name}
+              class={l === lang ? 'active' : ''}
+              aria-current={l === lang ? 'true' : undefined}
+            >
+              {l.toUpperCase()}
+            </a>
+          );
+        })}
+      </nav>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-menu-toggle
+      >
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="menu-label-open">{t.mobileMenuOpen}</span>
+        <span class="menu-label-close">{t.mobileMenuClose}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <nav class="container" aria-label={t.navAria}>
+      <ul>
+        {links.map((link) => (
+          <li>
+            <a href={pagePath(lang, link.slug)} aria-current={activeState(link.slug) ? 'page' : undefined}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(11, 18, 32, 0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    min-height: 68px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+
+  .brand-mark {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    background: linear-gradient(135deg, var(--accent) 0%, #2b5fd9 100%);
+    box-shadow: 0 0 12px rgba(77, 141, 255, 0.5);
+  }
+
+  .main-nav ul {
+    display: flex;
+    gap: var(--space-1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .main-nav a {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+
+  .main-nav a:hover {
+    color: var(--text);
+    background: var(--accent-soft);
+  }
+
+  .main-nav a.active {
+    color: var(--text);
+  }
+
+  .main-nav a.active::after {
+    content: '';
+    display: block;
+    margin-top: 2px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  .header-end {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .lang-nav {
+    display: inline-flex;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .lang-nav a {
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+
+  .lang-nav a:hover {
+    color: var(--text);
+  }
+
+  .lang-nav a.active {
+    background: var(--accent);
+    color: #061024;
+  }
+
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    color: var(--text);
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+    min-height: 44px;
+  }
+
+  .menu-icon {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .menu-icon span {
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .menu-label-close {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-icon span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-icon span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-icon span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-label-open {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-label-close {
+    display: inline;
+  }
+
+  .mobile-nav {
+    border-top: 1px solid var(--border);
+    background: var(--bg-raised);
+  }
+
+  .mobile-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: var(--space-2) 0;
+  }
+
+  .mobile-nav a {
+    display: block;
+    padding: 14px 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 1rem;
+    border-radius: 8px;
+  }
+
+  .mobile-nav a:hover,
+  .mobile-nav a[aria-current='page'] {
+    color: var(--text);
+    background: var(--accent-soft);
+  }
+
+  @media (max-width: 899px) {
+    .main-nav {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .brand-name {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const panel = document.getElementById('mobile-nav');
+
+  if (toggle && panel) {
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      panel.hidden = open;
+    });
+  }
+</script>

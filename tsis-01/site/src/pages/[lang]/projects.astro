@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectsContent from '../../components/pages/ProjectsContent.astro';
+import { t, type Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return ['kk', 'ru', 'en'].map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const tr = t(lang as Lang);
+---
+
+<BaseLayout lang={lang as Lang} t={tr} title={tr.meta.projectsTitle} current="projects">
+  <ProjectsContent
+    title={tr.projects.title}
+    intro={tr.projects.intro}
+    projectLabel={tr.projects.projectLabel}
+    projectName={tr.projects.projectName}
+    projectDesc={tr.projects.projectDesc}
+    roleLabel={tr.projects.roleLabel}
+    role={tr.projects.role}
+    stackLabel={tr.projects.stackLabel}
+    stack={tr.projects.stack}
+    viewSource={tr.projects.viewSource}
+    note={tr.projects.note}
+  />
+</BaseLayout>

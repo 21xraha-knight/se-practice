@@ -1,0 +1,268 @@
+---
+import { pagePath, type Lang, type Translation } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  t: Translation;
+}
+
+const { lang, t } = Astro.props;
+const home = t.home;
+---
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="kicker">{home.kicker}</p>
+    <h1>{home.headline}</h1>
+    <p class="lead">{home.intro}</p>
+    <p class="muted">{home.introDetail}</p>
+    <div class="cta-row">
+      <a class="button button-primary" href={pagePath(lang, 'education')}>{home.ctaEducation}</a>
+      <a class="button button-ghost" href={pagePath(lang, 'projects')}>{home.ctaProjects}</a>
+      <a class="button button-ghost" href="https://github.com/21xraha-knight" rel="me noopener">
+        {home.ctaGitHub}
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+    <div class="grid-frame">
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</section>
+
+<section class="facts" aria-labelledby="facts-heading">
+  <h2 id="facts-heading">{home.factsTitle}</h2>
+  <dl class="facts-grid">
+    {home.facts.map((fact) => (
+      <div class="card fact-card">
+        <dt>{fact.label}</dt>
+        <dd>{fact.value}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<section class="explore" aria-labelledby="explore-heading">
+  <h2 id="explore-heading">{home.exploreTitle}</h2>
+  <div class="explore-grid">
+    <a class="card explore-card" href={pagePath(lang, 'education')}>
+      <h3>{home.exploreEducation}</h3>
+      <p>{home.exploreEducationDesc}</p>
+      <span class="explore-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="card explore-card" href={pagePath(lang, 'projects')}>
+      <h3>{home.exploreProjects}</h3>
+      <p>{home.exploreProjectsDesc}</p>
+      <span class="explore-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="card explore-card" href={pagePath(lang, 'contact')}>
+      <h3>{home.exploreContact}</h3>
+      <p>{home.exploreContactDesc}</p>
+      <span class="explore-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: center;
+    padding-block: var(--space-6) var(--space-7);
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .hero h1 {
+    max-width: 18ch;
+  }
+
+  .lead {
+    font-size: 1.1875rem;
+    color: var(--text);
+    max-width: 52ch;
+  }
+
+  .muted {
+    color: var(--text-muted);
+    max-width: 58ch;
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-1);
+  }
+
+  .hero-visual {
+    position: relative;
+    min-height: 320px;
+    display: grid;
+    place-items: center;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.55;
+  }
+
+  .orb-one {
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(circle, rgba(77, 141, 255, 0.7), transparent 70%);
+    top: 8%;
+    left: 12%;
+    animation: drift 14s ease-in-out infinite alternate;
+  }
+
+  .orb-two {
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(43, 95, 217, 0.55), transparent 70%);
+    bottom: 6%;
+    right: 10%;
+    animation: drift 18s ease-in-out infinite alternate-reverse;
+  }
+
+  @keyframes drift {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(24px, -18px, 0);
+    }
+  }
+
+  .grid-frame {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 44px);
+    grid-auto-rows: 44px;
+    gap: 10px;
+    padding: 26px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: rgba(16, 26, 46, 0.6);
+    backdrop-filter: blur(8px);
+  }
+
+  .grid-frame span {
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(77, 141, 255, 0.08);
+  }
+
+  .grid-frame span:nth-child(2n) {
+    background: rgba(77, 141, 255, 0.2);
+  }
+
+  .grid-frame span:nth-child(5) {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 18px rgba(77, 141, 255, 0.6);
+  }
+
+  .facts,
+  .explore {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+  }
+
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+    margin: 0;
+  }
+
+  .fact-card {
+    padding: var(--space-3);
+  }
+
+  .fact-card dt {
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  .fact-card dd {
+    margin: 8px 0 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .explore-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .explore-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: var(--space-3);
+    color: var(--text);
+    text-decoration: none;
+    position: relative;
+  }
+
+  .explore-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .explore-card p {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+
+  .explore-arrow {
+    margin-top: auto;
+    color: var(--accent-strong);
+    font-size: 1.25rem;
+    transition: transform 0.25s ease;
+  }
+
+  .explore-card:hover .explore-arrow {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 899px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding-block: var(--space-5) var(--space-6);
+    }
+
+    .hero-visual {
+      order: -1;
+      min-height: 220px;
+    }
+
+    .grid-frame {
+      grid-template-columns: repeat(3, 36px);
+      grid-auto-rows: 36px;
+    }
+
+    .facts-grid,
+    .explore-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

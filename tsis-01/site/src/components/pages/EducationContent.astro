@@ -1,0 +1,120 @@
+---
+interface Props {
+  title: string;
+  intro: string;
+  cardLabel: string;
+  university: string;
+  majorLabel: string;
+  major: string;
+  yearLabel: string;
+  year: string;
+  note: string;
+}
+
+const { title, intro, cardLabel, university, majorLabel, major, yearLabel, year, note } =
+  Astro.props;
+---
+
+<section class="page-header">
+  <h1>{title}</h1>
+  <p>{intro}</p>
+</section>
+
+<section class="timeline" aria-label={cardLabel}>
+  <ol class="timeline-track">
+    <li class="timeline-item">
+      <span class="timeline-dot" aria-hidden="true"></span>
+      <article class="card edu-card">
+        <p class="edu-label">{cardLabel}</p>
+        <h2 class="edu-university">{university}</h2>
+        <dl class="edu-facts">
+          <div>
+            <dt>{majorLabel}</dt>
+            <dd>{major}</dd>
+          </div>
+          <div>
+            <dt>{yearLabel}</dt>
+            <dd>{year}</dd>
+          </div>
+        </dl>
+      </article>
+    </li>
+  </ol>
+  <p class="note">{note}</p>
+</section>
+
+<style>
+  .timeline {
+    max-width: var(--prose-width);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .timeline-track {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 var(--space-3);
+    border-left: 2px solid var(--border-strong);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .timeline-item {
+    position: relative;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: calc(-1 * var(--space-3) - 8px);
+    top: 30px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft), 0 0 14px rgba(77, 141, 255, 0.5);
+  }
+
+  .edu-card {
+    padding: var(--space-4);
+  }
+
+  .edu-label {
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: var(--space-2);
+  }
+
+  .edu-university {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-3);
+  }
+
+  .edu-facts {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+  }
+
+  .edu-facts dt {
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 4px;
+  }
+
+  .edu-facts dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .note {
+    color: var(--text-faint);
+    font-size: 0.9375rem;
+  }
+</style>

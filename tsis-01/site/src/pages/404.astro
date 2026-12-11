@@ -1,0 +1,124 @@
+---
+import '../styles/global.css';
+import { languages, pagePath, type Lang, t as tr } from '../i18n/ui';
+
+const entries = Object.entries(languages) as [Lang, string][];
+const en = tr('en');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{en.meta.notFoundTitle}</title>
+  </head>
+  <body>
+    <main class="notfound" id="main">
+      <p class="code" aria-hidden="true">404</p>
+      <h1>{en.notFound.title}</h1>
+      <p class="body">{en.notFound.body}</p>
+      <a class="button button-primary" href="/">{en.notFound.backHome}</a>
+
+      <section class="lang-section" aria-labelledby="lang-heading">
+        <h2 id="lang-heading">{en.notFound.langHeading}</h2>
+        <ul class="lang-options">
+          {entries.map(([lang, name]) => (
+            <li>
+              <a class="card lang-option" href={pagePath(lang)} hreflang={lang} lang={lang}>
+                <span class="lang-code" aria-hidden="true">{lang.toUpperCase()}</span>
+                <span>{name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+
+    <style>
+      .notfound {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: var(--space-3);
+        padding: var(--space-4);
+        background:
+          radial-gradient(
+            700px 400px at 50% 0%,
+            rgba(77, 141, 255, 0.14),
+            transparent 70%
+          ),
+          var(--bg);
+      }
+
+      .code {
+        font-size: clamp(4rem, 8vw, 7rem);
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: var(--accent-soft);
+        -webkit-text-stroke: 1.5px var(--accent);
+        margin: 0;
+        line-height: 1;
+      }
+
+      .body {
+        color: var(--text-muted);
+        max-width: 46ch;
+      }
+
+      .lang-section {
+        margin-top: var(--space-4);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        align-items: center;
+      }
+
+      .lang-section h2 {
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text-faint);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .lang-options {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--space-2);
+      }
+
+      .lang-option {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 18px;
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .lang-code {
+        display: inline-grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        border: 1px solid var(--border-strong);
+        background: var(--accent-soft);
+        color: var(--accent-strong);
+        font-weight: 700;
+        font-size: 0.75rem;
+      }
+    </style>
+  </body>
+</html>

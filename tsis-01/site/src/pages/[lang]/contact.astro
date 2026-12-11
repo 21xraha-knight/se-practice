@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactContent from '../../components/pages/ContactContent.astro';
+import { t, type Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return ['kk', 'ru', 'en'].map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const tr = t(lang as Lang);
+---
+
+<BaseLayout lang={lang as Lang} t={tr} title={tr.meta.contactTitle} current="contact">
+  <ContactContent
+    title={tr.contact.title}
+    intro={tr.contact.intro}
+    githubLabel={tr.contact.githubLabel}
+    githubHandle={tr.contact.githubHandle}
+    githubCta={tr.contact.githubCta}
+    note={tr.contact.note}
+  />
+</BaseLayout>

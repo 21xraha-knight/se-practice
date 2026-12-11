@@ -1,0 +1,44 @@
+---
+interface Props {
+  title: string;
+  sections: { heading: string; body: string }[];
+}
+
+const { title, sections } = Astro.props;
+---
+
+<section class="page-header">
+  <h1>{title}</h1>
+</section>
+
+<section class="privacy-body">
+  {sections.map((section, index) => (
+    <div class="privacy-block">
+      <h2>{`${index + 1}. ${section.heading}`}</h2>
+      <p>{section.body}</p>
+    </div>
+  ))}
+</section>
+
+<style>
+  .privacy-body {
+    max-width: var(--prose-width);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .privacy-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .privacy-block h2 {
+    font-size: 1.25rem;
+  }
+
+  .privacy-block p {
+    color: var(--text-muted);
+  }
+</style>
