@@ -187,29 +187,61 @@ The only contact method is a link to my public GitHub profile, https://github.co
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+/                          Root: language choice (Қазақша / Русский / English), no redirect, nothing stored
+/kk/                       Home/About        FR-01, FR-03, US-02
+  /kk/education/           Education         FR-04, US-02, AC-02
+  /kk/projects/            Projects          FR-05, FR-10, US-03, AC-03
+  /kk/contact/             Contact           FR-06, US-04, AC-04
+  /kk/privacy/             Privacy           FR-07, US-06, AC-06
+/ru/                       Home/About        (same five pages, same English slugs)
+  /ru/education/
+  /ru/projects/
+  /ru/contact/
+  /ru/privacy/
+/en/                       Home/About        (same five pages, same English slugs)
+  /en/education/
+  /en/projects/
+  /en/contact/
+  /en/privacy/
+/404.html                  One multilingual not-found page: kk, ru and en blocks, links to /kk/, /ru/, /en/   FR-09
+
+Language switch (FR-02, FR-08, US-01, AC-01): /{a}/{page}/ -> /{b}/{page}/, e.g. /ru/projects/ -> /kk/projects/.
+  Visible labels KK / RU / EN, as in the wireframes; at implementation each link gets its full language name
+  (Қазақша, Русский, English) as accessible text through aria-label or an equivalent.
+  Plain links built at compile time; the URL is the only language state (no cookie, no localStorage).
+Navigation (FR-01, NFR-02): every page links to the other four pages of its language in one click;
+  the footer repeats Privacy and the GitHub link.
+External: https://github.com/21xraha-knight, opened in a new tab (FR-06, US-04).
+Every page at every width: header (title, navigation, language switch), main, footer (US-05, AC-05, NFR-01).
 ```
 
 | Wireframe | File in `design/` |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | `wireframe-desktop-home.svg`, `wireframe-desktop-education.svg`, `wireframe-desktop-projects.svg`, `wireframe-desktop-contact.svg`, `wireframe-desktop-privacy.svg` (1280 px) |
+| Mobile | `wireframe-mobile-home.svg`, `wireframe-mobile-education.svg`, `wireframe-mobile-projects.svg`, `wireframe-mobile-contact.svg`, `wireframe-mobile-privacy.svg` (360 px; the Home file also shows the open menu) |
 
 ### 4.2 Diagrams
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | use-case (PlantUML) | `use-case.puml` |
+| Structure | component (PlantUML) | `component.puml` |
 
 ### 4.3 Architecture
 
 | | |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | Astro static site (SSG) in TypeScript and CSS. Five page templates in `src/pages/[lang]/` (`index`, `education`, `projects`, `contact`, `privacy`) are built for kk, ru and en through `getStaticPaths()`, giving 15 pages, plus `src/pages/index.astro` (root language choice) and `src/pages/404.astro`. Every page uses `layouts/BaseLayout.astro` (html `lang`, `meta charset="utf-8"`, title, description, hreflang alternates), which renders the shared components `SkipLink`, `Header` (with `Nav` and `LanguageSwitcher`) and `Footer`; Projects also uses `ProjectCard`. |
+| Navigation | `Nav` is generated from `src/data/pages.ts` for the current language, so every page links to the other four in one click (NFR-02); the current page carries `aria-current="page"`. On desktop the five links sit in the header; below 768 px they collapse behind a Menu button (`aria-expanded`, a few lines of TypeScript), and without JavaScript the list stays visible. The footer repeats Privacy and the GitHub link. |
+| Language switching | The language lives only in the URL: `/kk/`, `/ru/`, `/en/` with the same English slugs. `LanguageSwitcher` renders three plain links computed at build time by `pathFor(lang, page)` in `src/i18n/utils.ts`, so `/ru/projects/` links to `/kk/projects/` and `/en/projects/` (FR-02, AC-01). The links show the visible labels KK, RU and EN, as in the wireframes; at implementation each link gets its full language name (Қазақша, Русский, English) as accessible text through `aria-label` or an equivalent, and carries `lang` and `hreflang`; no cookie, no localStorage, no script. |
+| Storage | No database, no backend, no visitor data. Texts live in typed dictionaries `src/i18n/kk.ts`, `ru.ts`, `en.ts` that implement one `Dictionary` type (`types.ts`), so a missing key is a type error when the project is type-checked; portfolio entries live in `src/data/projects.ts` with an `approved` flag and only approved entries are rendered (FR-05). Static files (favicon, `.htaccess`, `robots.txt`) live in `public/`. |
+| Stack | Astro with static output, TypeScript (strict `tsconfig`), plain CSS; no React, Vue, GSAP or CSS framework. |
+| Styling (CSS) | `src/styles/tokens.css` (custom properties: colours, spacing, type scale) and `src/styles/global.css` (reset, base typography, `:focus-visible`, `prefers-reduced-motion`); component styles sit in each `.astro` file and are scoped by Astro. Mobile-first: base styles for 360 px, `min-width` media queries for wider screens; system font stack. |
+| Root page / | `src/pages/index.astro`: a static page with three links (Қазақша, Русский, English) and one explanatory line in each language; no automatic redirect and no stored choice. |
+| Not-found page (404) | `src/pages/404.astro` builds `dist/404.html`: one page with short kk, ru and en blocks, each with its own `lang` attribute, and links to `/kk/`, `/ru/`, `/en/`. It is served for unknown addresses through `ErrorDocument 404 /404.html` in `public/.htaccess`, if InfinityFree supports it (to be verified before CP5). |
+| Build | `npm run build` (`astro build`) writes the static site to `dist/`: `kk/`, `ru/` and `en/` with an `index.html` per page (`build.format: 'directory'`, `trailingSlash: 'always'`), the root `index.html`, `404.html`, `_astro/` (bundled CSS and the menu script) and the files of `public/`; `npm run preview` checks it locally. The source, not `dist/` and not `node_modules/`, is kept in `tsis-01/site/`. |
+| Deployment | The contents of `dist/` are uploaded to `htdocs/` of the free InfinityFree subdomain through the File Manager or FTP and served over HTTPS. To verify before upload: `.htaccess` support, directory index for `/kk/.../`, file and size limits, SSL issuance, and whether `siteup` is available. |
+| Client-side scripts | Only the mobile Menu toggle; the language switch, navigation, root page and 404 work without JavaScript. |
 
 ### 4.4 Design decisions
 
@@ -217,8 +249,11 @@ At least two.
 
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | Generate the 15 language pages from five `src/pages/[lang]/` templates with `getStaticPaths()` and a small own `pathFor()` helper | Astro's built-in i18n routing (`i18n` in `astro.config.mjs`), or 15 hand-written page files | Pro: one template per page, so the structure is identical in kk, ru and en (NFR-07), and the routing is explicit and easy to explain. Con: about twenty lines of own URL helpers instead of Astro's ready-made ones. Why: 15 copies would break NFR-07, and the built-in routing adds implicit redirects whose behaviour depends on the Astro version. |
+| 2 | Same English slugs in every language (`/kk/education/`) | Localised slugs (`/kk/bilim/`, `/ru/obrazovanie/`) | Pro: the switch only swaps the language prefix, so it cannot lose the page (FR-02, AC-01). Con: the URL is not in the page language, which is slightly worse for kk and ru readers and search. Why: keeping the visitor on the same page is a requirement; local-language URLs are not. |
+| 3 | The language lives only in the URL; the root `/` is a static language choice | Remember the language in a cookie or localStorage, or redirect `/` by the browser language | Pro: nothing is stored about visitors, so the Privacy page stays true (FR-07, NFR-05), and it works without JavaScript. Con: a visitor who opens `/` chooses the language again on each visit. Why: privacy and simplicity are worth one extra click. |
+| 4 | One multilingual 404 page | Three 404 pages, one per language, chosen by `.htaccess` rules per folder or by a script | Pro: one static file that does not depend on hosting rules or JavaScript, and every visitor can read it. Con: the visitor sees three short texts instead of one. Why: a static host cannot reliably know the language of a broken address, and FR-09 asks for the language only where it can be determined. |
+| 5 | System font stack and CSS-only motion | A web font (self-hosted or Google Fonts) and GSAP animations | Pro: no font or script download, no third-party request exposing visitors' IP addresses, no extra licence (NFR-06, NFR-04). Con: typography differs slightly between operating systems, and the Kazakh letters ә ғ қ ң ө ұ ү һ і must be checked on real devices. Why: the performance and privacy targets matter more than a custom typeface. |
 
 ### 4.5 Reused components
 
@@ -227,7 +262,11 @@ is none.
 
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
+| Astro (framework and static build) | The whole site: pages, layouts, components, build to `dist/` | MIT (provisional: to be verified against the installed package at CP3) |
+| TypeScript | Dictionaries, data files, helpers and the menu script | Apache-2.0 (provisional: to be verified against the installed package at CP3) |
+| npm packages installed with Astro (build time only, not shipped to visitors) | Build tooling in `node_modules/` | Open-source licences of each package; listed from `package-lock.json` at CP3 |
+| System font stack (no font files) | All text | Not redistributed: the visitor's installed fonts are used |
+| Menu icon and favicon (planned, not created yet) | Header (mobile Menu button) and browser tab | Own work: to be created as SVG at CP3 |
 
 ---
 
