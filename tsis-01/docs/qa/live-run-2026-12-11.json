@@ -1,0 +1,372 @@
+{
+ "overflow": {
+  "views": 51,
+  "nonzero": []
+ },
+ "facts": {
+  "/": {
+   "lang": "en",
+   "h1": 1,
+   "title": "Personal Portfolio",
+   "forms": 0,
+   "noAlt": 0,
+   "cookie": "<cookie values removed: __test set by the host>",
+   "charset": "UTF-8",
+   "over": 0,
+   "path": "/",
+   "httpsOk": true
+  },
+  "/kk/": {
+   "lang": "kk",
+   "h1": 1,
+   "title": "Жеке портфолио — KBTU-дің ақпараттық жүйелер студенті",
+   "forms": 0,
+   "noAlt": 0,
+   "cookie": "<cookie values removed: __test set by the host>",
+   "charset": "UTF-8",
+   "over": 0,
+   "path": "/kk/",
+   "httpsOk": true
+  },
+  "/kk/education/": {
+   "lang": "kk",
+   "h1": 1,
+   "title": "Білім — Жеке портфолио",
+   "forms": 0,
+   "noAlt": 0,
+   "cookie": "<cookie values removed: __test set by the host>",
+   "charset": "UTF-8",
+   "over": 0,
+   "path": "/kk/education/",
+   "httpsOk": true
+  },
+  "/kk/projects/": {
+   "lang": "kk",
+   "h1": 1,
+   "title": "Жобалар — Жеке портфолио",
+   "forms": 0,
+   "noAlt": 0,
+   "cookie": "<cookie values removed: __test set by the host>",
+   "charset": "UTF-8",
+   "over": 0,
+   "path": "/kk/projects/",
+   "httpsOk": true
+  },
+  "/kk/contact/": {
+   "lang": "kk",
+   "h1": 1,
+   "title": "Байланыс — Жеке портфолио",
+   "forms": 0,
+   "noAlt": 0,
+   "cookie": "<cookie values removed: __test set by the host>",
+   "charset": "UTF-8",
+   "over": 0,
+   "path": "/kk/contact/",
+   "httpsOk": true
+  },
+  "/kk/privacy/": {
+   "lang": "kk",
+   "h1": 1,
+   "title": "Құпиялық — Жеке портфолио",
+   "forms": 0,
+   "noAlt": 0,
+   "cookie": "<cookie values removed: __test set by the host>",
+   "charset": "UTF-8",
+   "over": 0,
+   "path": "/kk/privacy/",
+   "httpsOk": true
+  },
+  "/ru/": {
+   "lang": "ru",
+   "h1": 1,
+   "title": "Личное портфолио — студент KBTU, информационные системы",
+   "forms": 0,
+   "noAlt": 0,
+   "cookie": "<cookie values removed: __test set by the host>",
+   "charset": "UTF-8",
+   "over": 0,
+   "path": "/ru/",
+   "httpsOk": true
+  },
+  "/ru/education/": {
+   "lang": "ru",
+   "h1": 1,
+   "title": "Образование — Личное портфолио",
+   "forms": 0,
+   "noAlt": 0,
+   "cookie": "<cookie values removed: __test set by the host>",
+   "charset": "UTF-8",
+   "over": 0,
+   "path": "/ru/education/",
+   "httpsOk": true
+  },
+  "/ru/projects/": {
+   "lang": "ru",
+   "h1": 1,
+   "title": "Проекты — Личное портфолио",
+   "forms": 0,
+   "noAlt": 0,
+   "cookie": "<cookie values removed: __test set by the host>",
+   "charset": "UTF-8",
+   "over": 0,
+   "path": "/ru/projects/",
+   "httpsOk": true
+  },
+  "/ru/contact/": {
+   "lang": "ru",
+   "h1": 1,
+   "title": "Контакты — Личное портфолио",
+   "forms": 0,
+   "noAlt": 0,
+   "cookie": "<cookie values removed: __test set by the host>",
+   "charset": "UTF-8",
+   "over": 0,
+   "path": "/ru/contact/",
+   "httpsOk": true
+  },
+  "/ru/privacy/": {
+   "lang": "ru",
+   "h1": 1,
+   "title": "Конфиденциальность — Личное портфолио",
+   "forms": 0,
+   "noAlt": 0,
+   "cookie": "<cookie values removed: __test set by the host>",
+   "charset": "UTF-8",
+   "over": 0,
+   "path": "/ru/privacy/",
+   "httpsOk": true
+  },
+  "/en/": {
+   "lang": "en",
+   "h1": 1,
+   "title": "Personal Portfolio — Information Systems Student at KBTU",
+   "forms": 0,
+   "noAlt": 0,
+   "cookie": "<cookie values removed: __test set by the host>",
+   "charset": "UTF-8",
+   "over": 0,
+   "path": "/en/",
+   "httpsOk": true
+  },
+  "/en/education/": {
+   "lang": "en",
+   "h1": 1,
+   "title": "Education — Personal Portfolio",
+   "forms": 0,
+   "noAlt": 0,
+   "cookie": "<cookie values removed: __test set by the host>",
+   "charset": "UTF-8",
+   "over": 0,
+   "path": "/en/education/",
+   "httpsOk": true
+  },
+  "/en/projects/": {
+   "lang": "en",
+   "h1": 1,
+   "title": "Projects — Personal Portfolio",
+   "forms": 0,
+   "noAlt": 0,
+   "cookie": "<cookie values removed: __test set by the host>",
+   "charset": "UTF-8",
+   "over": 0,
+   "path": "/en/projects/",
+   "httpsOk": true
+  },
+  "/en/contact/": {
+   "lang": "en",
+   "h1": 1,
+   "title": "Contact — Personal Portfolio",
+   "forms": 0,
+   "noAlt": 0,
+   "cookie": "<cookie values removed: __test set by the host>",
+   "charset": "UTF-8",
+   "over": 0,
+   "path": "/en/contact/",
+   "httpsOk": true
+  },
+  "/en/privacy/": {
+   "lang": "en",
+   "h1": 1,
+   "title": "Privacy — Personal Portfolio",
+   "forms": 0,
+   "noAlt": 0,
+   "cookie": "<cookie values removed: __test set by the host>",
+   "charset": "UTF-8",
+   "over": 0,
+   "path": "/en/privacy/",
+   "httpsOk": true
+  },
+  "/404-does-not-exist/": {
+   "lang": "en",
+   "h1": 1,
+   "title": "404 Not Found - InfinityFree",
+   "forms": 0,
+   "noAlt": 0,
+   "cookie": "<cookie values removed: _ga set by the host 404 page>",
+   "charset": "UTF-8",
+   "over": 0,
+   "path": "/errors/404/",
+   "httpsOk": true
+  }
+ },
+ "navClicks": [
+  "/en/education/ | h1=Where I study",
+  "/en/projects/ | h1=What I build",
+  "/en/contact/ | h1=Get in touch",
+  "/en/privacy/ | h1=On privacy",
+  "/en/ | h1=Personal Portfolio Information Systems t"
+ ],
+ "langClicks": [
+  "/kk/projects/ lang=kk",
+  "/en/projects/ lang=en",
+  "/ru/privacy/ lang=ru"
+ ],
+ "langLinksWrong": [],
+ "root": {
+  "links": [
+   "/kk/",
+   "/ru/",
+   "/en/"
+  ]
+ },
+ "projectLinks": {
+  "kk": [
+   {
+    "href": "https://orken-fastrakids.vercel.app/",
+    "target": "_blank",
+    "rel": "noopener noreferrer"
+   },
+   {
+    "href": "https://tsis-teremok-demo.vercel.app/",
+    "target": "_blank",
+    "rel": "noopener noreferrer"
+   },
+   {
+    "href": "https://superbaby-three.vercel.app/",
+    "target": "_blank",
+    "rel": "noopener noreferrer"
+   },
+   {
+    "href": "https://siteup-studio.vercel.app/",
+    "target": "_blank",
+    "rel": "noopener noreferrer"
+   }
+  ],
+  "ru": [
+   {
+    "href": "https://orken-fastrakids.vercel.app/",
+    "target": "_blank",
+    "rel": "noopener noreferrer"
+   },
+   {
+    "href": "https://tsis-teremok-demo.vercel.app/",
+    "target": "_blank",
+    "rel": "noopener noreferrer"
+   },
+   {
+    "href": "https://superbaby-three.vercel.app/",
+    "target": "_blank",
+    "rel": "noopener noreferrer"
+   },
+   {
+    "href": "https://siteup-studio.vercel.app/",
+    "target": "_blank",
+    "rel": "noopener noreferrer"
+   }
+  ],
+  "en": [
+   {
+    "href": "https://orken-fastrakids.vercel.app/",
+    "target": "_blank",
+    "rel": "noopener noreferrer"
+   },
+   {
+    "href": "https://tsis-teremok-demo.vercel.app/",
+    "target": "_blank",
+    "rel": "noopener noreferrer"
+   },
+   {
+    "href": "https://superbaby-three.vercel.app/",
+    "target": "_blank",
+    "rel": "noopener noreferrer"
+   },
+   {
+    "href": "https://siteup-studio.vercel.app/",
+    "target": "_blank",
+    "rel": "noopener noreferrer"
+   }
+  ]
+ },
+ "contactLink": [
+  {
+   "href": "https://github.com/21xraha-knight",
+   "target": "_blank",
+   "rel": "me noopener"
+  }
+ ],
+ "assets": {
+  "/": {
+   "requests": 11,
+   "bad": [],
+   "fontsLoaded": [
+    "Inter Variable",
+    "JetBrains Mono Variable",
+    "Lora Variable"
+   ]
+  },
+  "/kk/": {
+   "requests": 14,
+   "bad": [],
+   "fontsLoaded": [
+    "Inter Variable",
+    "JetBrains Mono Variable",
+    "Lora Variable"
+   ]
+  },
+  "/ru/projects/": {
+   "requests": 12,
+   "bad": [],
+   "fontsLoaded": [
+    "Inter Variable",
+    "JetBrains Mono Variable",
+    "Lora Variable"
+   ]
+  },
+  "/en/privacy/": {
+   "requests": 11,
+   "bad": [],
+   "fontsLoaded": [
+    "Inter Variable",
+    "JetBrains Mono Variable",
+    "Lora Variable"
+   ]
+  },
+  "/404-does-not-exist/": {
+   "requests": 1,
+   "bad": [],
+   "fontsLoaded": [
+    "Font Awesome 5 Free",
+    "Plus Jakarta Sans"
+   ]
+  }
+ },
+ "menu": {
+  "closedAtLoad": "none",
+  "open": "block expanded=true",
+  "afterEscape": "none focusOnButton=true"
+ },
+ "firstTab": {
+  "cls": "skip-link",
+  "text": "Skip to content",
+  "left": 16
+ },
+ "notFound": {
+  "title": "404 Not Found - InfinityFree",
+  "h1": "404 Not Found",
+  "langBlocks": [],
+  "body": "404 Not Found The page you were looking for could not be found! If you just came"
+ },
+ "aboutRedirect": "/kk/",
+ "cookiesAfterLoad": "<__test cookie set by the host; value removed>",
+ "localStorage": 0
+}

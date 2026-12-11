@@ -1,8 +1,8 @@
 # TSIS #01 — Report: Vibe-Coded Personal Website
 
 **Name:** Рахат Баимбетов / Rakhat Baimbetov
-**Group:**
-**Date:**
+**Group:** Monday 16:00-19:00 (as given by the author)
+**Date:** 2026-12-11
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -13,12 +13,12 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Vibe-coding platform and plan (`free` and its name) | |
-| Assistant (tool) | |
-| Exact model (with its version, or `not displayed`) | |
-| Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | |
-| Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | |
-| Hosting (InfinityFree, the subdomain) | |
+| Vibe-coding platform and plan (`free` and its name) | Bolt.new, free plan: used only for a trial and an approximate first generation (author's statement), committed unchanged as `4ee9c19`. All later development was done without Bolt, with Claude Code in VS Code (plans: see `AI_USAGE.md`) |
+| Assistant (tool) | Bolt.new (trial first generation only); Claude Code (all later development, documents and checks); ChatGPT for discussion only |
+| Exact model (with its version, or `not displayed`) | Claude Code: Claude Sonnet 5.5 (`claude-sonnet-5-5`) for CP1, CP2 planning, the review and Stage 1; Claude Opus 5.5 (`claude-opus-5-5`) for the CP2 design, the redesign, the project links, the fixes and the final checks (from the session transcript). Bolt.new: model not recorded |
+| Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | Astro 5 (static output), TypeScript, plain CSS; self-hosted OFL fonts (Inter, JetBrains Mono, Lora); no CSS framework, no UI library |
+| Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh, Russian, English |
+| Hosting (InfinityFree, the subdomain) | InfinityFree free plan; address `siteup-tsis01.great-site.net`; `dist/` uploaded by hand by the author |
 
 ---
 
@@ -117,11 +117,11 @@ is optional: a question you asked me, and the answer, if any.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | | | | |
-| CP2 Design | | | | |
-| CP3 Prototype | | | | |
-| CP4 Quality | | | | |
-| CP5 Launch | | | | |
+| CP1 Requirements | 2026-12-11 | `f797412`, `eb5f389` | none | Requirements baseline, FR, NFR, stories with Given/When/Then, backlog in two iterations, content inventory and privacy classification (§2–§3); the assignment template files and checkers added |
+| CP2 Design | 2026-12-11 | `31697cc` | none | Sitemap, ten SVG wireframes (desktop and mobile), use-case and component diagrams in PlantUML, architecture, design decisions, reused components (§4); CP2 AI usage recorded |
+| CP3 Prototype | 2026-12-11 | `4ee9c19` | none | First Bolt.new output committed unchanged in `site/` (Astro + TypeScript + CSS, kk / ru / en) |
+| CP4 Quality | 2026-12-11 | `7847695` | none | Source of the site in `site/`: Stage 1 fixes, Midnight Terminal redesign, four project links; checks and tests recorded in §7 |
+| CP5 Launch | 2026-12-11 | `7847695` | none | The site built from the source of this commit was uploaded by hand to InfinityFree and is live; evidence screenshots, live-site tests (§7.2, §9.2), declaration. The release tag has not been created |
 
 ---
 
@@ -161,7 +161,7 @@ language version exists (`n/a` for an image without text).
 | Home address | omitted | Private and unnecessary. |
 | Grades and private documents (certificates, ID, transcripts) | omitted | Not published as text or files, per the assignment rules. |
 | Photograph of myself | omitted | I decided to publish no photo for now. No photo of another person is used, so no permission is needed. |
-| SiteUp Studio, Superbaby, Orken and Teremok as portfolio entries | omitted | Candidates only: each is published after my explicit approval, with my exact role. The clients have granted permission for their projects. My exact role, individual contributions and technologies used in each project must be confirmed before its public portfolio description is written. |
+| SiteUp Studio, Superbaby, Orken and Teremok: links and one-line neutral descriptions | public | Approved by the author on 2026-12-11 (final sprint): the Projects page lists the four live websites with a link each and a one-line description of the site itself, and states that my role and contribution are not described. No role, technology, result or client statement is made. My exact role, individual contributions and technologies used in each project must still be confirmed before any fuller public description is written. |
 | Full name (Рахат Баимбетов / Rakhat Baimbetov) | omitted | Used in this report only; it is not shown on the website until I approve the final design. |
 
 ### 3.3 Privacy and ethical risks
@@ -243,6 +243,17 @@ Every page at every width: header (title, navigation, language switch), main, fo
 | Deployment | The contents of `dist/` are uploaded to `htdocs/` of the free InfinityFree subdomain through the File Manager or FTP and served over HTTPS. To verify before upload: `.htaccess` support, directory index for `/kk/.../`, file and size limits, SSL issuance, and whether `siteup` is available. |
 | Client-side scripts | Only the mobile Menu toggle; the language switch, navigation, root page and 404 work without JavaScript. |
 
+**Implementation deviations from this design (recorded after the first Bolt output `4ee9c19`, Stage 1 fixes):** the design above is the CP2 design and is left as written. The implementation differs from it as follows.
+
+- The first Bolt output had a sixth page, About. About was merged into Home, so the implementation has the designed five pages again; `/{lang}/about/` now redirects to the language home page (configured in `astro.config.mjs`, not yet verified by a build).
+- Component and file names differ from the names used above: `SiteHeader.astro` and `SiteFooter.astro` instead of `Header`, `Nav`, `LanguageSwitcher`, `Footer`; `components/pages/*Content.astro`; one `i18n/ui.ts` plus the three dictionaries; one `styles/global.css`. There is no `data/` folder, no `ProjectCard`, no `tokens.css`.
+- Privacy is linked from the footer on every page, not from the header menu, because a fifth header link may not fit in Russian at narrow desktop widths (not measured).
+- The Projects page shows the portfolio project with a type ("personal student project") and the technologies found in the repository; the wireframe's role, contribution and status fields are not shown until they are confirmed.
+- **Four project links (final sprint, 2026-12-11):** the Projects page now also lists Orken, Teremok, Superbaby and SiteUp Studio as live websites (links open in a new tab with `rel="noopener noreferrer"`), each with a neutral one-line description taken from the site's own title, and the statement that the author's role and contribution are not described. No screenshots were added (none existed). The Privacy page and the boarding-pass line were updated accordingly.
+- Not implemented yet: `public/.htaccess` (404 and HTTPS) and `trailingSlash: 'always'` (the config uses `'ignore'`).
+- **Visual redesign (after Stage 1):** the look was rebuilt on the dope.security style reference (`docs/references/dope-security/`): near-black canvas, one rationed violet accent, sans with italic-serif display accents, stamped monospace labels, a boarding-pass panel in the Home hero, hairline rows and a fixed status bar. Home became a landing page (hero, the four other pages as stamped rows, About, the project card, a contact band); the five pages per language, the URLs and the language switch are unchanged. New components: `SkyBackdrop`, `BoardingPass`, `StampList`, `DisplayHeading`, `PageIntro`, `NextRow`, `ProjectBloom`, `StatusBar`. Nothing from dope.security's logo, texts or images is used.
+- This changes design decision 5 above: instead of the system font stack, three OFL fonts (Inter, JetBrains Mono, Lora italic) are now self-hosted from the site itself, still with no request to a third-party font server. `hreflang` alternates are now in `<head>`.
+
 ### 4.4 Design decisions
 
 At least two.
@@ -267,6 +278,10 @@ is none.
 | npm packages installed with Astro (build time only, not shipped to visitors) | Build tooling in `node_modules/` | Open-source licences of each package; listed from `package-lock.json` at CP3 |
 | System font stack (no font files) | All text | Not redistributed: the visitor's installed fonts are used |
 | Menu icon and favicon (planned, not created yet) | Header (mobile Menu button) and browser tab | Own work: to be created as SVG at CP3 |
+| Inter (font, via `@fontsource-variable/inter` 5.3.1; added after CP2) | Body text, navigation, headings | OFL-1.1 (package metadata and its LICENSE file, copied to `site/public/licenses/`) |
+| JetBrains Mono (font, via `@fontsource-variable/jetbrains-mono` 5.3.1; added after CP2) | Stamped uppercase labels | OFL-1.1 (package metadata and its LICENSE file, copied to `site/public/licenses/`) |
+| Lora italic (font, via `@fontsource-variable/lora` 5.3.1; added after CP2) | Italic display accents | OFL-1.1 (package metadata and its LICENSE file, copied to `site/public/licenses/`) |
+| dope.security style reference (Refero export, added after CP2) | Visual language only: tokens, layout ideas; not shipped | Reference material in `docs/references/dope-security/`; terms of use to be checked by the author |
 
 ---
 
@@ -274,7 +289,9 @@ is none.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
+**First usable output, committed unchanged:** `4ee9c19`
+
+Bolt.new was used only for a trial and an approximate first generation (author's statement). The exact initial prompt was not saved and is not available, so the block below stays unfilled rather than reconstructed.
 
 The exact initial prompt:
 
@@ -289,11 +306,11 @@ looked.
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | |
-| Placeholder text | |
-| Fabricated claims | |
-| Exposed secrets | |
-| Unnecessary packages | |
+| Unused code | The separate About route and component and dead code in the header (`isHome`, `isActive`) were removed in Stage 1; the redesign replaced the remaining first-output components. Kept on purpose for now: `.bolt/`, `.codesandbox/`, `.vscode/` from the first output |
+| Placeholder text | The Astro Starter Kit README in `site/` (template text and badges) was replaced with a project README; the placeholder `site: 'https://example.com'` was removed from `astro.config.mjs` |
+| Fabricated claims | Removed the unconfirmed role "Design and development", the "View source on GitHub" button that linked to the profile and not to a repository, and the "first project" wording; Projects now shows only this website as a personal student project. Checked by a search of the built pages (`docs/qa/dist-static-check.py`) |
+| Exposed secrets | None found: `tests/check_tsis.py` W2 (key patterns, `.env`) and a search of `site/` for keys, tokens and passwords |
+| Unnecessary packages | None removed: the first output depends only on `astro`, `@astrojs/check` and `typescript`. Three font packages were added later on purpose (self-hosted OFL fonts) |
 
 ---
 
@@ -306,23 +323,27 @@ first four each at least once. Use the columns of your three languages.
 
 | Element | Kind | Kazakh | Russian | English |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| Main navigation: Home | navigation | Басты бет | Главная | Home |
+| Main navigation: Privacy | navigation | Құпиялық | Конфиденциальность | Privacy |
+| Skip link | navigation | Мазмұнға өту | Перейти к содержимому | Skip to content |
+| Mobile menu button | button | Мәзір / Жабу | Меню / Закрыть | Menu / Close |
+| GitHub contact action | button | GitHub профилін ашу | Открыть профиль GitHub | Open GitHub profile |
+| Home page title | metadata | Жеке портфолио — KBTU-дің ақпараттық жүйелер студенті | Личное портфолио — студент KBTU, информационные системы | Personal Portfolio — Information Systems Student at KBTU |
+| Education page description | metadata | Ағымдағы оқу: KBTU, «Ақпараттық жүйелер», үшінші курс. | Текущая учёба: «Информационные системы» в KBTU, третий курс. | Current studies: Information Systems at KBTU, third year. |
+| Year of study | content | Үшінші курс | Третий курс | Third year |
+| Not-found heading | content | Бет табылмады | Страница не найдена | Page not found |
+| Language choice heading | content | Тілді таңдаңыз | Выберите язык | Choose your language |
+
+There is no `validation` row: the site has no form and therefore no validation message.
 
 ### 6.2 Review and encoding
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | |
-| How the switch keeps the visitor on the same page | |
-| `lang` attribute per language | |
-| UTF-8 and Kazakh letters checked on the deployed site | |
+| How I reviewed the translations (and which tools assisted) | The author states (11 December 2026) that they checked the Kazakh and Russian texts themselves; no native-speaker or tool review is recorded. The texts were drafted by AI (Bolt.new in the first version, Claude Code later) |
+| How the switch keeps the visitor on the same page | The header and footer language links are generated at build time with `pagePath(language, current page)`, so `/ru/projects/` links to `/kk/projects/` and `/en/projects/`. On the built site every language link of the 15 language pages points to the same page (`docs/qa/dist-static-check.py`) |
+| `lang` attribute per language | `<html lang="kk">`, `lang="ru"`, `lang="en"` on the `/kk/`, `/ru/`, `/en/` pages; the root and 404 pages use `lang="en"` with a `lang` attribute on each language block |
+| UTF-8 and Kazakh letters checked on the deployed site | Yes, on the public site: every page reports UTF-8 (`document.characterSet`) and the Kazakh pages render ә ғ қ ң ө ұ ү һ і with the self-hosted fonts (screenshot `evidence/lang-kk.png`; `docs/qa/live-run-2026-12-11.json`) |
 
 ---
 
@@ -334,33 +355,34 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | | | |
-| AC-02 | | | |
-| AC-03 | | | |
-| AC-04 | | | |
-| AC-05 | | | |
-| AC-06 | | | |
+| AC-01 | FR-02, FR-08 | T-03, T-04 | PASS |
+| AC-02 | FR-04 | T-13 | PASS |
+| AC-03 | FR-05 | T-13, T-06 | PASS |
+| AC-04 | FR-06 | T-06, T-07 | PASS |
+| AC-05 | NFR-01, FR-01 | T-05, T-08 | PASS |
+| AC-06 | FR-07 | T-13, T-12 | PASS |
 
 ### 7.2 Executed tests
 
-At least 12. **Category:** navigation, language switching, responsive layout, links, forms,
+The tests below were run against the public site by Claude Code in a headless browser on 2026-12-11 (scripts and raw results in `docs/qa/`); the author has not run manual tests. At least 12. **Category:** navigation, language switching, responsive layout, links, forms,
 accessibility, browser compatibility, error handling, deployed-site: all nine at least once.
 **Result:** `PASS` or `FAIL`, as observed.
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | | | | | | |
-| T-02 | | | | | | |
-| T-03 | | | | | | |
-| T-04 | | | | | | |
-| T-05 | | | | | | |
-| T-06 | | | | | | |
-| T-07 | | | | | | |
-| T-08 | | | | | | |
-| T-09 | | | | | | |
-| T-10 | | | | | | |
-| T-11 | | | | | | |
-| T-12 | | | | | | |
+| T-01 | navigation | Open /en/ and click Education, Projects, Contact, Privacy and Home in the header menu | Each click opens that page with its own heading | /en/education/ "Where I study", /en/projects/ "What I build", /en/contact/ "Get in touch", /en/privacy/ "On privacy", /en/ home | PASS | Microsoft Edge (Chromium, headless), Windows, public site; run by Claude Code through the DevTools protocol on 2026-12-11, not by hand |
+| T-02 | navigation | Open the root address; open the removed address /kk/about/ | The root offers /kk/, /ru/, /en/; the removed About address leads to the Kazakh home page | Root links: /kk/ /ru/ /en/; /kk/about/ ended at /kk/ | PASS | Microsoft Edge (Chromium, headless), Windows, public site; run by Claude Code through the DevTools protocol on 2026-12-11, not by hand |
+| T-03 | language switching | On /ru/projects/ click KK, then EN; on /en/privacy/ click Русский in the footer | The same page opens in the chosen language with the matching html lang | /kk/projects/ lang=kk; /en/projects/ lang=en; /ru/privacy/ lang=ru | PASS | Microsoft Edge (Chromium, headless), Windows, public site; run by Claude Code through the DevTools protocol on 2026-12-11, not by hand |
+| T-04 | language switching | On all 15 language pages read every language link, html lang and encoding | Every language link points to the same page in its language; lang equals the URL language; UTF-8 | No wrong link on 15 pages; lang matched on all 15; encoding UTF-8 | PASS | Microsoft Edge (Chromium, headless), Windows, public site; run by Claude Code through the DevTools protocol on 2026-12-11, not by hand |
+| T-05 | responsive layout | Load the 17 pages at 360, 768 and 1440 px and measure horizontal overflow | No horizontal scrolling | 51 page views, 0 px overflow in every one | PASS | Microsoft Edge (Chromium, headless), Windows, public site; run by Claude Code through the DevTools protocol on 2026-12-11, not by hand |
+| T-06 | links | Read the four project links on /kk/, /ru/, /en/ Projects and the GitHub link on Contact; request the four sites and GitHub | Links open in a new tab with noopener; the targets answer | 12 project links: target=_blank, rel="noopener noreferrer"; GitHub: target=_blank, rel="me noopener"; all five addresses answered HTTP 200 | PASS | Microsoft Edge (Chromium, headless), Windows, public site; run by Claude Code through the DevTools protocol on 2026-12-11, not by hand |
+| T-07 | forms | Search all 17 public pages for form, input, textarea and select elements | None (no contact form, FR-06) | 0 such elements on every page | PASS | Microsoft Edge (Chromium, headless), Windows, public site; run by Claude Code through the DevTools protocol on 2026-12-11, not by hand |
+| T-08 | accessibility | Press Tab once on /en/; open the phone menu on /ru/education/ and press Escape; count h1 and images without alt on 17 pages | First focus is a visible skip link; Escape closes the menu and returns focus; one h1 per page; no image without alt | Skip link first (left 16 px); menu block then none, focus back on the button; h1 = 1 on all pages; 0 images without alt. Not a full audit (no axe or Lighthouse) | PASS | Microsoft Edge (Chromium, headless), Windows, public site; run by Claude Code through the DevTools protocol on 2026-12-11, not by hand |
+| T-09 | browser compatibility | Check the site in a second browser engine (Firefox or Safari) as well as Edge | Works in more than one engine | Only Microsoft Edge (Chromium), desktop and phone-width emulation, was used; no second engine was tested | FAIL | Microsoft Edge (Chromium, headless), Windows, public site; run by Claude Code through the DevTools protocol on 2026-12-11, not by hand |
+| T-10 | error handling | Open the unknown address /en/does-not-exist/ on the public site | The site's own three-language not-found page (FR-09) | InfinityFree's own page "404 Not Found - InfinityFree" (path /errors/404/), English only; the built 404.html is not served by the host | FAIL | Microsoft Edge (Chromium, headless), Windows, public site; run by Claude Code through the DevTools protocol on 2026-12-11, not by hand |
+| T-11 | deployed-site | Open the public address; fetch every same-origin asset requested by /, /kk/, /ru/projects/, /en/privacy/; check that fonts loaded | Loads over HTTPS; every asset answers OK; the three fonts load | HTTPS; 11-14 requests per page, none failed; Inter, JetBrains Mono and Lora loaded | PASS | Microsoft Edge (Chromium, headless), Windows, public site; run by Claude Code through the DevTools protocol on 2026-12-11, not by hand |
+| T-12 | deployed-site | Read document.cookie and localStorage on the live pages | No cookie set by this site's own code; localStorage empty | Only the cookie __test, set by InfinityFree's anti-bot layer, on every page; localStorage empty. The host's own 404 page also sets _ga cookies | PASS | Microsoft Edge (Chromium, headless), Windows, public site; run by Claude Code through the DevTools protocol on 2026-12-11, not by hand |
+| T-13 | content check | Read the visible text of /en/education/, /en/projects/, /en/privacy/ | Education: KBTU, Information Systems, third year; Projects: the four sites with the sentence that the author's role is not described, no role claim; Privacy: what is shown, what is not published, no accounts or forms | All three as expected; no GPA or transcript text; no "Design and development" | PASS | Microsoft Edge (Chromium, headless), Windows, public site; run by Claude Code through the DevTools protocol on 2026-12-11, not by hand |
 
 ### 7.3 Automated checks
 
@@ -368,13 +390,33 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| | | |
+| `npm run build` (Astro 5.18.2) | Production build of all routes | 17 pages built, no errors (plus three redirect pages for the removed `/about/`) |
+| `docs/qa/dist-static-check.py` | Built HTML: headings, titles, descriptions, links, `lang`, language links, private data, removed claims, `alt`, cookies | 17 content pages, no problems |
+| `docs/qa/cdp-shot.mjs` (headless Microsoft Edge) | Horizontal overflow of 17 pages at 360, 768 and 1440 px | 0 px on all 51 page views |
+| `docs/qa/cdp-menu-test.mjs` | Mobile menu, Escape, focus return, resize, no-JavaScript mode | 8 of 8 checks passed |
+| `docs/qa/cdp-rotator.mjs` | Boarding-pass facts visible at once; reduced motion | 1 at a time with animation; 3 as a list with reduced motion |
+| `npm run check` (`@astrojs/check` 0.9.12) | TypeScript and Astro diagnostics | Did not run: stops with an internal error (`convertToTsx is not a function`); installed `@astrojs/language-server` 2.17.4 does not match the `@astrojs/compiler` 2.13.1 pinned by Astro 5.18.2. Re-run on 2026-12-11 23:16 with the same result |
+| `docs/qa/live-tests.mjs`, `live-content.mjs` (headless Microsoft Edge) | The public site: navigation, language switch, overflow at 360/768/1440 px, links, forms, assets, fonts, cookies, 404, menu, page text | Results in T-01 to T-13 above; raw data in `docs/qa/live-run-2026-12-11.json` |
+
+Excerpt of the outputs of 11 December 2026; the full log is `docs/qa/2026-12-11-final-run.log`. No Lighthouse, W3C validator or axe run has been made yet.
 
 ```text
-(paste here)
+21:45:46 [build] 17 page(s) built in 883ms
+21:45:46 [build] Complete!
+360x780_kk_.png height 3979 horizontal overflow px: 0
+768x1024_ru_privacy_.png height 2754 horizontal overflow px: 0
+1440x900_en_.png height 3650 horizontal overflow px: 0
+PASS  mobile, JS on: menu closed at load  {"expanded":"false","panel":"none","toggle":"flex"}
+PASS  Escape closes and returns focus to the button  {"expanded":"false","panel":"none","toggle":"flex","focused":true}
+PASS  mobile, JS off: list visible, toggle hidden, labels plain  {"panel":"block","toggle":"none","jsClass":false,"stamp":"Байланыс"}
+1440x900 /en/ reduce=false: samples=98 max-visible-at-once=1 overflow=true rotatorHeight=67
+360x780 /ru/ reduce=true: samples=16 max-visible-at-once=3 overflow=false rotatorHeight=117
+content pages checked: 17 (+3 redirect pages) | problems: none
 ```
 
 ### 7.4 Manual user test
+
+No test with another person was done (author's statement, 2026-12-11). The table below is intentionally left empty.
 
 With at least one other person. Their role, not their name.
 
@@ -386,12 +428,12 @@ With at least one other person. Their role, not their name.
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | | |
-| Input validation | | |
-| Secret handling | | |
-| Authentication (`none`, or the threat model) | | |
-| Graceful failure | | |
-| Backup of source files | | |
+| HTTPS | Works on the public address | `https://siteup-tsis01.great-site.net/` loads over HTTPS in a browser (T-11); certificate details were not inspected beyond that |
+| Input validation | Not applicable | The site has no form or input field (no `<form>`, `<input>` or `<textarea>` in the built pages) |
+| Secret handling | No secrets in the repository | `check_tsis.py` W2 passes on a clean copy; `.env` files are git-ignored. The only private identifier committed is the student ID in `submission.yml`, as the checker requires; it is not in `site/` or on the website |
+| Authentication (`none`, or the threat model) | none | Static site without accounts or login (§2.1 exclusions) |
+| Graceful failure | Partly | Unknown addresses show InfinityFree's own English 404, not the site's three-language `404.html` (T-10, FAIL); the menu and all pages work without failing assets (T-11); no images that can break |
+| Backup of source files | Git, local and on GitHub | Branch `tsis-01` is pushed to `origin` (`github.com/21xraha-knight/se-practice`); the built `dist/` was also kept as a ZIP outside the repository |
 
 ---
 
@@ -403,19 +445,76 @@ What the assistant received, instead of a vague prompt.
 
 | Context | How I gave it |
 | --- | --- |
-| Requirements | |
-| Repository map | |
-| Constraints | |
-| Relevant files | |
+| Requirements | The prompts pasted the confirmed decisions and asked Claude to read `report.md` §2 (FR, NFR, stories, criteria); see `ai-evidence.md` exchanges 1, 4 and 5 |
+| Repository map | The prompts gave the repository path, the branch `tsis-01`, the working folder `tsis-01/` and the folders `site/`, `design/`, `docs/`; Claude listed the files before editing |
+| Constraints | Every prompt listed constraints: keep `4ee9c19`, no commits, no personal data, no invented facts, no paid services, no new dependencies unless needed |
+| Relevant files | The prompts named the files to read: the assignment README, `report.md`, the checkers, `site/src/` components and dictionaries, `package.json`, and the reference files in `docs/references/dope-security/` |
 
 ### 8.2 The agentic review
 
 The prompt you sent the reviewing agent, exactly. It reviews the code against your requirements,
 security, accessibility and maintainability.
 
-```text
-(paste here)
-```
+The prompt of the read-only review of the first output (`ai-evidence.md`, exchange 3), as sent:
+
+````text
+We are continuing TSIS-01 in the existing repository.
+
+Repository:
+C:\Users\Рахат\Documents\se-practice
+
+Current branch: tsis-01
+
+Important commits:
+- CP1: f797412
+- CP2: 31697cc
+- First Bolt output, committed unchanged: 4ee9c19
+
+PROJECT RULES:
+1. The commit 4ee9c19 is the preserved original Bolt output. Never rewrite, amend, reset, or remove it.
+2. All further work must happen in new commits.
+3. Work only inside tsis-01/ unless explicitly instructed otherwise.
+4. Never touch tsis-01-source/ or work/.
+5. Do not invent personal facts, achievements, skills, work experience, awards, or project contributions.
+6. Do not publish my full name, student ID, phone, address, grades, or private documents.
+7. Keep Astro + TypeScript + plain CSS + static site generation.
+8. Preserve Kazakh, Russian and English versions.
+9. Do not deploy or publish anything.
+10. Do not spend money or use paid external services.
+
+CURRENT CHECKER BASELINE:
+python tests/check_tsis.py
+Result: 11 PASS, 15 FAIL, 0 ERROR.
+
+TASK — AUDIT ONLY. DO NOT EDIT FILES.
+
+Inspect:
+- tsis-01/site/
+- tsis-01/report.md
+- tsis-01/AI_USAGE.md
+- tsis-01/ai-evidence.md
+- tsis-01/design/
+
+Evaluate the current website against the existing requirements and design.
+
+Report:
+1. Current architecture and route structure.
+2. Visual and UX problems, prioritised by severity.
+3. Mobile responsiveness risks.
+4. Translation completeness and consistency risks.
+5. Accessibility issues.
+6. Technical/build risks.
+7. Privacy and security risks.
+8. Exact files that should be changed for each proposed fix.
+9. A bounded improvement plan in three stages: critical, visual refinement, final QA.
+
+Do not change any files.
+Do not run destructive commands.
+Do not install dependencies.
+Do not generate a new design yet.
+
+At the end, provide a concise audit report with evidence from the actual source files.
+````
 
 ### 8.3 Suggestions and decisions
 
@@ -437,12 +536,12 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | |
-| Final commit | |
-| Release tag | |
-| Launch date | |
-| Hosting limitations | |
-| Known limitations | |
+| Public URL (https://…) | https://siteup-tsis01.great-site.net/ |
+| Final commit | `7847695` (the source of the site in `site/`) |
+| Release tag | none: `tsis-01-release` has not been created or pushed |
+| Launch date | The first upload date was not recorded; the site was first checked live on 2026-12-11 |
+| Hosting limitations | The host serves its own English 404 page (which loads Google Analytics cookies and third-party fonts) instead of `404.html`; the host sets the cookie `__test` on every page (anti-bot layer); the Privacy page says only that the site's own code sets no cookies and that the host may keep logs |
+| Known limitations | No test with another person; tested in one browser engine (Chromium-based Edge); no Lighthouse, W3C or axe run; `npm run check` fails with a tooling error; reflection, AI-exchange evaluations, §8.3 decisions and the exact Bolt.new prompt are not written; the Privacy text does not mention the host's `__test` cookie; `.bolt/`, `.codesandbox/`, `.vscode/` from the first output remain in `site/` |
 
 ### 9.2 Checks on the deployed site
 
@@ -450,11 +549,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | | |
-| Every navigation path | | |
-| Every asset (images, fonts, styles) | | |
-| Every form | | |
-| Mobile layout | | |
+| Every language | PASS | kk, ru, en pages and the root load; lang, switch and UTF-8 checked (T-03, T-04, T-11) |
+| Every navigation path | PASS | Header menu to all five pages, the footer switch and the removed About address (T-01, T-02, T-03) |
+| Every asset (images, fonts, styles) | PASS | No failed request on five pages; three fonts loaded; the site has no images (T-11) |
+| Every form | PASS | The site has no form; none found on 17 pages (T-07) |
+| Mobile layout | PASS | No horizontal overflow at 360 px on 17 pages; phone menu and Escape work (T-05, T-08); screenshot `evidence/launch-mobile.png` |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -462,7 +561,12 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| A1 | `ai-evidence.md` has seven verbatim exchanges from the session transcript, but the author's own evaluations (20+ words each) are not written; exchange 3 also contains the text "(paste here)" inside Claude's reply, which the checker reads as an unfilled template |
+| L7 | The exact initial prompt given to Bolt.new was not saved and is not available (§5.1) |
+| L8 | §6.1 asks for a `validation` element, but the site has no form and therefore no validation message; inventing one would be untrue. The other elements are listed in all three languages |
+| L11 | No test with another person was done (§7.4) |
+| L13 | The review prompt in §8.2 does not name maintainability, and the author's decisions on accepted, corrected and rejected suggestions (§8.3) are not written |
+| L15 | The reflection (§10) must be written by the author in their own words; it is not written |
 
 ---
 

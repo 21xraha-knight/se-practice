@@ -1,0 +1,73 @@
+== npm run build (tsis-01/site), run before the checks above
+21:45:46 [build] 17 page(s) built in 883ms
+21:45:46 [build] Complete!
+== overflow 360x780
+360x780_.png height 802 horizontal overflow px: 0
+360x780_404.html.png height 897 horizontal overflow px: 0
+360x780_kk_.png height 3979 horizontal overflow px: 0
+360x780_kk_education_.png height 2097 horizontal overflow px: 0
+360x780_kk_projects_.png height 2191 horizontal overflow px: 0
+360x780_kk_contact_.png height 1672 horizontal overflow px: 0
+360x780_kk_privacy_.png height 3782 horizontal overflow px: 0
+360x780_ru_.png height 3993 horizontal overflow px: 0
+360x780_ru_education_.png height 2097 horizontal overflow px: 0
+360x780_ru_projects_.png height 2215 horizontal overflow px: 0
+360x780_ru_contact_.png height 1666 horizontal overflow px: 0
+360x780_ru_privacy_.png height 3739 horizontal overflow px: 0
+360x780_en_.png height 3708 horizontal overflow px: 0
+360x780_en_education_.png height 2068 horizontal overflow px: 0
+360x780_en_projects_.png height 2140 horizontal overflow px: 0
+360x780_en_contact_.png height 1653 horizontal overflow px: 0
+360x780_en_privacy_.png height 3444 horizontal overflow px: 0
+== overflow 768x1024
+768x1024_.png height 1024 horizontal overflow px: 0
+768x1024_404.html.png height 1024 horizontal overflow px: 0
+768x1024_kk_.png height 3906 horizontal overflow px: 0
+768x1024_kk_education_.png height 1715 horizontal overflow px: 0
+768x1024_kk_projects_.png height 1905 horizontal overflow px: 0
+768x1024_kk_contact_.png height 1504 horizontal overflow px: 0
+768x1024_kk_privacy_.png height 2755 horizontal overflow px: 0
+768x1024_ru_.png height 3735 horizontal overflow px: 0
+768x1024_ru_education_.png height 1715 horizontal overflow px: 0
+768x1024_ru_projects_.png height 1934 horizontal overflow px: 0
+768x1024_ru_contact_.png height 1498 horizontal overflow px: 0
+768x1024_ru_privacy_.png height 2754 horizontal overflow px: 0
+768x1024_en_.png height 3749 horizontal overflow px: 0
+768x1024_en_education_.png height 1715 horizontal overflow px: 0
+768x1024_en_projects_.png height 1877 horizontal overflow px: 0
+768x1024_en_contact_.png height 1475 horizontal overflow px: 0
+768x1024_en_privacy_.png height 2565 horizontal overflow px: 0
+== overflow 1440x900
+1440x900_.png height 900 horizontal overflow px: 0
+1440x900_404.html.png height 900 horizontal overflow px: 0
+1440x900_kk_.png height 3841 horizontal overflow px: 0
+1440x900_kk_education_.png height 1929 horizontal overflow px: 0
+1440x900_kk_projects_.png height 1954 horizontal overflow px: 0
+1440x900_kk_contact_.png height 1696 horizontal overflow px: 0
+1440x900_kk_privacy_.png height 2451 horizontal overflow px: 0
+1440x900_ru_.png height 3809 horizontal overflow px: 0
+1440x900_ru_education_.png height 1929 horizontal overflow px: 0
+1440x900_ru_projects_.png height 1983 horizontal overflow px: 0
+1440x900_ru_contact_.png height 1696 horizontal overflow px: 0
+1440x900_ru_privacy_.png height 2478 horizontal overflow px: 0
+1440x900_en_.png height 3650 horizontal overflow px: 0
+1440x900_en_education_.png height 1887 horizontal overflow px: 0
+1440x900_en_projects_.png height 1954 horizontal overflow px: 0
+1440x900_en_contact_.png height 1667 horizontal overflow px: 0
+1440x900_en_privacy_.png height 2451 horizontal overflow px: 0
+== menu/no-JS
+PASS  mobile, JS on: menu closed at load  {"expanded":"false","panel":"none","toggle":"flex"}
+PASS  click opens the panel  {"expanded":"true","panel":"block","toggle":"flex"}
+PASS  panel lists the five pages  ["01 Главная","02 Образование","03 Проекты","04 Контакты","05 Конфиденциальность"]
+PASS  Escape closes and returns focus to the button  {"expanded":"false","panel":"none","toggle":"flex","focused":true}
+PASS  resize to desktop resets the menu  {"expanded":"false","panel":"none","toggle":"none"}
+PASS  desktop shows the main navigation  "flex"
+PASS  language link accessible name contains visible "KK"  "KK Қазақша"
+PASS  mobile, JS off: list visible, toggle hidden, labels plain  {"panel":"block","toggle":"none","jsClass":false,"stamp":"Байланыс"}
+== rotator
+1440x900 /en/ reduce=false: samples=98 max-visible-at-once=1 overflow=true rotatorHeight=67
+768x1024 /ru/ reduce=false: samples=102 max-visible-at-once=1 overflow=true rotatorHeight=25
+360x780 /kk/ reduce=false: samples=106 max-visible-at-once=1 overflow=true rotatorHeight=74
+360x780 /ru/ reduce=true: samples=16 max-visible-at-once=3 overflow=false rotatorHeight=117
+content pages checked: 17 (+3 redirect pages) | problems: none
+client JS files: 3 | uses localStorage/cookie: False
