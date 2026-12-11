@@ -1,0 +1,90 @@
+---
+/**
+ * Fixed bottom "stamp" bar (desktop only): a plus glyph and two labels on the left,
+ * the page's position in the site and its path on the right. No location data.
+ * It repeats information found elsewhere, so it is hidden from assistive technology.
+ */
+import { allPages, pageNumber, pagePath, type Lang, type PageSlug, type Translation } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  t: Translation;
+  current?: PageSlug | '';
+}
+
+const { lang, t, current = '' } = Astro.props;
+const n = String(pageNumber(current)).padStart(2, '0');
+const total = String(allPages.length).padStart(2, '0');
+---
+
+<div class="status-bar" aria-hidden="true">
+  <div class="status-left">
+    <svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 0v12M0 6h12" stroke="currentColor" stroke-width="1.2"></path></svg>
+    <span>{t.footer.statusPrimary}</span>
+    <span>{t.footer.statusSecondary}</span>
+  </div>
+  <div class="status-right">
+    <span class="status-stamp">N° {n}/{total} · {pagePath(lang, current)}</span>
+    <span class="status-dot"></span>
+  </div>
+</div>
+
+<style>
+  .status-bar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 44px;
+    padding-inline: var(--space-24);
+    background: linear-gradient(180deg, transparent, rgba(9, 9, 9, 0.85) 55%);
+    font-size: 13px;
+    color: var(--text-faint);
+    pointer-events: none;
+  }
+
+  .status-left {
+    display: flex;
+    align-items: center;
+    gap: var(--space-24);
+  }
+
+  .status-left svg {
+    color: var(--text-muted);
+  }
+
+  .status-right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+  }
+
+  .status-stamp {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: 0.08em;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-signal-violet);
+    box-shadow: 0 0 10px var(--color-signal-violet);
+    animation: blink 2.4s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .status-bar {
+      display: none;
+    }
+  }
+</style>

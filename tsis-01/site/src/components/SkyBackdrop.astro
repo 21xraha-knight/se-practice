@@ -1,0 +1,129 @@
+---
+/**
+ * Atmospheric twilight sky, drawn entirely in CSS and SVG (no photograph).
+ * Gradient sky + two procedural cloud layers (feTurbulence) + a few stars,
+ * fading into the near-black canvas at the bottom. Purely decorative.
+ */
+interface Props {
+  id: string; // unique per page, used for the SVG filter ids
+  variant?: 'hero' | 'strip';
+}
+
+const { id, variant = 'hero' } = Astro.props;
+---
+
+<div class:list={['sky', `sky-${variant}`]} aria-hidden="true">
+  <div class="sky-gradient"></div>
+  <div class="sky-stars"></div>
+  <svg class="sky-clouds sky-clouds-shadow" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1600 1000">
+    <defs>
+      <filter id={`${id}-shadow`} x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.0032 0.0058" numOctaves="5" seed="4" />
+        <feColorMatrix type="matrix" values="0 0 0 0 0.18  0 0 0 0 0.15  0 0 0 0 0.34  3.6 0 0 0 -1.55" />
+      </filter>
+    </defs>
+    <rect width="1600" height="1000" filter={`url(#${id}-shadow)`}></rect>
+  </svg>
+  <svg class="sky-clouds sky-clouds-light" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1600 1000">
+    <defs>
+      <filter id={`${id}-light`} x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.0042 0.0072" numOctaves="5" seed="11" />
+        <feColorMatrix type="matrix" values="0 0 0 0 0.97  0 0 0 0 0.86  0 0 0 0 0.92  4.2 0 0 0 -2.05" />
+      </filter>
+    </defs>
+    <rect width="1600" height="1000" filter={`url(#${id}-light)`}></rect>
+  </svg>
+  <div class="sky-fade"></div>
+</div>
+
+<style>
+  .sky {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .sky-gradient {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 40% at 72% 78%, rgba(240, 196, 218, 0.4), transparent 70%),
+      radial-gradient(50% 35% at 20% 70%, rgba(176, 150, 230, 0.24), transparent 70%),
+      linear-gradient(
+        180deg,
+        #080a22 0%,
+        #121a4c 22%,
+        #29306f 42%,
+        #574a92 58%,
+        #a58bb8 70%,
+        #ddb5c6 76%,
+        #6f5b8c 86%,
+        #211b33 100%
+      );
+  }
+
+  .sky-stars {
+    position: absolute;
+    inset: 0 0 45% 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 255, 255, 0.8), transparent 60%),
+      radial-gradient(1px 1px at 28% 8%, rgba(255, 255, 255, 0.7), transparent 60%),
+      radial-gradient(1.5px 1.5px at 46% 24%, rgba(255, 255, 255, 0.6), transparent 60%),
+      radial-gradient(1px 1px at 63% 12%, rgba(255, 255, 255, 0.8), transparent 60%),
+      radial-gradient(1.5px 1.5px at 81% 30%, rgba(255, 255, 255, 0.55), transparent 60%),
+      radial-gradient(1px 1px at 92% 6%, rgba(255, 255, 255, 0.7), transparent 60%),
+      radial-gradient(1px 1px at 37% 38%, rgba(255, 255, 255, 0.45), transparent 60%),
+      radial-gradient(1px 1px at 70% 42%, rgba(255, 255, 255, 0.4), transparent 60%);
+  }
+
+  .sky-clouds {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .sky-clouds-shadow {
+    -webkit-mask-image: linear-gradient(180deg, transparent 38%, #000 70%);
+    mask-image: linear-gradient(180deg, transparent 38%, #000 70%);
+    opacity: 0.9;
+  }
+
+  .sky-clouds-light {
+    -webkit-mask-image: linear-gradient(180deg, transparent 30%, #000 62%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 30%, #000 62%, #000 82%, transparent 100%);
+    mix-blend-mode: screen;
+    opacity: 0.75;
+  }
+
+  .sky-fade {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 34%;
+    background: linear-gradient(180deg, transparent, var(--bg) 92%);
+  }
+
+  /* Short band at the top of inner pages: the same sky, mostly faded out. */
+  .sky-strip .sky-gradient {
+    background:
+      radial-gradient(70% 90% at 75% 100%, rgba(226, 184, 204, 0.26), transparent 70%),
+      linear-gradient(180deg, #080a22 0%, #1a2058 45%, #4f4590 80%, #9884ad 100%);
+  }
+
+  .sky-strip .sky-stars {
+    inset: 0 0 30% 0;
+  }
+
+  .sky-strip .sky-clouds-shadow,
+  .sky-strip .sky-clouds-light {
+    -webkit-mask-image: linear-gradient(180deg, transparent 35%, #000 90%);
+    mask-image: linear-gradient(180deg, transparent 35%, #000 90%);
+  }
+
+  .sky-strip .sky-fade {
+    height: 70%;
+    background: linear-gradient(180deg, transparent, var(--bg) 85%);
+  }
+</style>

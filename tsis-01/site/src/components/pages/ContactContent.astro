@@ -1,112 +1,46 @@
 ---
+import PageIntro from '../PageIntro.astro';
+import NextRow from '../NextRow.astro';
+import StampList from '../StampList.astro';
+import { pageNumber, pagePath, type Lang, type Translation } from '../../i18n/ui';
+
 interface Props {
-  title: string;
-  intro: string;
-  githubLabel: string;
-  githubHandle: string;
-  githubCta: string;
-  note: string;
+  lang: Lang;
+  t: Translation;
 }
 
-const { title, intro, githubLabel, githubHandle, githubCta, note } = Astro.props;
+const { lang, t } = Astro.props;
+const c = t.contact;
 ---
 
-<section class="page-header">
-  <h1>{title}</h1>
-  <p>{intro}</p>
+<PageIntro number={pageNumber('contact')} label={t.nav.contact} lines={c.titleLines} intro={c.intro} skyId="sky-contact" />
+
+<section class="contact-section" aria-labelledby="channel-title">
+  <div class="container">
+    <h2 class="mono-label channel-title" id="channel-title">
+      {c.githubLabel} · {c.githubHandle}<span class="arrows" aria-hidden="true">&gt;&gt;</span>
+    </h2>
+    <StampList items={[{ href: 'https://github.com/21xraha-knight', label: c.githubCta, external: true }]} size="lg" />
+    <p class="note">{c.note}</p>
+  </div>
 </section>
 
-<section class="contact-body">
-  <a
-    class="card contact-card"
-    href="https://github.com/21xraha-knight"
-    rel="me noopener"
-    target="_blank"
-  >
-    <svg class="github-icon" viewBox="0 0 16 16" width="28" height="28" aria-hidden="true" fill="currentColor">
-      <path
-        d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
-      ></path>
-    </svg>
-    <span class="contact-text">
-      <span class="contact-label">{githubLabel}</span>
-      <span class="contact-handle">{githubHandle}</span>
-    </span>
-    <span class="contact-cta">{githubCta} →</span>
-  </a>
-
-  <p class="note">{note}</p>
-</section>
+<NextRow label={t.nextLabel} href={pagePath(lang, 'privacy')} text={t.nav.privacy} />
 
 <style>
-  .contact-body {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    max-width: var(--prose-width);
+  .contact-section {
+    padding-block: var(--space-48) var(--space-32);
   }
 
-  .contact-card {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-3);
-    color: var(--text);
-    text-decoration: none;
-  }
-
-  .contact-card:hover {
-    transform: translateY(-2px);
-  }
-
-  .github-icon {
-    color: var(--accent-strong);
-    flex-shrink: 0;
-  }
-
-  .contact-text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .contact-label {
-    font-size: 0.8125rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-faint);
-  }
-
-  .contact-handle {
-    font-weight: 600;
-    font-size: 1.125rem;
-  }
-
-  .contact-cta {
-    margin-left: auto;
-    color: var(--accent-strong);
-    font-weight: 600;
-    transition: transform 0.25s ease;
-    white-space: nowrap;
-  }
-
-  .contact-card:hover .contact-cta {
-    transform: translateX(4px);
+  .channel-title {
+    margin-bottom: var(--space-24);
+    text-transform: none;
   }
 
   .note {
-    color: var(--text-faint);
-    font-size: 0.9375rem;
-  }
-
-  @media (max-width: 599px) {
-    .contact-card {
-      flex-wrap: wrap;
-    }
-
-    .contact-cta {
-      margin-left: 0;
-      width: 100%;
-    }
+    margin-top: var(--space-40);
+    max-width: 60ch;
+    color: var(--text-muted);
+    font-weight: 300;
   }
 </style>

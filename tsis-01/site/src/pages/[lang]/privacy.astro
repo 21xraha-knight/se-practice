@@ -1,16 +1,16 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PrivacyContent from '../../components/pages/PrivacyContent.astro';
-import { t, type Lang } from '../../i18n/ui';
+import { langOrder, t, type Lang } from '../../i18n/ui';
 
 export function getStaticPaths() {
-  return ['kk', 'ru', 'en'].map((lang) => ({ params: { lang } }));
+  return langOrder.map((lang) => ({ params: { lang } }));
 }
 
-const { lang } = Astro.params;
-const tr = t(lang as Lang);
+const lang = Astro.params.lang as Lang;
+const tr = t(lang);
 ---
 
-<BaseLayout lang={lang as Lang} t={tr} title={tr.meta.privacyTitle} current="privacy">
-  <PrivacyContent title={tr.privacy.title} sections={tr.privacy.sections} />
+<BaseLayout lang={lang} t={tr} title={tr.meta.privacyTitle} description={tr.meta.privacyDescription} current="privacy">
+  <PrivacyContent lang={lang} t={tr} />
 </BaseLayout>

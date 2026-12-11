@@ -1,0 +1,160 @@
+---
+/**
+ * The page's single "violet bloom" card: the one place the palette leaves monochrome.
+ * Rendered as a link (with a call to action) on Home, as an article on Projects.
+ */
+import type { Translation } from '../i18n/ui';
+
+interface Props {
+  t: Translation;
+  label: string;
+  href?: string;
+  cta?: string;
+  titleId: string;
+}
+
+const { t, label, href, cta, titleId } = Astro.props;
+const p = t.projects;
+const meta = [
+  { label: p.typeLabel, value: p.type },
+  { label: p.stackLabel, value: p.stack },
+  { label: p.languagesLabel, value: p.languagesValue },
+];
+const Tag = href ? 'a' : 'article';
+---
+
+<Tag class:list={['bloom', { 'bloom-link': href }]} href={href}>
+  <span class="bloom-number" aria-hidden="true">01</span>
+  <p class="mono-label bloom-label">{label}</p>
+  <h2 class="bloom-title" id={titleId}>{p.projectName}</h2>
+  <p class="bloom-desc">{p.projectDesc}</p>
+  <dl class="bloom-meta">
+    {
+      meta.map((m) => (
+        <div>
+          <dt>{m.label}</dt>
+          <dd>{m.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  {
+    cta && (
+      <span class="bloom-cta">
+        {cta} <span aria-hidden="true">→</span>
+      </span>
+    )
+  }
+</Tag>
+
+<style>
+  .bloom {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-areas:
+      'label number'
+      'title meta'
+      'desc meta'
+      'cta meta';
+    gap: var(--space-16) var(--space-64);
+    padding: var(--space-48) var(--space-40);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    color: var(--text);
+    text-decoration: none;
+    /* Deep violet under the text (contrast), the bright signal violet toward the edge. */
+    background:
+      radial-gradient(45% 60% at 92% 8%, rgba(225, 189, 255, 0.55), transparent 65%),
+      linear-gradient(100deg, #34105f 0%, #561a9c 40%, #8a38e0 75%, var(--color-signal-violet) 100%);
+  }
+
+  .bloom-link {
+    transition: transform 0.4s var(--ease);
+  }
+
+  .bloom-link:hover {
+    transform: translateY(-4px);
+  }
+
+  .bloom-number {
+    grid-area: number;
+    justify-self: end;
+    font-size: clamp(80px, 12vw, 160px);
+    font-weight: 300;
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+    color: rgba(255, 255, 255, 0.22);
+  }
+
+  .bloom-label {
+    grid-area: label;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .bloom-title {
+    grid-area: title;
+    font-size: clamp(28px, 3.6vw, 48px);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+
+  .bloom-desc {
+    grid-area: desc;
+    font-weight: 300;
+    font-size: 18px;
+    line-height: 1.55;
+    max-width: 46ch;
+  }
+
+  .bloom-meta {
+    grid-area: meta;
+    align-self: end;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  .bloom-meta div {
+    padding-top: var(--space-12);
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+  }
+
+  .bloom-meta dt {
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .bloom-meta dd {
+    margin: 4px 0 0;
+    font-size: 18px;
+  }
+
+  .bloom-cta {
+    grid-area: cta;
+    margin-top: var(--space-16);
+    font-size: 20px;
+  }
+
+  @media (max-width: 959px) {
+    .bloom {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        'number'
+        'label'
+        'title'
+        'desc'
+        'meta'
+        'cta';
+      padding: var(--space-32) var(--space-24);
+    }
+
+    .bloom-number {
+      justify-self: start;
+    }
+  }
+</style>

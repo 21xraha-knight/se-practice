@@ -6,10 +6,13 @@ export const languages: Record<Lang, string> = {
   en: 'English',
 };
 
-export const defaultLang: Lang = 'en';
+export const langOrder: Lang[] = ['kk', 'ru', 'en'];
 
-export const pageSlugs = ['about', 'education', 'projects', 'contact', 'privacy'] as const;
+export const pageSlugs = ['education', 'projects', 'contact', 'privacy'] as const;
 export type PageSlug = (typeof pageSlugs)[number];
+
+/** Every page in navigation order, including Home (''). */
+export const allPages: (PageSlug | '')[] = ['', ...pageSlugs];
 
 /** Full URL path for a given language and page slug (empty slug = language home). */
 export function pagePath(lang: Lang, slug?: PageSlug | ''): string {
@@ -17,25 +20,43 @@ export function pagePath(lang: Lang, slug?: PageSlug | ''): string {
   return slug ? `${base}/${slug}/` : `${base}/`;
 }
 
+/** Position of a page in the site, 1-based, for the "N° 02/05" stamp. */
+export function pageNumber(slug: PageSlug | ''): number {
+  return allPages.indexOf(slug) + 1;
+}
+
+/**
+ * A display line made of segments. `serif: true` renders the segment in the italic
+ * display serif; the rest uses the sans. Used for the large editorial headings.
+ */
+export interface Segment {
+  text: string;
+  serif?: boolean;
+}
+export type Line = Segment[];
+
 export interface Nav {
   home: string;
-  about: string;
   education: string;
   projects: string;
   contact: string;
+  privacy: string;
 }
 
 export interface Translation {
   meta: {
     siteName: string;
     homeTitle: string;
-    aboutTitle: string;
     educationTitle: string;
     projectsTitle: string;
     contactTitle: string;
     privacyTitle: string;
     notFoundTitle: string;
     homeDescription: string;
+    educationDescription: string;
+    projectsDescription: string;
+    contactDescription: string;
+    privacyDescription: string;
   };
   nav: Nav;
   navAria: string;
@@ -43,58 +64,66 @@ export interface Translation {
   mobileMenuOpen: string;
   mobileMenuClose: string;
   skipToContent: string;
+  githubAction: string;
+  nextLabel: string;
   home: {
-    kicker: string;
-    headline: string;
-    intro: string;
-    introDetail: string;
-    ctaEducation: string;
-    ctaProjects: string;
-    ctaGitHub: string;
-    factsTitle: string;
-    facts: { label: string; value: string }[];
-    exploreTitle: string;
-    exploreEducation: string;
-    exploreEducationDesc: string;
-    exploreProjects: string;
-    exploreProjectsDesc: string;
-    exploreContact: string;
-    exploreContactDesc: string;
-  };
-  about: {
-    title: string;
-    intro: string;
-    detail: string;
-    factsTitle: string;
-    facts: { label: string; value: string }[];
-    githubLabel: string;
+    heroLines: Line[];
+    heroLead: string;
+    heroCta: string;
+    pass: {
+      label: string;
+      fromLabel: string;
+      from: string;
+      toLabel: string;
+      to: string;
+      facts: string[];
+      actionEducation: string;
+      actionProjects: string;
+    };
+    directionsLabel: string;
+    aboutLabel: string;
+    aboutHighlight: string;
+    aboutAnnotation: string;
+    aboutRest: string;
+    aboutBody: string;
+    aboutMarkers: string[];
+    projectLabel: string;
+    projectCta: string;
+    contactLines: Line[];
   };
   education: {
-    title: string;
+    titleLines: Line[];
     intro: string;
-    cardLabel: string;
+    universityLabel: string;
     university: string;
     majorLabel: string;
     major: string;
     yearLabel: string;
     year: string;
+    routeLabel: string;
     note: string;
   };
   projects: {
-    title: string;
+    titleLines: Line[];
     intro: string;
     projectLabel: string;
     projectName: string;
     projectDesc: string;
-    roleLabel: string;
-    role: string;
+    typeLabel: string;
+    type: string;
     stackLabel: string;
     stack: string;
-    viewSource: string;
+    languagesLabel: string;
+    languagesValue: string;
     note: string;
+    websitesTitle: string;
+    websitesIntro: string;
+    visit: string;
+    newTab: string;
+    items: { name: string; description: string; url: string }[];
   };
   contact: {
-    title: string;
+    titleLines: Line[];
     intro: string;
     githubLabel: string;
     githubHandle: string;
@@ -102,12 +131,14 @@ export interface Translation {
     note: string;
   };
   privacy: {
-    title: string;
+    titleLines: Line[];
+    intro: string;
     sections: { heading: string; body: string }[];
   };
   footer: {
     tagline: string;
-    github: string;
+    statusPrimary: string;
+    statusSecondary: string;
     nav: string;
     langNav: string;
     rights: string;
@@ -116,8 +147,7 @@ export interface Translation {
     code: string;
     title: string;
     body: string;
-    backHome: string;
-    langHeading: string;
+    homeLink: string;
   };
   languageSelectTitle: string;
   languageSelectSubtitle: string;

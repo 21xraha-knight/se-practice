@@ -1,9 +1,13 @@
 ---
+// One not-found page for every language: a block per language, each with its own lang.
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import '@fontsource-variable/lora/wght-italic.css';
 import '../styles/global.css';
-import { languages, pagePath, type Lang, t as tr } from '../i18n/ui';
+import { langOrder, pagePath, t as tr } from '../i18n/ui';
 
-const entries = Object.entries(languages) as [Lang, string][];
-const en = tr('en');
+const blocks = langOrder.map((lang) => ({ lang, ...tr(lang).notFound }));
+const title = `404 — ${blocks.map((b) => b.title).join(' · ')}`;
 ---
 
 <!doctype html>
@@ -11,113 +15,100 @@ const en = tr('en');
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="generator" content={Astro.generator} />
     <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{en.meta.notFoundTitle}</title>
+    <title>{title}</title>
   </head>
   <body>
     <main class="notfound" id="main">
-      <p class="code" aria-hidden="true">404</p>
-      <h1>{en.notFound.title}</h1>
-      <p class="body">{en.notFound.body}</p>
-      <a class="button button-primary" href="/">{en.notFound.backHome}</a>
+      <div class="container">
+        <p class="mono-label">Error · 404<span class="arrows" aria-hidden="true">&gt;&gt;</span></p>
+        <h1 class="code"><span class="visually-hidden">404</span><span aria-hidden="true" data-scramble="404">404</span></h1>
 
-      <section class="lang-section" aria-labelledby="lang-heading">
-        <h2 id="lang-heading">{en.notFound.langHeading}</h2>
-        <ul class="lang-options">
-          {entries.map(([lang, name]) => (
-            <li>
-              <a class="card lang-option" href={pagePath(lang)} hreflang={lang} lang={lang}>
-                <span class="lang-code" aria-hidden="true">{lang.toUpperCase()}</span>
-                <span>{name}</span>
-              </a>
-            </li>
-          ))}
+        <ul class="blocks">
+          {
+            blocks.map((block) => (
+              <li class="block" lang={block.lang}>
+                <span class="block-code mono-label">{block.lang.toUpperCase()}</span>
+                <div class="block-text">
+                  <h2>{block.title}</h2>
+                  <p>{block.body}</p>
+                </div>
+                <a class="btn" href={pagePath(block.lang)} hreflang={block.lang}>
+                  {block.homeLink} <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))
+          }
         </ul>
-      </section>
+      </div>
     </main>
+
+    <script>
+      import { initScramble } from '../scripts/scramble';
+      initScramble();
+    </script>
 
     <style>
       .notfound {
-        min-height: 100vh;
+        min-height: 100svh;
         display: flex;
-        flex-direction: column;
         align-items: center;
-        justify-content: center;
-        text-align: center;
-        gap: var(--space-3);
-        padding: var(--space-4);
-        background:
-          radial-gradient(
-            700px 400px at 50% 0%,
-            rgba(77, 141, 255, 0.14),
-            transparent 70%
-          ),
-          var(--bg);
+        padding-block: var(--space-64);
+        background: radial-gradient(60% 50% at 50% 0%, rgba(175, 80, 255, 0.12), transparent 70%), var(--bg);
       }
 
       .code {
-        font-size: clamp(4rem, 8vw, 7rem);
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        color: var(--accent-soft);
-        -webkit-text-stroke: 1.5px var(--accent);
-        margin: 0;
-        line-height: 1;
+        margin: var(--space-16) 0 var(--space-48);
+        font-family: var(--font-mono);
+        font-weight: 400;
+        font-size: clamp(96px, 22vw, 260px);
+        letter-spacing: 0.2em;
+        line-height: 0.9;
+        color: var(--text-soft);
       }
 
-      .body {
-        color: var(--text-muted);
-        max-width: 46ch;
+      .code :global(.ghost) {
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(247, 249, 250, 0.55);
       }
 
-      .lang-section {
-        margin-top: var(--space-4);
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-2);
-        align-items: center;
-      }
-
-      .lang-section h2 {
-        font-size: 1rem;
-        font-weight: 500;
-        color: var(--text-faint);
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-      }
-
-      .lang-options {
+      .blocks {
         list-style: none;
         margin: 0;
         padding: 0;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: var(--space-2);
+        border-top: 1px solid var(--line-strong);
       }
 
-      .lang-option {
-        display: flex;
+      .block {
+        display: grid;
+        grid-template-columns: 4ch minmax(0, 1fr) auto;
+        gap: var(--space-24);
         align-items: center;
-        gap: 12px;
-        padding: 10px 18px;
-        color: var(--text);
-        text-decoration: none;
+        padding-block: var(--space-24);
+        border-bottom: 1px solid var(--line);
       }
 
-      .lang-code {
-        display: inline-grid;
-        place-items: center;
-        width: 34px;
-        height: 34px;
-        border-radius: 8px;
-        border: 1px solid var(--border-strong);
-        background: var(--accent-soft);
-        color: var(--accent-strong);
-        font-weight: 700;
-        font-size: 0.75rem;
+      .block h2 {
+        font-size: 22px;
+        font-weight: 500;
+      }
+
+      .block p {
+        color: var(--text-muted);
+        font-weight: 300;
+      }
+
+      @media (max-width: 767px) {
+        .block {
+          grid-template-columns: 4ch minmax(0, 1fr);
+        }
+
+        .block .btn {
+          grid-column: 2;
+          justify-self: start;
+        }
       }
     </style>
   </body>

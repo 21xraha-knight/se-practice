@@ -1,5 +1,10 @@
 ---
-import { pagePath, type Lang, type Translation } from '../../i18n/ui';
+import SkyBackdrop from '../SkyBackdrop.astro';
+import BoardingPass from '../BoardingPass.astro';
+import DisplayHeading from '../DisplayHeading.astro';
+import StampList from '../StampList.astro';
+import ProjectBloom from '../ProjectBloom.astro';
+import { pageNumber, pagePath, pageSlugs, type Lang, type Translation } from '../../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -8,261 +13,306 @@ interface Props {
 
 const { lang, t } = Astro.props;
 const home = t.home;
+
+const directions = pageSlugs.map((slug) => ({
+  href: pagePath(lang, slug),
+  label: t.nav[slug],
+  index: String(pageNumber(slug)).padStart(2, '0'),
+}));
 ---
 
-<section class="hero">
-  <div class="hero-text">
-    <p class="kicker">{home.kicker}</p>
-    <h1>{home.headline}</h1>
-    <p class="lead">{home.intro}</p>
-    <p class="muted">{home.introDetail}</p>
-    <div class="cta-row">
-      <a class="button button-primary" href={pagePath(lang, 'education')}>{home.ctaEducation}</a>
-      <a class="button button-ghost" href={pagePath(lang, 'projects')}>{home.ctaProjects}</a>
-      <a class="button button-ghost" href="https://github.com/21xraha-knight" rel="me noopener">
-        {home.ctaGitHub}
+<section class="hero" aria-labelledby="hero-title">
+  <SkyBackdrop id="sky-hero" />
+  <div class="hero-streak" aria-hidden="true">
+    <span class="streak-line"></span>
+    <svg class="streak-head" width="34" height="22" viewBox="0 0 34 22">
+      <path d="M0 11h30M20 2l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2"></path>
+    </svg>
+  </div>
+
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <DisplayHeading lines={home.heroLines} class="hero-title" id="hero-title" />
+      <p class="hero-lead">{home.heroLead}</p>
+      <a class="hero-cta" href={pagePath(lang, 'projects')}>
+        <span>{home.heroCta}</span>
+        <span class="btn-round" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 2.5v13L15.5 9z" fill="currentColor"></path></svg>
+        </span>
       </a>
     </div>
-  </div>
 
-  <div class="hero-visual" aria-hidden="true">
-    <div class="orb orb-one"></div>
-    <div class="orb orb-two"></div>
-    <div class="grid-frame">
-      <span></span><span></span><span></span>
-      <span></span><span></span><span></span>
-      <span></span><span></span><span></span>
+    <BoardingPass lang={lang} t={t} />
+  </div>
+</section>
+
+<section class="section directions" aria-labelledby="directions-title">
+  <div class="container">
+    <h2 class="mono-label section-label" id="directions-title">
+      {home.directionsLabel}<span class="arrows" aria-hidden="true">&gt;&gt;</span>
+    </h2>
+    <StampList items={directions} />
+  </div>
+</section>
+
+<section class="section about" aria-labelledby="about-title">
+  <div class="container about-grid">
+    <p class="mono-label section-label">{home.aboutLabel}<span class="arrows" aria-hidden="true">&gt;&gt;</span></p>
+    <div class="about-main">
+      <h2 class="about-statement" id="about-title">
+        <span class="highlight">
+          <span class="annotation" aria-hidden="true">{home.aboutAnnotation}</span>
+          {home.aboutHighlight}
+        </span>{home.aboutRest}
+      </h2>
+      <p class="body-copy">{home.aboutBody}</p>
     </div>
+    <ul class="markers" aria-hidden="true">
+      {home.aboutMarkers.map((m) => <li>{m}</li>)}
+    </ul>
   </div>
 </section>
 
-<section class="facts" aria-labelledby="facts-heading">
-  <h2 id="facts-heading">{home.factsTitle}</h2>
-  <dl class="facts-grid">
-    {home.facts.map((fact) => (
-      <div class="card fact-card">
-        <dt>{fact.label}</dt>
-        <dd>{fact.value}</dd>
-      </div>
-    ))}
-  </dl>
+<section class="section project" aria-labelledby="project-title">
+  <div class="container">
+    <ProjectBloom t={t} label={home.projectLabel} href={pagePath(lang, 'projects')} cta={home.projectCta} titleId="project-title" />
+  </div>
 </section>
 
-<section class="explore" aria-labelledby="explore-heading">
-  <h2 id="explore-heading">{home.exploreTitle}</h2>
-  <div class="explore-grid">
-    <a class="card explore-card" href={pagePath(lang, 'education')}>
-      <h3>{home.exploreEducation}</h3>
-      <p>{home.exploreEducationDesc}</p>
-      <span class="explore-arrow" aria-hidden="true">→</span>
-    </a>
-    <a class="card explore-card" href={pagePath(lang, 'projects')}>
-      <h3>{home.exploreProjects}</h3>
-      <p>{home.exploreProjectsDesc}</p>
-      <span class="explore-arrow" aria-hidden="true">→</span>
-    </a>
-    <a class="card explore-card" href={pagePath(lang, 'contact')}>
-      <h3>{home.exploreContact}</h3>
-      <p>{home.exploreContactDesc}</p>
-      <span class="explore-arrow" aria-hidden="true">→</span>
+<section class="section contact-band" aria-labelledby="contact-band-title">
+  <div class="container contact-grid">
+    <DisplayHeading lines={home.contactLines} level={2} class="contact-title" id="contact-band-title" />
+    <a class="btn contact-btn" href="https://github.com/21xraha-knight" rel="me noopener" target="_blank">
+      {t.contact.githubCta} <span aria-hidden="true">↗</span>
     </a>
   </div>
 </section>
 
 <style>
+  /* ---------- Hero ---------- */
   .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: var(--space-5);
+    position: relative;
+    isolation: isolate;
+    min-height: max(100svh, 760px);
+    display: flex;
     align-items: center;
-    padding-block: var(--space-6) var(--space-7);
+    padding-block: calc(var(--header-h) + 56px) 96px;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: var(--space-64);
+    align-items: center;
   }
 
   .hero-text {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
+    gap: var(--space-32);
   }
 
-  .hero h1 {
+  .hero :global(.hero-title) {
+    font-size: clamp(34px, 5.4vw, 80px);
+    text-shadow: 0 2px 30px rgba(9, 9, 30, 0.25);
+  }
+
+  .hero-lead {
+    font-size: var(--text-lead);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    max-width: 22ch;
+    text-shadow: 0 1px 18px rgba(9, 9, 30, 0.45);
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-24);
+    align-self: flex-start;
+    font-size: 24px;
+    font-weight: 300;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .hero-cta:hover .btn-round {
+    transform: scale(1.06);
+    border-color: var(--text);
+  }
+
+  /* The airplane streak crossing between the columns. */
+  .hero-streak {
+    position: absolute;
+    z-index: 1;
+    left: 33%;
+    top: 66%;
+    display: flex;
+    align-items: center;
+    color: rgba(247, 249, 250, 0.9);
+    animation: fly 7s var(--ease) infinite;
+  }
+
+  .streak-line {
+    width: 260px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(247, 249, 250, 0.85));
+    filter: blur(0.4px);
+  }
+
+  .streak-head {
+    margin-left: -6px;
+    filter: drop-shadow(0 0 6px rgba(225, 189, 255, 0.9));
+  }
+
+  @keyframes fly {
+    0% {
+      transform: translateX(-40px);
+      opacity: 0;
+    }
+    20%,
+    70% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(60px);
+      opacity: 0;
+    }
+  }
+
+  /* ---------- Directions ---------- */
+  .section-label {
+    margin-bottom: var(--space-32);
+  }
+
+  /* ---------- About ---------- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-32) var(--space-64);
+  }
+
+  .about-grid > .section-label {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+
+  .about-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+  }
+
+  .about-statement {
+    font-size: clamp(32px, 4.6vw, 64px);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
     max-width: 18ch;
   }
 
-  .lead {
-    font-size: 1.1875rem;
-    color: var(--text);
-    max-width: 52ch;
-  }
-
-  .muted {
-    color: var(--text-muted);
-    max-width: 58ch;
-  }
-
-  .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin-top: var(--space-1);
-  }
-
-  .hero-visual {
+  .highlight {
     position: relative;
-    min-height: 320px;
-    display: grid;
-    place-items: center;
+    text-decoration: underline dotted;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.12em;
   }
 
-  .orb {
+  .annotation {
     position: absolute;
-    border-radius: 50%;
-    filter: blur(60px);
-    opacity: 0.55;
+    left: 0;
+    top: -1.4em;
+    font-family: var(--font-mono);
+    font-size: max(10px, 0.16em);
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    white-space: nowrap;
   }
 
-  .orb-one {
-    width: 240px;
-    height: 240px;
-    background: radial-gradient(circle, rgba(77, 141, 255, 0.7), transparent 70%);
-    top: 8%;
-    left: 12%;
-    animation: drift 14s ease-in-out infinite alternate;
-  }
-
-  .orb-two {
-    width: 200px;
-    height: 200px;
-    background: radial-gradient(circle, rgba(43, 95, 217, 0.55), transparent 70%);
-    bottom: 6%;
-    right: 10%;
-    animation: drift 18s ease-in-out infinite alternate-reverse;
-  }
-
-  @keyframes drift {
-    from {
-      transform: translate3d(0, 0, 0);
-    }
-    to {
-      transform: translate3d(24px, -18px, 0);
-    }
-  }
-
-  .grid-frame {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, 44px);
-    grid-auto-rows: 44px;
-    gap: 10px;
-    padding: 26px;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-lg);
-    background: rgba(16, 26, 46, 0.6);
-    backdrop-filter: blur(8px);
-  }
-
-  .grid-frame span {
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: rgba(77, 141, 255, 0.08);
-  }
-
-  .grid-frame span:nth-child(2n) {
-    background: rgba(77, 141, 255, 0.2);
-  }
-
-  .grid-frame span:nth-child(5) {
-    background: var(--accent);
-    border-color: var(--accent);
-    box-shadow: 0 0 18px rgba(77, 141, 255, 0.6);
-  }
-
-  .facts,
-  .explore {
+  .markers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
-    margin-bottom: var(--space-6);
-  }
-
-  .facts-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-2);
-    margin: 0;
-  }
-
-  .fact-card {
-    padding: var(--space-3);
-  }
-
-  .fact-card dt {
-    font-size: 0.8125rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    gap: var(--space-24);
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: 0.18em;
     color: var(--text-faint);
   }
 
-  .fact-card dd {
-    margin: 8px 0 0;
-    font-size: 1.125rem;
-    font-weight: 600;
-  }
-
-  .explore-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-2);
-  }
-
-  .explore-card {
+  /* ---------- Contact band ---------- */
+  .contact-grid {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: var(--space-3);
-    color: var(--text);
-    text-decoration: none;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-32);
     position: relative;
+    padding-top: var(--space-48);
   }
 
-  .explore-card:hover {
-    transform: translateY(-3px);
+  /* Hairline aligned with the content, not the container padding. */
+  .contact-grid::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: var(--gutter);
+    right: var(--gutter);
+    border-top: 1px solid var(--line);
   }
 
-  .explore-card p {
-    color: var(--text-muted);
-    font-size: 0.9375rem;
+  .contact-band :global(.contact-title) {
+    font-size: clamp(40px, 7vw, 104px);
   }
 
-  .explore-arrow {
-    margin-top: auto;
-    color: var(--accent-strong);
-    font-size: 1.25rem;
-    transition: transform 0.25s ease;
+  .contact-btn {
+    flex-shrink: 0;
   }
 
-  .explore-card:hover .explore-arrow {
-    transform: translateX(4px);
-  }
-
-  @media (max-width: 899px) {
+  /* ---------- Responsive ---------- */
+  @media (max-width: 959px) {
     .hero {
+      min-height: auto;
+      padding-block: calc(var(--header-h) + 48px) 72px;
+    }
+
+    .hero-grid {
       grid-template-columns: 1fr;
-      padding-block: var(--space-5) var(--space-6);
+      gap: var(--space-48);
     }
 
-    .hero-visual {
-      order: -1;
-      min-height: 220px;
+    .hero-streak {
+      display: none;
     }
 
-    .grid-frame {
-      grid-template-columns: repeat(3, 36px);
-      grid-auto-rows: 36px;
-    }
-
-    .facts-grid,
-    .explore-grid {
+    .about-grid {
       grid-template-columns: 1fr;
+    }
+
+    .markers {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: var(--space-16) var(--space-24);
+      text-align: left;
+    }
+
+    .contact-grid {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-streak {
+      animation: none;
     }
   }
 </style>
