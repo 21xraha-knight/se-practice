@@ -1,0 +1,46 @@
+---
+import PageIntro from '../PageIntro.astro';
+import NextRow from '../NextRow.astro';
+import StampList from '../StampList.astro';
+import { pageNumber, pagePath, type Lang, type Translation } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  t: Translation;
+}
+
+const { lang, t } = Astro.props;
+const c = t.contact;
+---
+
+<PageIntro number={pageNumber('contact')} label={t.nav.contact} lines={c.titleLines} intro={c.intro} skyId="sky-contact" />
+
+<section class="contact-section" aria-labelledby="channel-title">
+  <div class="container">
+    <h2 class="mono-label channel-title" id="channel-title">
+      {c.githubLabel} · {c.githubHandle}<span class="arrows" aria-hidden="true">&gt;&gt;</span>
+    </h2>
+    <StampList items={[{ href: 'https://github.com/21xraha-knight', label: c.githubCta, external: true }]} size="lg" />
+    <p class="note">{c.note}</p>
+  </div>
+</section>
+
+<NextRow label={t.nextLabel} href={pagePath(lang, 'privacy')} text={t.nav.privacy} />
+
+<style>
+  .contact-section {
+    padding-block: var(--space-48) var(--space-32);
+  }
+
+  .channel-title {
+    margin-bottom: var(--space-24);
+    text-transform: none;
+  }
+
+  .note {
+    margin-top: var(--space-40);
+    max-width: 60ch;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+</style>

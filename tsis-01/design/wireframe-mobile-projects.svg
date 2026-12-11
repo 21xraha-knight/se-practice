@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="1362" viewBox="0 0 750 1362" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Wireframe · Mobile 360 px · Projects · /{lang}/projects/</title>
+  <rect x="0" y="0" width="750" height="1362" rx="0" fill="#fafafa" stroke="none" stroke-width="0"/>
+  <text x="20" y="30" font-size="18" font-weight="bold" fill="#333" text-anchor="start">Wireframe · Mobile 360 px · Projects · /{lang}/projects/</text>
+  <text x="20" y="52" font-size="12" font-weight="normal" fill="#666" text-anchor="start">Low-fidelity wireframe, TSIS-01 CP2. Same layout for /kk/, /ru/ and /en/; only the texts change.</text>
+  <rect x="20" y="70" width="360" height="1262" rx="0" fill="#fff" stroke="#333" stroke-width="2"/>
+  <rect x="20" y="70" width="360" height="112" rx="0" fill="#f2f2f2" stroke="#666" stroke-width="1.5"/>
+  <rect x="36" y="72" width="140" height="14" rx="2" fill="#fff" stroke="#666" stroke-width="1" stroke-dasharray="6 4"/>
+  <text x="40" y="83" font-size="9" font-weight="normal" fill="#666" text-anchor="start">Skip to content (on focus)</text>
+  <text x="36" y="112" font-size="18" font-weight="bold" fill="#333" text-anchor="start">Personal Portfolio</text>
+  <rect x="276" y="90" width="88" height="34" rx="3" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <rect x="286" y="99" width="18" height="2.5" rx="1" fill="#333" stroke="none" stroke-width="0"/>
+  <rect x="286" y="106" width="18" height="2.5" rx="1" fill="#333" stroke="none" stroke-width="0"/>
+  <rect x="286" y="113" width="18" height="2.5" rx="1" fill="#333" stroke="none" stroke-width="0"/>
+  <text x="312" y="112" font-size="13" font-weight="bold" fill="#333" text-anchor="start">Menu</text>
+  <rect x="36" y="136" width="109.333" height="36" rx="3" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="90.6667" y="158.55" font-size="13" font-weight="bold" fill="#333" text-anchor="middle">KK</text>
+  <rect x="145.333" y="136" width="109.333" height="36" rx="3" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="200" y="158.55" font-size="13" font-weight="bold" fill="#333" text-anchor="middle">RU</text>
+  <rect x="254.667" y="136" width="109.333" height="36" rx="3" fill="#333" stroke="#333" stroke-width="1.5"/>
+  <text x="309.333" y="158.55" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">EN</text>
+  <text x="36" y="236" font-size="24" font-weight="bold" fill="#333" text-anchor="start">Projects</text>
+  <text x="36" y="265" font-size="12" font-weight="normal" fill="#666" text-anchor="start" font-style="italic">Intro: only projects I approved, each with my</text>
+  <text x="36" y="280" font-size="12" font-weight="normal" fill="#666" text-anchor="start" font-style="italic">exact role and contribution (FR-05).</text>
+  <rect x="36" y="288" width="328" height="10" rx="2" fill="#d6d6d6" stroke="none" stroke-width="0"/>
+  <rect x="36" y="308" width="295.2" height="10" rx="2" fill="#d6d6d6" stroke="none" stroke-width="0"/>
+  <rect x="36" y="336" width="328" height="180" rx="4" fill="#fff" stroke="#666" stroke-width="1.5"/>
+  <text x="52" y="366" font-size="16" font-weight="bold" fill="#333" text-anchor="start">This website</text>
+  <text x="52" y="386" font-size="13" font-weight="normal" fill="#666" text-anchor="start">My role: [confirmed before publishing]</text>
+  <text x="52" y="406" font-size="13" font-weight="normal" fill="#666" text-anchor="start">Contribution: [confirmed before</text>
+  <text x="52" y="426" font-size="13" font-weight="normal" fill="#666" text-anchor="start">publishing]</text>
+  <text x="52" y="446" font-size="13" font-weight="normal" fill="#666" text-anchor="start">Technologies: Astro, TypeScript, CSS</text>
+  <text x="52" y="466" font-size="13" font-weight="normal" fill="#666" text-anchor="start">Status: in progress</text>
+  <text x="52" y="486" font-size="13" font-weight="normal" fill="#666" text-anchor="start">Link: source / live site</text>
+  <rect x="36" y="532" width="328" height="220" rx="4" fill="#fff" stroke="#666" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="52" y="562" font-size="16" font-weight="bold" fill="#333" text-anchor="start">Approved project slot</text>
+  <text x="52" y="582" font-size="13" font-weight="normal" fill="#666" text-anchor="start">Name</text>
+  <text x="52" y="602" font-size="13" font-weight="normal" fill="#666" text-anchor="start">My role: [confirmed before publishing]</text>
+  <text x="52" y="622" font-size="13" font-weight="normal" fill="#666" text-anchor="start">Contribution: [confirmed before</text>
+  <text x="52" y="642" font-size="13" font-weight="normal" fill="#666" text-anchor="start">publishing]</text>
+  <text x="52" y="662" font-size="13" font-weight="normal" fill="#666" text-anchor="start">Technologies: [confirmed before</text>
+  <text x="52" y="682" font-size="13" font-weight="normal" fill="#666" text-anchor="start">publishing]</text>
+  <text x="52" y="702" font-size="13" font-weight="normal" fill="#666" text-anchor="start">Status</text>
+  <text x="52" y="722" font-size="13" font-weight="normal" fill="#666" text-anchor="start">External link (new tab)</text>
+  <rect x="36" y="768" width="328" height="220" rx="4" fill="#fff" stroke="#666" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="52" y="798" font-size="16" font-weight="bold" fill="#333" text-anchor="start">Approved project slot</text>
+  <text x="52" y="818" font-size="13" font-weight="normal" fill="#666" text-anchor="start">Name</text>
+  <text x="52" y="838" font-size="13" font-weight="normal" fill="#666" text-anchor="start">My role: [confirmed before publishing]</text>
+  <text x="52" y="858" font-size="13" font-weight="normal" fill="#666" text-anchor="start">Contribution: [confirmed before</text>
+  <text x="52" y="878" font-size="13" font-weight="normal" fill="#666" text-anchor="start">publishing]</text>
+  <text x="52" y="898" font-size="13" font-weight="normal" fill="#666" text-anchor="start">Technologies: [confirmed before</text>
+  <text x="52" y="918" font-size="13" font-weight="normal" fill="#666" text-anchor="start">publishing]</text>
+  <text x="52" y="938" font-size="13" font-weight="normal" fill="#666" text-anchor="start">Status</text>
+  <text x="52" y="958" font-size="13" font-weight="normal" fill="#666" text-anchor="start">External link (new tab)</text>
+  <rect x="36" y="1008" width="328" height="142" rx="4" fill="#fff" stroke="#666" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="56" y="1038" font-size="16" font-weight="bold" fill="#333" text-anchor="start">Technical skills (optional,</text>
+  <text x="56" y="1060" font-size="16" font-weight="bold" fill="#333" text-anchor="start">FR-10)</text>
+  <text x="56" y="1080" font-size="13" font-weight="normal" fill="#666" text-anchor="start">• Each skill linked to a named project</text>
+  <text x="56" y="1100" font-size="13" font-weight="normal" fill="#666" text-anchor="start">or coursework</text>
+  <text x="56" y="1120" font-size="13" font-weight="normal" fill="#666" text-anchor="start">• Hidden when there is no evidence</text>
+  <rect x="20" y="1182" width="360" height="150" rx="0" fill="#f2f2f2" stroke="#666" stroke-width="1.5"/>
+  <text x="36" y="1214" font-size="15" font-weight="bold" fill="#333" text-anchor="start">Personal Portfolio</text>
+  <text x="36" y="1244" font-size="14" font-weight="normal" fill="#333" text-anchor="start">Privacy</text>
+  <text x="36" y="1270" font-size="14" font-weight="normal" fill="#333" text-anchor="start">GitHub (new tab)</text>
+  <rect x="36" y="1286" width="109.333" height="32" rx="3" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="90.6667" y="1306.2" font-size="12" font-weight="bold" fill="#333" text-anchor="middle">KK</text>
+  <rect x="145.333" y="1286" width="109.333" height="32" rx="3" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="200" y="1306.2" font-size="12" font-weight="bold" fill="#333" text-anchor="middle">RU</text>
+  <rect x="254.667" y="1286" width="109.333" height="32" rx="3" fill="#333" stroke="#333" stroke-width="1.5"/>
+  <text x="309.333" y="1306.2" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">EN</text>
+  <text x="420" y="88" font-size="17" font-weight="bold" fill="#333" text-anchor="start">Notes</text>
+  <text x="420" y="119" font-size="13" font-weight="normal" fill="#333" text-anchor="start">1. Solid card: this website (approved as</text>
+  <text x="436" y="138" font-size="13" font-weight="normal" fill="#333" text-anchor="start">public in report 3.2).</text>
+  <text x="420" y="165" font-size="13" font-weight="normal" fill="#333" text-anchor="start">2. Dashed cards: rendered only after I</text>
+  <text x="436" y="184" font-size="13" font-weight="normal" fill="#333" text-anchor="start">approve the entry and confirm my role,</text>
+  <text x="436" y="203" font-size="13" font-weight="normal" fill="#333" text-anchor="start">contribution and technologies. Candidate</text>
+  <text x="436" y="222" font-size="13" font-weight="normal" fill="#333" text-anchor="start">projects are NOT named on the site before</text>
+  <text x="436" y="241" font-size="13" font-weight="normal" fill="#333" text-anchor="start">that (FR-05, US-03, AC-03).</text>
+  <text x="420" y="268" font-size="13" font-weight="normal" fill="#333" text-anchor="start">3. Grid: 3 columns on desktop, 2 on</text>
+  <text x="436" y="287" font-size="13" font-weight="normal" fill="#333" text-anchor="start">tablet, 1 on mobile (NFR-01).</text>
+  <text x="420" y="314" font-size="13" font-weight="normal" fill="#333" text-anchor="start">4. External links open in a new tab with</text>
+  <text x="436" y="333" font-size="13" font-weight="normal" fill="#333" text-anchor="start">rel="noopener noreferrer" (NFR-05).</text>
+  <text x="420" y="366" font-size="13" font-weight="normal" fill="#333" text-anchor="start">Below 768 px the five links collapse</text>
+  <text x="420" y="385" font-size="13" font-weight="normal" fill="#333" text-anchor="start">behind the Menu button (aria-expanded);</text>
+  <text x="420" y="404" font-size="13" font-weight="normal" fill="#333" text-anchor="start">without JavaScript the list stays</text>
+  <text x="420" y="423" font-size="13" font-weight="normal" fill="#333" text-anchor="start">visible. The language switch stays in the</text>
+  <text x="420" y="442" font-size="13" font-weight="normal" fill="#333" text-anchor="start">header.</text>
+  <text x="420" y="468" font-size="15" font-weight="bold" fill="#333" text-anchor="start">Legend</text>
+  <text x="420" y="488" font-size="12" font-weight="normal" fill="#666" text-anchor="start">Solid box: always shown</text>
+  <text x="420" y="508" font-size="12" font-weight="normal" fill="#666" text-anchor="start">Dashed box: optional, shown only with approved content</text>
+  <text x="420" y="528" font-size="12" font-weight="normal" fill="#666" text-anchor="start">Grey bars: placeholder text</text>
+  <text x="420" y="548" font-size="12" font-weight="normal" fill="#666" text-anchor="start">Dark button: primary action</text>
+</svg>

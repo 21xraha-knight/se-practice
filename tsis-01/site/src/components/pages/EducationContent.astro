@@ -1,0 +1,168 @@
+---
+import PageIntro from '../PageIntro.astro';
+import NextRow from '../NextRow.astro';
+import { pageNumber, pagePath, type Lang, type Translation } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  t: Translation;
+}
+
+const { lang, t } = Astro.props;
+const e = t.education;
+const facts = [
+  { label: e.universityLabel, value: e.university },
+  { label: e.majorLabel, value: e.major },
+  { label: e.yearLabel, value: e.year },
+];
+---
+
+<PageIntro number={pageNumber('education')} label={t.nav.education} lines={e.titleLines} intro={e.intro} skyId="sky-education" />
+
+<section class="record-section" aria-labelledby="record-title">
+  <div class="container">
+    <h2 class="visually-hidden" id="record-title">{t.nav.education}</h2>
+    <dl class="record">
+      {
+        facts.map((f, i) => (
+          <div class="record-cell">
+            <dt class="mono-label">
+              <span class="cell-index" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              {f.label}
+            </dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <div class="route" aria-hidden="true">
+      <p class="mono-label route-title">{e.routeLabel}</p>
+      <ol class="route-line">
+        {facts.map((f) => <li><span class="node"></span>{f.value}</li>)}
+      </ol>
+    </div>
+
+    <p class="note">{e.note}</p>
+  </div>
+</section>
+
+<NextRow label={t.nextLabel} href={pagePath(lang, 'projects')} text={t.nav.projects} />
+
+<style>
+  .record-section {
+    padding-block: var(--space-48) var(--space-32);
+  }
+
+  .record {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .record-cell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    padding: var(--space-32) var(--space-24) var(--space-40) 0;
+  }
+
+  .record-cell + .record-cell {
+    padding-left: var(--space-24);
+    border-left: 1px solid var(--line);
+  }
+
+  .cell-index {
+    margin-right: var(--space-12);
+    color: var(--text-faint);
+  }
+
+  .record-cell dd {
+    margin: 0;
+    font-size: clamp(24px, 2.6vw, 36px);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  /* Route line with circular nodes, like a flight path between stops. */
+  .route {
+    margin-top: var(--space-80);
+  }
+
+  .route-title {
+    margin-bottom: var(--space-24);
+  }
+
+  .route-line {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-16);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .route-line::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    right: 0;
+    border-top: 1px dashed var(--line-strong);
+  }
+
+  .route-line li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  .node {
+    width: 15px;
+    height: 15px;
+    border: 1px solid var(--text);
+    border-radius: 50%;
+    background: var(--bg);
+  }
+
+  .route-line li:last-child .node {
+    background: var(--color-signal-violet);
+    border-color: var(--color-signal-violet);
+    box-shadow: 0 0 14px rgba(175, 80, 255, 0.8);
+  }
+
+  .note {
+    margin-top: var(--space-64);
+    max-width: 60ch;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  @media (max-width: 767px) {
+    .record {
+      grid-template-columns: 1fr;
+    }
+
+    .record-cell,
+    .record-cell + .record-cell {
+      padding: var(--space-24) 0;
+      border-left: 0;
+    }
+
+    .record-cell + .record-cell {
+      border-top: 1px solid var(--line);
+    }
+  }
+</style>

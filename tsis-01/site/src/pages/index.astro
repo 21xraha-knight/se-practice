@@ -1,0 +1,122 @@
+---
+// Root: language choice, readable in all three languages at once. No redirect, nothing stored.
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import '@fontsource-variable/lora/wght-italic.css';
+import '../styles/global.css';
+import SkyBackdrop from '../components/SkyBackdrop.astro';
+import StampList from '../components/StampList.astro';
+import { langOrder, languages, pagePath, t as tr } from '../i18n/ui';
+
+const intro = langOrder.map((lang) => ({ lang, title: tr(lang).languageSelectTitle, subtitle: tr(lang).languageSelectSubtitle }));
+const options = langOrder.map((lang, i) => ({
+  href: pagePath(lang),
+  label: languages[lang],
+  lang,
+  hreflang: lang,
+  index: String(i + 1).padStart(2, '0'),
+}));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Personal portfolio — Тіл таңдау / Выбор языка / Language selection" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#090909" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {langOrder.map((code) => <link rel="alternate" hreflang={code} href={pagePath(code)} />)}
+    <title>Personal Portfolio</title>
+  </head>
+  <body>
+    <main class="choose" id="main">
+      <SkyBackdrop id="sky-root" />
+      <div class="container choose-inner">
+        <p class="brand"><span class="brand-sans">Personal</span> <span class="brand-serif">Portfolio</span></p>
+
+        <h1 class="display choose-title">
+          {
+            intro.map((item, i) => (
+              <span class="line" lang={item.lang}>
+                {i === 1 ? <span class="serif">{item.title}</span> : item.title}
+              </span>
+            ))
+          }
+        </h1>
+
+        <div class="subtitles">
+          {intro.map((item) => <p lang={item.lang}>{item.subtitle}</p>)}
+        </div>
+
+        <StampList items={options} size="lg" />
+      </div>
+    </main>
+
+    <style>
+      .choose {
+        position: relative;
+        isolation: isolate;
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        padding-block: var(--space-64);
+        overflow: hidden;
+      }
+
+      .choose-inner {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-32);
+      }
+
+      .brand {
+        font-size: 17px;
+      }
+
+      .brand-sans {
+        font-weight: 600;
+      }
+
+      .brand-serif {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 1.12em;
+      }
+
+      .choose-title {
+        font-size: clamp(36px, 6vw, 88px);
+      }
+
+      .choose::after {
+        /* Dark veil on the text side so labels stay readable over the clouds. */
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: linear-gradient(90deg, rgba(7, 8, 30, 0.6), rgba(7, 8, 30, 0.15) 60%, transparent);
+        pointer-events: none;
+      }
+
+      .subtitles {
+        text-shadow: 0 1px 12px rgba(7, 8, 30, 0.8);
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-8) var(--space-24);
+        font-size: var(--text-lead);
+        font-weight: 300;
+        color: rgba(247, 249, 250, 0.85);
+        margin-bottom: var(--space-24);
+      }
+
+      .subtitles p + p::before {
+        content: '/';
+        margin-right: var(--space-24);
+        color: var(--text-faint);
+      }
+    </style>
+  </body>
+</html>

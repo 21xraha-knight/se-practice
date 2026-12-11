@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1710" height="743" viewBox="0 0 1710 743" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Wireframe · Desktop 1280 px · Home · /{lang}/</title>
+  <rect x="0" y="0" width="1710" height="743" rx="0" fill="#fafafa" stroke="none" stroke-width="0"/>
+  <text x="20" y="30" font-size="18" font-weight="bold" fill="#333" text-anchor="start">Wireframe · Desktop 1280 px · Home · /{lang}/</text>
+  <text x="20" y="52" font-size="12" font-weight="normal" fill="#666" text-anchor="start">Low-fidelity wireframe, TSIS-01 CP2. Same layout for /kk/, /ru/ and /en/; only the texts change.</text>
+  <rect x="20" y="70" width="1280" height="643" rx="0" fill="#fff" stroke="#333" stroke-width="2"/>
+  <rect x="20" y="70" width="1280" height="80" rx="0" fill="#f2f2f2" stroke="#666" stroke-width="1.5"/>
+  <rect x="100" y="74" width="150" height="16" rx="2" fill="#fff" stroke="#666" stroke-width="1" stroke-dasharray="6 4"/>
+  <text x="106" y="86" font-size="10" font-weight="normal" fill="#666" text-anchor="start">Skip to content (on focus)</text>
+  <text x="100" y="122" font-size="22" font-weight="bold" fill="#333" text-anchor="start">Personal Portfolio</text>
+  <text x="440" y="120" font-size="15" font-weight="bold" fill="#333" text-anchor="start">Home</text>
+  <rect x="440" y="128" width="34" height="3" rx="0" fill="#333" stroke="none" stroke-width="0"/>
+  <text x="555" y="120" font-size="15" font-weight="normal" fill="#333" text-anchor="start">Education</text>
+  <text x="670" y="120" font-size="15" font-weight="normal" fill="#333" text-anchor="start">Projects</text>
+  <text x="785" y="120" font-size="15" font-weight="normal" fill="#333" text-anchor="start">Contact</text>
+  <text x="900" y="120" font-size="15" font-weight="normal" fill="#333" text-anchor="start">Privacy</text>
+  <rect x="1070" y="94" width="50" height="34" rx="3" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="1095" y="115.55" font-size="13" font-weight="bold" fill="#333" text-anchor="middle">KK</text>
+  <rect x="1120" y="94" width="50" height="34" rx="3" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="1145" y="115.55" font-size="13" font-weight="bold" fill="#333" text-anchor="middle">RU</text>
+  <rect x="1170" y="94" width="50" height="34" rx="3" fill="#333" stroke="#333" stroke-width="1.5"/>
+  <text x="1195" y="115.55" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">EN</text>
+  <text x="100" y="234" font-size="34" font-weight="bold" fill="#333" text-anchor="start">[H1: short greeting, no full name]</text>
+  <text x="100" y="271" font-size="12" font-weight="normal" fill="#666" text-anchor="start" font-style="italic">Intro: 3rd-year Information Systems student at KBTU. Only confirmed facts (FR-03).</text>
+  <rect x="100" y="279" width="1120" height="10" rx="2" fill="#d6d6d6" stroke="none" stroke-width="0"/>
+  <rect x="100" y="299" width="1008" height="10" rx="2" fill="#d6d6d6" stroke="none" stroke-width="0"/>
+  <rect x="100" y="319" width="728" height="10" rx="2" fill="#d6d6d6" stroke="none" stroke-width="0"/>
+  <rect x="100" y="355" width="170" height="46" rx="4" fill="#333" stroke="#333" stroke-width="1.5"/>
+  <text x="185" y="384" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">View projects</text>
+  <rect x="286" y="355" width="170" height="46" rx="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="371" y="384" font-size="15" font-weight="bold" fill="#333" text-anchor="middle">Contact</text>
+  <text x="100" y="455" font-size="22" font-weight="bold" fill="#333" text-anchor="start">What you will find here</text>
+  <rect x="100" y="475" width="357.333" height="100" rx="4" fill="#fff" stroke="#666" stroke-width="1.5"/>
+  <text x="116" y="505" font-size="16" font-weight="bold" fill="#333" text-anchor="start">Education</text>
+  <text x="116" y="525" font-size="13" font-weight="normal" fill="#666" text-anchor="start">University, major and year</text>
+  <text x="116" y="545" font-size="13" font-weight="normal" fill="#666" text-anchor="start">Link: /{lang}/education/</text>
+  <rect x="481.333" y="475" width="357.333" height="100" rx="4" fill="#fff" stroke="#666" stroke-width="1.5"/>
+  <text x="497.333" y="505" font-size="16" font-weight="bold" fill="#333" text-anchor="start">Projects</text>
+  <text x="497.333" y="525" font-size="13" font-weight="normal" fill="#666" text-anchor="start">Approved portfolio projects</text>
+  <text x="497.333" y="545" font-size="13" font-weight="normal" fill="#666" text-anchor="start">Link: /{lang}/projects/</text>
+  <rect x="862.667" y="475" width="357.333" height="100" rx="4" fill="#fff" stroke="#666" stroke-width="1.5"/>
+  <text x="878.667" y="505" font-size="16" font-weight="bold" fill="#333" text-anchor="start">Contact</text>
+  <text x="878.667" y="525" font-size="13" font-weight="normal" fill="#666" text-anchor="start">GitHub profile</text>
+  <text x="878.667" y="545" font-size="13" font-weight="normal" fill="#666" text-anchor="start">Link: /{lang}/contact/</text>
+  <rect x="20" y="623" width="1280" height="90" rx="0" fill="#f2f2f2" stroke="#666" stroke-width="1.5"/>
+  <text x="100" y="673" font-size="15" font-weight="bold" fill="#333" text-anchor="start">Personal Portfolio</text>
+  <text x="640" y="673" font-size="14" font-weight="normal" fill="#333" text-anchor="end">Privacy</text>
+  <text x="680" y="673" font-size="14" font-weight="normal" fill="#333" text-anchor="start">GitHub (new tab)</text>
+  <rect x="1100" y="653" width="40" height="28" rx="3" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="1120" y="670.85" font-size="11" font-weight="bold" fill="#333" text-anchor="middle">KK</text>
+  <rect x="1140" y="653" width="40" height="28" rx="3" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="1160" y="670.85" font-size="11" font-weight="bold" fill="#333" text-anchor="middle">RU</text>
+  <rect x="1180" y="653" width="40" height="28" rx="3" fill="#333" stroke="#333" stroke-width="1.5"/>
+  <text x="1200" y="670.85" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">EN</text>
+  <text x="1340" y="88" font-size="17" font-weight="bold" fill="#333" text-anchor="start">Notes</text>
+  <text x="1340" y="119" font-size="13" font-weight="normal" fill="#333" text-anchor="start">1. Header on every page: site title, five-item</text>
+  <text x="1356" y="138" font-size="13" font-weight="normal" fill="#333" text-anchor="start">navigation, language switch (FR-01, NFR-02).</text>
+  <text x="1340" y="165" font-size="13" font-weight="normal" fill="#333" text-anchor="start">2. KK / RU / EN are plain links to the SAME</text>
+  <text x="1356" y="184" font-size="13" font-weight="normal" fill="#333" text-anchor="start">page in the other language, e.g. /ru/ -&gt; /kk/</text>
+  <text x="1356" y="203" font-size="13" font-weight="normal" fill="#333" text-anchor="start">(FR-02, US-01, AC-01). The URL is the only</text>
+  <text x="1356" y="222" font-size="13" font-weight="normal" fill="#333" text-anchor="start">language state: no cookie, no localStorage.</text>
+  <text x="1340" y="249" font-size="13" font-weight="normal" fill="#333" text-anchor="start">3. Current page marked with aria-current;</text>
+  <text x="1356" y="268" font-size="13" font-weight="normal" fill="#333" text-anchor="start">current language highlighted.</text>
+  <text x="1340" y="295" font-size="13" font-weight="normal" fill="#333" text-anchor="start">4. Intro shows only confirmed facts; no full</text>
+  <text x="1356" y="314" font-size="13" font-weight="normal" fill="#333" text-anchor="start">name, no photo (FR-03, NFR-04).</text>
+  <text x="1340" y="341" font-size="13" font-weight="normal" fill="#333" text-anchor="start">5. 'Skip to content' link is first in the tab</text>
+  <text x="1356" y="360" font-size="13" font-weight="normal" fill="#333" text-anchor="start">order and visible on focus (NFR-03).</text>
+  <text x="1340" y="387" font-size="13" font-weight="normal" fill="#333" text-anchor="start">6. Footer: Privacy link and GitHub link on</text>
+  <text x="1356" y="406" font-size="13" font-weight="normal" fill="#333" text-anchor="start">every page (FR-06, FR-07).</text>
+  <text x="1340" y="440" font-size="15" font-weight="bold" fill="#333" text-anchor="start">Legend</text>
+  <text x="1340" y="460" font-size="12" font-weight="normal" fill="#666" text-anchor="start">Solid box: always shown</text>
+  <text x="1340" y="480" font-size="12" font-weight="normal" fill="#666" text-anchor="start">Dashed box: optional, shown only with approved content</text>
+  <text x="1340" y="500" font-size="12" font-weight="normal" fill="#666" text-anchor="start">Grey bars: placeholder text</text>
+  <text x="1340" y="520" font-size="12" font-weight="normal" fill="#666" text-anchor="start">Dark button: primary action</text>
+</svg>

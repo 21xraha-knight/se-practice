@@ -1,0 +1,27 @@
+---
+/**
+ * Large editorial heading built from segments: sans by default, italic serif where
+ * `serif: true`. The same structure is used in every language; only the text changes.
+ */
+import type { Line } from '../i18n/ui';
+
+interface Props {
+  lines: Line[];
+  level?: 1 | 2;
+  class?: string;
+  id?: string;
+}
+
+const { lines, level = 1, class: className = '', id } = Astro.props;
+const Tag = level === 1 ? 'h1' : 'h2';
+---
+
+<Tag class:list={['display', className]} id={id}>
+  {
+    lines.map((line) => (
+      <span class="line">
+        {line.map((seg) => (seg.serif ? <span class="serif">{seg.text}</span> : seg.text))}
+      </span>
+    ))
+  }
+</Tag>

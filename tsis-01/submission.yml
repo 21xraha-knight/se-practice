@@ -1,0 +1,67 @@
+# tsis-01/submission.yml — your declaration for the TSIS (the brief's 04_Demo.txt, as facts).
+#
+# Facts only. Every explanation goes in report.md; nothing here repeats prose.
+# NO CREDENTIALS of any kind: no passwords, no test accounts. A login is shown at the defence.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+
+schema: 1
+assignment: "tsis-01"           # do not edit
+
+student:
+  name: "Баимбетов Рахат Талгатович"
+  student_id: 24B030286         # here only: never on the website
+  group: "16:00-19:00"
+  github: 21xraha-knight        # username only, not a URL
+
+assistant:
+  tool: Bolt.new                # initial prototype only; later implementation used Claude Code
+  model: not displayed          # Bolt model for the initial prototype was not shown
+
+site:                           # exactly as in report.md section 9.1
+  url: https://siteup-tsis01.great-site.net/
+  final_commit: 7847695         # the commit the release was built from
+  release_tag: tsis-01-release   # e.g. tsis-01-release
+  launch_date: "2026-12-11"      #
+  languages: [kk, ru, en]       # the language codes of the site, e.g. [kk, ru, en]
+  authentication: none          # none | implemented
+
+counts:                         # the checker prints these under --json "measured"
+  functional_requirements: 10   # FR rows in report.md 2.2
+  nonfunctional_requirements: 7 # NFR rows in report.md 2.2
+  user_stories: 6               # US rows in report.md 2.3
+  acceptance_criteria: 6        # AC rows in report.md 2.3
+  tests: 13                     # executed tests in report.md 7.2
+  tests_passed: 11              # of those, PASS
+  exchanges: 0                  # complete exchanges in ai-evidence.md
+
+checker:                        # from your LAST run of python tests/check_tsis.py
+  pass: 20
+  fail: 6
+  error: 0
+  commit: 7847695               # the commit you ran it at: git rev-parse --short HEAD
+                                # (normally the commit just before you commit this file — that is fine)
+  known_fails: [A1, L7, L8, L11, L13, L15]
+
+review_findings:
+  # Three or more. One line each, and each one names what it is about: a requirement (FR-01,
+  # NFR-01), a story (US-01), a criterion (AC-01), a test (T-01), or a file.
+  # Worthless:        "The agent found some accessibility problems"
+  # Worth everything: "NFR-03: site/index.html had 4 images without alt; axe flagged them, fixed in a1b2c3d - accepted"
+  - "FR-07: site/src/components/SiteFooter.astro rendered the Privacy link with an empty label because nav.privacy was missing in site/src/i18n/ui.ts - fixed in Stage 1"
+  - "AC-03: site/src/i18n/en.ts showed the unconfirmed role 'Design and development' and a 'View source' button that linked to the GitHub profile - removed in Stage 1"
+  - "FR-09: site/src/pages/404.astro and site/src/pages/index.astro were English-only - made trilingual in Stage 1"
+
+honesty:
+  free_plans_only: yes
+  content_truthful: yes
+  no_private_data_published: yes
+  permissions_obtained: yes
+  translations_reviewed: yes
+  runs_unedited: no
+  ai_usage_disclosed: no

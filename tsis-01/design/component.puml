@@ -1,0 +1,106 @@
+@startuml component
+' TSIS-01 CP2 - structure view of the Personal Portfolio.
+' Astro static site generation (SSG), TypeScript, CSS. No UI framework, no backend, no database.
+title Personal Portfolio - components (Astro SSG, TypeScript, CSS)
+
+skinparam componentStyle rectangle
+
+package "site/src/pages (routes)" {
+  component "index.astro\nroot: language choice" as Root
+  component "[lang]/index.astro\nHome/About" as Home
+  component "[lang]/education.astro\nEducation" as Education
+  component "[lang]/projects.astro\nProjects" as Projects
+  component "[lang]/contact.astro\nContact" as Contact
+  component "[lang]/privacy.astro\nPrivacy" as Privacy
+  component "404.astro\nmultilingual not-found" as NotFound
+}
+
+package "site/src/layouts" {
+  component "BaseLayout.astro\nhtml lang, meta charset utf-8,\ntitle, description, hreflang" as BaseLayout
+}
+
+package "site/src/components" {
+  component "SkipLink.astro" as SkipLink
+  component "Header.astro\n(+ mobile Menu toggle, TS)" as Header
+  component "Nav.astro" as Nav
+  component "LanguageSwitcher.astro" as LanguageSwitcher
+  component "Footer.astro" as Footer
+  component "ProjectCard.astro" as ProjectCard
+}
+
+package "site/src/i18n (TypeScript)" {
+  component "config.ts\nLANGS = kk, ru, en; type Lang" as I18nConfig
+  component "types.ts\ntype Dictionary" as I18nTypes
+  component "utils.ts\nt(lang), pathFor(lang, page)" as I18nUtils
+  component "kk.ts" as DictKk
+  component "ru.ts" as DictRu
+  component "en.ts" as DictEn
+}
+
+package "site/src/data (TypeScript)" {
+  component "pages.ts\npage list and slugs" as PagesData
+  component "projects.ts\nentries with approved flag" as ProjectsData
+}
+
+package "site/src/styles (CSS)" {
+  component "tokens.css\ncustom properties" as Tokens
+  component "global.css\nreset, base, focus,\nreduced motion" as GlobalCss
+}
+
+package "site/public" {
+  component "favicon.svg, robots.txt,\n.htaccess (ErrorDocument 404)" as PublicFiles
+}
+
+artifact "dist/\nkk/, ru/, en/ (index.html per page),\nindex.html, 404.html, _astro/" as Dist
+node "InfinityFree free subdomain\nhtdocs/ over HTTPS" as Host
+cloud "GitHub profile\ngithub.com/21xraha-knight" as GitHub
+
+Home --> BaseLayout
+Education --> BaseLayout
+Projects --> BaseLayout
+Contact --> BaseLayout
+Privacy --> BaseLayout
+Root --> BaseLayout
+NotFound --> BaseLayout
+
+Home ..> I18nConfig : getStaticPaths()\nkk, ru, en
+Projects --> ProjectCard
+Projects --> ProjectsData : only approved
+Root --> I18nConfig
+NotFound --> DictKk
+NotFound --> DictRu
+NotFound --> DictEn
+
+BaseLayout --> SkipLink
+BaseLayout --> Header
+BaseLayout --> Footer
+BaseLayout --> GlobalCss
+GlobalCss ..> Tokens
+
+Header --> Nav
+Header --> LanguageSwitcher
+Nav --> PagesData
+Nav --> I18nUtils
+LanguageSwitcher --> I18nUtils : pathFor(other lang,\nsame page)
+Footer --> I18nUtils
+
+I18nUtils --> I18nConfig
+I18nUtils --> DictKk
+I18nUtils --> DictRu
+I18nUtils --> DictEn
+DictKk ..> I18nTypes : satisfies Dictionary
+DictRu ..> I18nTypes : satisfies Dictionary
+DictEn ..> I18nTypes : satisfies Dictionary
+
+BaseLayout ..> Dist : astro build
+PublicFiles ..> Dist : copied
+Dist ..> Host : upload (File Manager / FTP)
+Contact ..> GitHub : link, new tab
+Footer ..> GitHub : link, new tab
+
+note bottom of Dist
+  Static output only (no server rendering).
+  The source stays in tsis-01/site/;
+  dist/ and node_modules/ are not committed.
+end note
+@enduml

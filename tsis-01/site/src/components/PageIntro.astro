@@ -1,0 +1,52 @@
+---
+/**
+ * Opening band of an inner page: a short strip of the hero sky, a stamped
+ * "N° 02 / EDUCATION" label, the editorial title and a one-line intro.
+ */
+import SkyBackdrop from './SkyBackdrop.astro';
+import DisplayHeading from './DisplayHeading.astro';
+import type { Line } from '../i18n/ui';
+
+interface Props {
+  number: number;
+  label: string;
+  lines: Line[];
+  intro: string;
+  skyId: string;
+}
+
+const { number, label, lines, intro, skyId } = Astro.props;
+const index = String(number).padStart(2, '0');
+// The longest word decides the largest size that still fits a phone screen.
+const longest = Math.max(...lines.flat().flatMap((seg) => seg.text.split(/\s+/)).map((w) => w.length));
+---
+
+<section class="intro" style={`--longest: ${longest}`}>
+  <SkyBackdrop id={skyId} variant="strip" />
+  <div class="container intro-inner">
+    <p class="mono-label">N° {index} / {label}<span class="arrows" aria-hidden="true">&gt;&gt;</span></p>
+    <DisplayHeading lines={lines} class="intro-title" />
+    <p class="lead">{intro}</p>
+  </div>
+</section>
+
+<style>
+  .intro {
+    position: relative;
+    isolation: isolate;
+    padding-top: calc(var(--header-h) + clamp(64px, 10vw, 136px));
+    padding-bottom: var(--space-64);
+  }
+
+  .intro-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+  }
+
+  .intro :global(.intro-title) {
+    font-size: min(clamp(40px, 7vw, 96px), calc((100vw - 2 * var(--gutter)) / (var(--longest) * 0.64)));
+  }
+</style>

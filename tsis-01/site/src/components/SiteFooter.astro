@@ -1,0 +1,163 @@
+---
+import { allPages, langOrder, languages, pagePath, type Lang, type PageSlug, type Translation } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  t: Translation;
+  current?: PageSlug | '';
+}
+
+const { lang, t, current = '' } = Astro.props;
+
+const navLinks = allPages.map((slug) => ({
+  href: pagePath(lang, slug),
+  label: slug === '' ? t.nav.home : t.nav[slug],
+}));
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <p class="footer-mark">
+          <span class="brand-sans">Personal</span>
+          <span class="brand-serif">Portfolio</span>
+        </p>
+        <p class="footer-tagline">{t.footer.tagline}</p>
+        <a class="text-link" href="https://github.com/21xraha-knight" rel="me noopener" target="_blank">
+          github.com/21xraha-knight
+        </a>
+      </div>
+
+      <nav class="footer-col" aria-label={t.footer.nav}>
+        <h2 class="mono-label">{t.footer.nav}</h2>
+        <ul>
+          {navLinks.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label={t.footer.langNav}>
+        <h2 class="mono-label">{t.footer.langNav}</h2>
+        <ul>
+          {langOrder.map((code) => (
+            <li>
+              <a
+                href={pagePath(code, current)}
+                hreflang={code}
+                lang={code}
+                aria-current={code === lang ? 'true' : undefined}
+              >
+                {languages[code]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-base">
+      <p>© {new Date().getFullYear()} · {t.footer.rights}</p>
+      <p class="footer-langs" aria-hidden="true">KK · RU · EN</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: var(--space-80) var(--space-32);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-48);
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    align-items: flex-start;
+  }
+
+  .footer-mark {
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .brand-sans {
+    font-weight: 500;
+  }
+
+  .brand-serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .footer-tagline {
+    color: var(--text-muted);
+    font-weight: 300;
+    max-width: 36ch;
+  }
+
+  .footer-col h2 {
+    margin-bottom: var(--space-16);
+  }
+
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .footer-col a {
+    display: inline-block;
+    padding: 4px 0;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s var(--ease);
+  }
+
+  .footer-col a:hover,
+  .footer-col a[aria-current='true'] {
+    color: var(--text);
+  }
+
+  .footer-base {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-16);
+    margin-top: var(--space-64);
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  @media (max-width: 767px) {
+    .footer-top {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+
+    .footer-base {
+      flex-direction: column;
+    }
+  }
+</style>

@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EducationContent from '../../components/pages/EducationContent.astro';
+import { langOrder, t, type Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return langOrder.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const tr = t(lang);
+---
+
+<BaseLayout lang={lang} t={tr} title={tr.meta.educationTitle} description={tr.meta.educationDescription} current="education">
+  <EducationContent lang={lang} t={tr} />
+</BaseLayout>

@@ -1,0 +1,83 @@
+@startuml use-case
+' TSIS-01 CP2 - behaviour view of the Personal Portfolio (Astro static site, kk / ru / en).
+' Traceability: FR / US / AC IDs refer to report.md sections 2.2 and 2.3.
+title Personal Portfolio - use cases
+
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Visitor\n(classmate, lecturer,\nemployer, internship contact)" as Visitor
+actor "Site owner" as Owner
+actor "GitHub" as GitHub
+
+rectangle "Personal Portfolio - static site in kk / ru / en" {
+  usecase "Choose a language\non the root page /" as UC_Root
+  usecase "View Home/About" as UC_Home
+  usecase "View Education" as UC_Edu
+  usecase "View Projects" as UC_Proj
+  usecase "View Contact" as UC_Contact
+  usecase "Read the Privacy statement" as UC_Privacy
+  usecase "Navigate between pages\n(same language)" as UC_Nav
+  usecase "Switch language on the current page\n(same page, other language)" as UC_Switch
+  usecase "Open the GitHub profile\n(new tab)" as UC_GitHub
+  usecase "See the multilingual\nnot-found page" as UC_404
+  usecase "Approve a portfolio entry\n(role, contribution, technologies)" as UC_Approve
+  usecase "Build the static site\n(astro build -> dist/)" as UC_Build
+  usecase "Upload dist/ to InfinityFree\n(HTTPS)" as UC_Deploy
+}
+
+Visitor --> UC_Root
+Visitor --> UC_Home
+Visitor --> UC_Edu
+Visitor --> UC_Proj
+Visitor --> UC_Contact
+Visitor --> UC_Privacy
+Visitor --> UC_Nav
+Visitor --> UC_Switch
+Visitor --> UC_404
+
+UC_Root ..> UC_Home : <<include>>\nopens /{lang}/
+UC_Switch .> UC_Nav : <<extend>>
+UC_GitHub .> UC_Contact : <<extend>>
+UC_GitHub --> GitHub
+
+Owner --> UC_Approve
+Owner --> UC_Build
+Owner --> UC_Deploy
+UC_Approve ..> UC_Proj : only approved\nentries are shown
+UC_Deploy ..> UC_Build : <<include>>
+
+note right of UC_Switch
+  /ru/projects/ -> /kk/projects/
+  link only: no cookie, no localStorage
+  FR-02, FR-08, US-01, AC-01
+end note
+
+note right of UC_Proj
+  FR-05, FR-10, US-03, AC-03
+end note
+
+note right of UC_Contact
+  FR-06, US-04, AC-04
+  no contact form
+end note
+
+note right of UC_Privacy
+  FR-07, US-06, AC-06
+end note
+
+note right of UC_Edu
+  FR-04, US-02, AC-02
+end note
+
+note right of UC_404
+  FR-09: one page, kk + ru + en,
+  links to /kk/, /ru/, /en/
+end note
+
+note bottom of UC_Nav
+  every page links to the other four
+  in one click (FR-01, NFR-02);
+  works at 360 px (US-05, AC-05)
+end note
+@enduml

@@ -1,0 +1,52 @@
+---
+// Self-hosted OFL fonts (no third-party requests): substitutes for the reference faces.
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import '@fontsource-variable/lora/wght-italic.css';
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import StatusBar from '../components/StatusBar.astro';
+import { langOrder, pagePath, type Lang, type PageSlug, type Translation } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  t: Translation;
+  title: string;
+  description?: string;
+  current?: PageSlug | '';
+}
+
+const { lang, t, title, description = t.meta.homeDescription, current = '' } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#090909" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {langOrder.map((code) => <link rel="alternate" hreflang={code} href={pagePath(code, current)} />)}
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.skipToContent}</a>
+    <SiteHeader lang={lang} t={t} current={current} />
+    <main class="page-main" id="main">
+      <slot />
+    </main>
+    <SiteFooter lang={lang} t={t} current={current} />
+    <StatusBar lang={lang} t={t} current={current} />
+  </body>
+</html>
+
+<style is:global>
+  @media (min-width: 900px) {
+    body {
+      padding-bottom: 44px;
+    }
+  }
+</style>

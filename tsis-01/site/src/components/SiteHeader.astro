@@ -1,0 +1,424 @@
+---
+import { allPages, langOrder, languages, pagePath, type Lang, type PageSlug, type Translation } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  t: Translation;
+  current?: PageSlug | '';
+}
+
+const { lang, t, current = '' } = Astro.props;
+
+const links = allPages.map((slug) => ({
+  slug,
+  href: pagePath(lang, slug),
+  label: slug === '' ? t.nav.home : t.nav[slug],
+  active: slug === current,
+}));
+---
+
+<!-- Marks the page as script-enabled before the header is painted: without JavaScript
+     the mobile menu is a plain visible list, with it a toggled panel. -->
+<script is:inline>
+  document.documentElement.classList.add('js');
+</script>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href={pagePath(lang)}>
+      <span class="brand-sans">Personal</span><span class="brand-serif">Portfolio</span>
+    </a>
+
+    <span class="divider" aria-hidden="true"></span>
+
+    <nav class="main-nav" aria-label={t.navAria}>
+      <ul>
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} aria-current={link.active ? 'page' : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="header-end">
+      <nav class="lang-switch" aria-label={t.langSwitchLabel}>
+        {
+          langOrder.map((code) => (
+            <a
+              href={pagePath(code, current)}
+              hreflang={code}
+              lang={code}
+              aria-current={code === lang ? 'true' : undefined}
+            >
+              {code.toUpperCase()}
+              <span class="visually-hidden"> {languages[code]}</span>
+            </a>
+          ))
+        }
+      </nav>
+
+      <a class="btn header-github" href="https://github.com/21xraha-knight" rel="me noopener" target="_blank">
+        {t.githubAction}
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-panel" data-menu-toggle>
+        <span class="menu-label-open">{t.mobileMenuOpen}</span>
+        <span class="menu-label-close">{t.mobileMenuClose}</span>
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-panel" id="mobile-panel">
+    <nav aria-label={t.navAria}>
+      <ol>
+        {
+          links.map((link, i) => (
+            <li>
+              <a href={link.href} aria-current={link.active ? 'page' : undefined}>
+                <span class="panel-index" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+    <a class="panel-github" href="https://github.com/21xraha-knight" rel="me noopener" target="_blank">
+      {t.githubAction} ↗
+    </a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 100;
+    background: var(--nav-bg);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-ash);
+  }
+
+  /* Fixed only when scripts run (no-JS keeps the full list readable in the flow). */
+  :global(.js) .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-24);
+    height: var(--header-h);
+    padding-inline: var(--space-24);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.28em;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 17px;
+    white-space: nowrap;
+  }
+
+  .brand-sans {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.12em;
+  }
+
+  .divider {
+    align-self: stretch;
+    width: 1px;
+    background: var(--color-ash);
+    opacity: 0.6;
+  }
+
+  .main-nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  .main-nav ul {
+    display: flex;
+    gap: var(--space-24);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .main-nav a {
+    display: inline-block;
+    padding: 10px 0;
+    font-size: var(--text-label);
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+    text-underline-offset: 6px;
+    opacity: 0.82;
+    transition: opacity 0.2s var(--ease);
+  }
+
+  .main-nav a:hover {
+    opacity: 1;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+
+  .main-nav a[aria-current='page'] {
+    opacity: 1;
+    text-decoration: underline;
+    text-decoration-color: var(--color-signal-violet);
+    text-decoration-thickness: 2px;
+  }
+
+  .header-end {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    margin-left: auto;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    gap: 2px;
+  }
+
+  .lang-switch a {
+    display: inline-grid;
+    place-items: center;
+    min-width: 38px;
+    min-height: 36px;
+    padding: 0 8px;
+    border-radius: var(--radius-small);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition:
+      color 0.2s var(--ease),
+      background 0.2s var(--ease);
+  }
+
+  .lang-switch a:hover {
+    color: var(--text);
+  }
+
+  .lang-switch a[aria-current='true'] {
+    color: var(--text);
+    background: rgba(247, 249, 250, 0.08);
+    box-shadow: inset 0 0 0 1px var(--text);
+  }
+
+  .header-github {
+    min-height: 36px;
+    padding: 6px 14px;
+  }
+
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    gap: var(--space-12);
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 1px solid var(--text);
+    border-radius: var(--radius-button);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: var(--text-label);
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .menu-icon {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .menu-icon span {
+    width: 18px;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .menu-label-close {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-label-open {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-label-close {
+    display: inline;
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-icon span:first-child {
+    transform: translateY(3.25px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-icon span:last-child {
+    transform: translateY(-3.25px) rotate(-45deg);
+  }
+
+  /* Mobile panel: big stamped links, hairline rows. */
+  .mobile-panel {
+    display: none;
+    padding: var(--space-16) var(--space-24) var(--space-32);
+    border-top: 1px solid var(--line);
+  }
+
+  .mobile-panel ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mobile-panel li a {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-16);
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 22px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    text-decoration: none;
+  }
+
+  .mobile-panel li a[aria-current='page'] {
+    color: var(--text);
+  }
+
+  .mobile-panel li a[aria-current='page'] .panel-index {
+    color: var(--color-lavender-mist);
+  }
+
+  .panel-index {
+    font-size: var(--text-label);
+    letter-spacing: 0.18em;
+    color: var(--text-faint);
+  }
+
+  .panel-github {
+    display: inline-block;
+    margin-top: var(--space-24);
+    font-size: var(--text-label);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+
+  @media (max-width: 1099px) {
+    .main-nav,
+    .divider,
+    .header-github {
+      display: none;
+    }
+
+    /* Without JavaScript the list is shown under the bar. */
+    .mobile-panel {
+      display: block;
+    }
+
+    :global(.js) .mobile-panel {
+      display: none;
+      max-height: calc(100svh - var(--header-h));
+      overflow-y: auto;
+    }
+
+    :global(.js) .mobile-panel.is-open {
+      display: block;
+    }
+
+    :global(.js) .menu-toggle {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .header-inner {
+      gap: var(--space-12);
+      padding-inline: var(--space-16);
+    }
+
+    .brand {
+      font-size: 15px;
+    }
+
+    .lang-switch a {
+      min-width: 34px;
+      padding: 0 4px;
+    }
+
+    .menu-toggle {
+      padding: 6px 10px;
+    }
+
+    /* Icon-only on small phones; the label stays available to screen readers. */
+    .menu-label-open,
+    .menu-label-close {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const panel = document.getElementById('mobile-panel');
+
+  if (toggle && panel) {
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.classList.toggle('is-open', open);
+    };
+
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
+
+    // Escape closes the menu and returns focus to the button.
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && isOpen()) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    // Leaving the mobile layout resets the menu state.
+    window.matchMedia('(min-width: 1100px)').addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>

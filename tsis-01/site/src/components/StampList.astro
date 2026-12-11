@@ -1,0 +1,151 @@
+---
+/**
+ * Stamped rows: mono, uppercase, extreme tracking, each a full-width link with an
+ * arrow. The visible text "decodes" from random glyphs when the row scrolls into
+ * view (scramble.ts). Screen readers get the plain label; the animated layer is hidden.
+ */
+interface Item {
+  href: string;
+  label: string;
+  lang?: string;
+  hreflang?: string;
+  index?: string;
+  external?: boolean;
+}
+
+interface Props {
+  items: Item[];
+  size?: 'xl' | 'lg';
+}
+
+const { items, size = 'xl' } = Astro.props;
+// One type size for the whole list, set by its longest label (as on the reference).
+const maxChars = Math.max(...items.map((item) => item.label.length));
+---
+
+<ul class:list={['stamps', `stamps-${size}`]} style={`--chars: ${maxChars}`}>
+  {
+    items.map((item) => (
+      <li>
+        <a
+          class="stamp"
+          href={item.href}
+          lang={item.lang}
+          hreflang={item.hreflang}
+          target={item.external ? '_blank' : undefined}
+          rel={item.external ? 'me noopener' : undefined}
+        >
+          {item.index && (
+            <span class="stamp-index" aria-hidden="true">
+              {item.index}
+            </span>
+          )}
+          <span class="visually-hidden">{item.label}</span>
+          <span class="stamp-text" aria-hidden="true" data-scramble={item.label}>
+            {item.label}
+          </span>
+          <svg class="stamp-arrow" width="28" height="22" viewBox="0 0 28 22" aria-hidden="true">
+            <path d="M0 11h25M15 1l10 10-10 10" fill="none" stroke="currentColor" stroke-width="2.2"></path>
+          </svg>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<script>
+  import { initScramble } from '../scripts/scramble';
+  initScramble();
+</script>
+
+<style>
+  .stamps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .stamp {
+    /* Size the row so the longest word fits: mono advance ~0.6em + 0.2em tracking. */
+    --max: 74px;
+    --room: min(100vw, calc(var(--page-max-width) + 2 * var(--gutter))) - 2 * var(--gutter) - 120px;
+    display: flex;
+    align-items: center;
+    gap: var(--space-24);
+    min-height: 64px;
+    padding: var(--space-12) var(--space-16);
+    border: 1px solid transparent;
+    border-bottom-color: var(--line);
+    border-radius: var(--radius-small);
+    background: rgba(247, 249, 250, 0.015);
+    color: var(--text-soft);
+    text-decoration: none;
+    transition:
+      background 0.3s var(--ease),
+      border-color 0.3s var(--ease);
+  }
+
+  .stamps-lg .stamp {
+    --max: 44px;
+  }
+
+  .stamp:hover,
+  .stamp:focus-visible {
+    background: rgba(247, 249, 250, 0.05);
+    border-color: var(--line-strong);
+  }
+
+  .stamp-index {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: 0.18em;
+    color: var(--text-faint);
+    align-self: flex-start;
+    padding-top: 0.4em;
+    min-width: 2.5ch;
+  }
+
+  .stamp-text {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    line-height: 1;
+    white-space: nowrap;
+    font-size: clamp(14px, calc((var(--room)) / (var(--chars) * 0.82)), var(--max));
+  }
+
+  /* Glyphs that have not "decoded" yet are drawn as outlines. */
+  .stamp-text :global(.ghost) {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(247, 249, 250, 0.55);
+  }
+
+  .stamp-arrow {
+    flex-shrink: 0;
+    color: var(--text);
+    transition: transform 0.35s var(--ease);
+  }
+
+  .stamp:hover .stamp-arrow {
+    transform: translateX(6px);
+  }
+
+  @media (max-width: 767px) {
+    .stamp {
+      --room: 100vw - 2 * var(--gutter) - 84px;
+      gap: var(--space-12);
+      padding-inline: var(--space-8);
+      min-height: 56px;
+    }
+
+    .stamp-text {
+      letter-spacing: 0.14em;
+    }
+  }
+</style>
